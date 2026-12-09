@@ -15,6 +15,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "kalman_hv"))
+sys.path.insert(0, os.path.join(HERE, "..", "kalman_ma"))
 
 ENTRIES = ["x50", "x200", "g20_100", "g50_200", "rsi2_10", "rsi14_30", "rsi14_x50", "brk20"]
 EXITS = ["hold5", "hold20", "sma5", "rsi2_70", "below50", "trail", "tp_sl"]
