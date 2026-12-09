@@ -1,0 +1,42 @@
+name: "Kalman MA/RSI Entry x Exit Grid (Research Only, No Orders)"
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths:
+      - 'research/kalman_rules/**'
+      - '.github/workflows/kalman-rules.yml'
+  pull_request:
+    paths:
+      - 'research/kalman_rules/**'
+      - '.github/workflows/kalman-rules.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [A_spy, B_stocks]
+    defaults:
+      run:
+        working-directory: research/kalman_rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies (no credentials)
+        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50'
+      - name: Offline contracts
+        run: python -m unittest -v test_rules
+      - name: Run grid
+        run: python rules.py --market ${{ matrix.market }} --out rules_${{ matrix.market }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalman-rules-${{ matrix.market }}
+          path: research/kalman_rules/rules_${{ matrix.market }}.json
