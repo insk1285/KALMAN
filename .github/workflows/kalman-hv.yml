@@ -1,0 +1,38 @@
+name: "Kalman HV Short-term Strategies (Research Only, No Orders)"
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths:
+      - 'research/kalman_hv/**'
+      - '.github/workflows/kalman-hv.yml'
+  pull_request:
+    paths:
+      - 'research/kalman_hv/**'
+      - '.github/workflows/kalman-hv.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  hv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: research/kalman_hv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies (no credentials)
+        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50'
+      - name: Offline contracts
+        run: python -m unittest -v test_hv
+      - name: Run HV study
+        run: python hv.py --out hv_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalman-hv-report
+          path: research/kalman_hv/hv_report.json
