@@ -226,6 +226,30 @@ def benchmarks(f, F, spy, per):
     return {"spy": perf(spy.pct_change().loc[s:e].dropna()), "ew_hv_universe": perf(ew)}
 
 
+def diagnostics(f, F):
+    """Data sanity of the pool used by the placebo (read-only; does not change any rule)."""
+    O, C = f["Open"], f["Close"]
+    pool = (F["hv"] & F["trend"]).shift(1).fillna(False).astype(bool)
+    oo = (O.shift(-1) / O - 1).where(pool)
+    co = (O / C.shift(1) - 1).where(pool)
+    oc = (C / O - 1).where(pool)
+    out = {}
+    for name, x in (("open_to_next_open", oo), ("prev_close_to_open", co), ("open_to_close", oc)):
+        v = x.stack()
+        v = v[np.isfinite(v)]
+        out[name] = {"n": int(len(v)), "mean": round(float(v.mean()), 5), "median": round(float(v.median()), 5),
+                     "p001": round(float(v.quantile(0.001)), 4), "p999": round(float(v.quantile(0.999)), 4),
+                     "abs_gt_50pct": int((v.abs() > 0.5).sum()),
+                     "mean_trimmed_1pct": round(float(v[(v > v.quantile(.01)) & (v < v.quantile(.99))].mean()), 5)}
+    big = oo.stack()
+    big = big[np.isfinite(big) & (big.abs() > 0.5)].sort_values(key=abs, ascending=False).head(15)
+    out["largest_open_to_open"] = [[str(d.date()), t, round(float(v), 3)] for (d, t), v in big.items()]
+    bad_ohlc = ((f["High"] < np.maximum(O, C))
+                | (f["Low"] > np.minimum(O, C))).where(F["hv"]).stack()
+    out["ohlc_inconsistent_hv_rows"] = int(bad_ohlc.sum())
+    return out
+
+
 def run_all(f, member, spy, draws=1000):
     F = features(f, member)
     F["_C"] = f["Close"]
@@ -262,6 +286,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     f, member, spy, meta = load_market()
     rep = {"data": meta, **run_all(f, member, spy)}
+    F = features(f, member)
+    rep["diagnostics"] = diagnostics(f, F)
     text = json.dumps(rep, indent=1, default=str)
     print("KALMAN_HV_BEGIN"); print(text); print("KALMAN_HV_END")
     if a.out:
