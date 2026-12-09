@@ -1,7 +1,15 @@
 name: Kalman v4 Macro/News/Technical Signals (No Live)
-# Manual only in this repository: needs an Environment named TaehoonServer with secret FRED_API_KEY.
 on:
   workflow_dispatch:
+  push:
+    branches: ['main']
+    paths:
+      - 'research/kalman_v4/**'
+      - '.github/workflows/kalman-v4.yml'
+  pull_request:
+    paths:
+      - 'research/kalman_v4/**'
+      - '.github/workflows/kalman-v4.yml'
 
 permissions:
   contents: read
