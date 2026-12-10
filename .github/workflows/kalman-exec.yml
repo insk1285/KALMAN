@@ -1,0 +1,38 @@
+name: "Kalman Leverage Execution Cost (Research Only, No Orders)"
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths:
+      - 'research/kalman_exec/**'
+      - '.github/workflows/kalman-exec.yml'
+  pull_request:
+    paths:
+      - 'research/kalman_exec/**'
+      - '.github/workflows/kalman-exec.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: research/kalman_exec
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies (no credentials)
+        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50'
+      - name: Offline contracts
+        run: python -m unittest -v test_exec
+      - name: Run target study
+        run: python exec_cost.py --out exec_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalman-exec-report
+          path: research/kalman_exec/exec_report.json

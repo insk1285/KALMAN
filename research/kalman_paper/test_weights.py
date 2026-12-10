@@ -59,6 +59,23 @@ class Paper(unittest.TestCase):
         with self.assertRaises(W.DataGateError):
             W.build(p3, a, 6)
 
+    def test_leverage_point_in_time_and_capped(self):
+        p, a = data()
+        rng = np.random.default_rng(1)
+        ret = pd.Series(rng.normal(0, 0.005, len(p)), index=p.index)
+        rep = W.build(p, a, 6, ret=ret)
+        lv = rep["leverage"]
+        d = pd.Timestamp(rep["decision"]["date"])
+        vol = ret.loc[:d].iloc[-63:].std() * np.sqrt(252)
+        self.assertAlmostEqual(lv["multiplier"], min(3.0, 0.20 / vol), places=3)
+        r2 = ret.copy(); r2.loc[r2.index > d] *= 10
+        self.assertEqual(W.build(p, a, 6, ret=r2)["leverage"], lv)
+        tiny = ret * 0.01
+        self.assertEqual(W.build(p, a, 6, ret=tiny)["leverage"]["multiplier"], 3.0)
+        b = lv["book"]
+        self.assertAlmostEqual(b["gross_exposure"] + b["cash_or_borrow"], 1.0, places=3)
+        self.assertIn("vol-target leverage", W.to_markdown(rep))
+
 
 if __name__ == "__main__":
     unittest.main()

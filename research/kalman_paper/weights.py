@@ -14,11 +14,14 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for sub in ("kalman_robust", "kalman_zoo", "kalman_trend_v1"):
+for sub in ("kalman_robust", "kalman_zoo", "kalman_trend_v1", "kalman_target"):
     sys.path.insert(0, os.path.join(HERE, "..", sub))
 import robust as RB  # noqa: E402
 import zoo as Z  # noqa: E402
 from strategy import month_end_dates  # noqa: E402
+import target as TG  # noqa: E402
+
+LEV_TARGET = 0.20          # kalman_target pre-registered pick (20% vol target, cap TG.LMAX)
 
 ASSETS = ["SPY", "QQQ", "TLT", "IEF", "GLD"]
 NEEDED = ASSETS + ["HYG"]
@@ -68,7 +71,26 @@ def weights_at(prices, aux, dates, wts):
     return tot, comps, sig
 
 
-def build(prices, aux, months=24, today=None):
+def leverage_at(ret: pd.Series, d: pd.Timestamp, target: float = LEV_TARGET):
+    """Leverage decided at month-end d from candidate returns up to d only (same rule as kalman_target)."""
+    x = ret.loc[:d].dropna().iloc[-63:]
+    if len(x) < 63:
+        return None, None
+    vol = float(x.std() * np.sqrt(252))
+    if not np.isfinite(vol) or vol <= 0:
+        return None, vol
+    return min(TG.LMAX, target / vol), vol
+
+
+def levered_book(w: pd.Series, L: float) -> dict:
+    exp = {c: L * float(w[c]) for c in ASSETS}
+    gross = sum(exp.values())
+    return {"exposure": {c: round(v, 4) for c, v in exp.items()},
+            "gross_exposure": round(gross, 4),
+            "cash_or_borrow": round(1 - gross, 4)}        # negative = borrowed
+
+
+def build(prices, aux, months=24, today=None, ret=None):
     idx = prices.index
     me = complete_month_ends(idx)
     hist_dates = me[-months:]
@@ -82,7 +104,7 @@ def build(prices, aux, months=24, today=None):
     for w in (tot, alt, prev_tot):
         if (w[ASSETS] < -1e-9).any().any() or (w["CASH"] < -1e-6).any():
             raise DataGateError("weights out of bounds (negative or levered)")
-    return {
+    rep = {
         "generated_for_last_close": str(idx[-1].date()),
         "decision": {"date": str(d.date()),
                      "trade_at_close_of": str(nxt.date()) if nxt is not None else "next session",
@@ -98,6 +120,15 @@ def build(prices, aux, months=24, today=None):
         "no_macro_informational": {str(t.date()): {k: round(float(v), 4) for k, v in r.items()}
                                    for t, r in alt.tail(3).iterrows()},
     }
+    if ret is not None:
+        L, vol = leverage_at(ret, d)
+        if L is None:
+            raise DataGateError("leverage undefined: fewer than 63 candidate returns or zero vol")
+        rep["leverage"] = {"target_vol": LEV_TARGET, "cap": TG.LMAX, "realized_vol_63d": round(vol, 4),
+                           "multiplier": round(L, 3), "book": levered_book(tot.loc[d], L),
+                           "history": {str(t.date()): round(float(leverage_at(ret, t)[0] or np.nan), 3)
+                                       for t in hist_dates}}
+    return rep
 
 
 def to_markdown(rep) -> str:
@@ -114,15 +145,31 @@ def to_markdown(rep) -> str:
          "Components (each is 1/3 of the book):", ""]
     for k, v in dec["components"].items():
         L.append(f"- {k}: " + (", ".join(f"{c} {x:.1%}" for c, x in v.items()) or "all cash"))
+    lv = rep.get("leverage")
+    if lv:
+        b = lv["book"]
+        L += ["", f"## Optional: 20% vol-target leverage (kalman_target) — multiplier {lv['multiplier']:.2f}x", "",
+              f"Candidate realized vol (63 sessions to {dec['date']}): {lv['realized_vol_63d']:.1%}; "
+              f"multiplier = min({lv['cap']:.0f}, {lv['target_vol']:.0%} / vol). Simulated only; "
+              "execution route (margin / futures / leveraged ETFs) is the user's choice.", "",
+              "| " + " | ".join(ASSETS) + " | Gross | Cash(+)/Borrow(-) |", "|" + "---|" * (len(ASSETS) + 2),
+              "| " + " | ".join(f"{b['exposure'][c]:.1%}" for c in ASSETS)
+              + f" | {b['gross_exposure']:.1%} | {b['cash_or_borrow']:.1%} |"]
     p = rep["preview_latest_close"]
     L += ["", f"## Preview if decided at latest close {p['date']} (not a decision)", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols),
           "| " + " | ".join(f"{p['weights'][c]:.1%}" for c in cols) + " |", "",
           "## History (month-end decisions)", "", "| Date | " + " | ".join(cols) + " | Turnover |",
           "|---|" + "---|" * (len(cols) + 1)]
+    lh = (lv or {}).get("history", {})
+    if lh:
+        L[-2] += " Leverage |"; L[-1] += "---|"
     for t, w in reversed(list(rep["history"].items())):
         to = rep["history_turnover"].get(t)
-        L.append(f"| {t} | " + " | ".join(f"{w[c]:.1%}" for c in cols) + f" | {'' if to is None else f'{to:.1%}'} |")
+        row = f"| {t} | " + " | ".join(f"{w[c]:.1%}" for c in cols) + f" | {'' if to is None else f'{to:.1%}'} |"
+        if lh:
+            row += f" {lh.get(t, float('nan')):.2f}x |"
+        L.append(row)
     L += ["", "Informational only: the same book without the macro leg (1/2 trend + 1/2 risk parity), last 3 months.", "",
           "| Date | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
     for t, w in rep["no_macro_informational"].items():
@@ -136,9 +183,10 @@ def main(argv=None):
     ap.add_argument("--md")
     ap.add_argument("--months", type=int, default=24)
     a = ap.parse_args(argv)
-    prices, aux, _ = Z.load()
+    prices, aux, cash = Z.load()
+    ret = RB.run(prices, aux, cash, RB.BASE, start="2002-06-01")["ret"]
     try:
-        rep = build(prices, aux, a.months, today=pd.Timestamp.today().normalize())
+        rep = build(prices, aux, a.months, today=pd.Timestamp.today().normalize(), ret=ret)
     except DataGateError as e:
         print(f"FAIL-CLOSED: {e}")
         raise SystemExit(2)

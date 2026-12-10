@@ -5,10 +5,12 @@ on:
     branches: ['main']
     paths:
       - 'research/kalman_paper/**'
+      - 'research/kalman_target/target.py'
       - '.github/workflows/kalman-paper.yml'
   pull_request:
     paths:
       - 'research/kalman_paper/**'
+      - 'research/kalman_target/target.py'
       - '.github/workflows/kalman-paper.yml'
 
 permissions:
