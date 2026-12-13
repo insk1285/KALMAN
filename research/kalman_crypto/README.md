@@ -56,3 +56,8 @@ Python 3.12 권장. 원래 검증 환경 Windows, NumPy 2.5.4, requests 2.34.2. 
 ## G147–G150
 
 - [Gap, visible-depth and funding diagnostics](docs/G147_G150.md)
+
+## G151–G154
+
+- [Reservation counterfactual and funding risk](docs/G151_G154.md)
+- Use grid_g153_buffer.py only in a separate retrospective workspace. The G137.1 prospective engine is unchanged.

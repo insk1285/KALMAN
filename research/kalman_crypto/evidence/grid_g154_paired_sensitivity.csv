@@ -1,0 +1,19 @@
+period,rule,scenario,paired_episodes,improved,worsened,unchanged,delta_krw,leave_one_contribution_out_min,leave_one_contribution_out_max,note
+full450,target60,zero_1m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,target60,zero_600k,10,0,3,7,-30327.05711611337,-30327.05711611337,-18427.995900027847,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,target60,buffer60k_2m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,target120,zero_1m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,target120,zero_600k,10,0,3,7,-56085.4821037598,-56085.4821037598,-34337.94908055645,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,target120,buffer60k_2m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,hold72,zero_1m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,hold72,zero_600k,10,0,3,7,-56110.65925151323,-56110.65925151323,-28146.598953736546,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full450,hold72,buffer60k_2m,10,0,0,10,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target60,zero_1m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target60,zero_600k,4,0,1,3,-16286.259477681415,-16286.259477681415,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target60,buffer60k_2m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target120,zero_1m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target120,zero_600k,4,0,1,3,-27153.398747875282,-27153.398747875282,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,target120,buffer60k_2m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,hold72,zero_1m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,hold72,zero_600k,4,0,1,3,-27765.39691430951,-27765.39691430951,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
+full180,hold72,buffer60k_2m,4,0,0,4,0.0,0.0,0.0,Contribution sensitivity only; no omitted-event reexecution or independent statistical confidence.
