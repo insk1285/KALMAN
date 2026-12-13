@@ -1,0 +1,16 @@
+{
+  "omitted": {
+    "omit_top1": [
+      "2026-12-03T06:00:00"
+    ],
+    "omit_top3": [
+      "2026-12-03T06:00:00",
+      "2026-01-29T16:00:00",
+      "2026-06-02T16:00:00"
+    ],
+    "omit_loss": [
+      "2025-10-10T16:00:00"
+    ]
+  },
+  "note": "Episodes selected retrospectively from prior profit contributions. No causal deployable rule. Only new entries omitted; all existing exits retained."
+}

@@ -1,0 +1,16 @@
+{
+  "rules": [
+    "fixed6",
+    "prob_size",
+    "prob12",
+    "rare_large",
+    "rebound12",
+    "guarded"
+  ],
+  "design": "All rules use p>=.97 and gap 2%; compare 6 sleeves and equal notional cap; decisions from completed bars only. Full450 contains early270 + full180; separate resets are not additive. July-Aug 2025 period already studied for original 5 coins, novel data for remaining 12. No refit on evaluation data.",
+  "order_amounts": [
+    6000,
+    12000,
+    24000
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "selection": "Top mean total return among active gated rules per geometry; minimum 24/30 traded and >=30 avg cycles; include paired control; no unseen outcomes accessed",
+  "candidates": [
+    "fixed160_b6_rebound",
+    "fixed160_b6_none",
+    "up160_b6_rebound",
+    "up160_b6_none",
+    "both24_b6_rebound",
+    "both24_b6_none",
+    "both48_b6_rebound",
+    "both48_b6_none",
+    "fixed160_b1_rebound",
+    "fixed160_b1_none",
+    "both24_b1_rebound",
+    "both24_b1_none"
+  ]
+}

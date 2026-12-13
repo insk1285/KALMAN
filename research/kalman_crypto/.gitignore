@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.work/
+local_data/
+ws_deps/
+*_checkpoint.json
+*_public_capture.json
+*_ws_capture.jsonl
+*_paper72_primary.json
+*_paper72_backup.json
+.work-*/

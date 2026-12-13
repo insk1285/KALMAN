@@ -1,0 +1,9 @@
+{
+  "rules": [
+    "12/15/20% fixed with 72h exit",
+    "12/24/48/72/120h time-only",
+    "previous-completed-bar reversal",
+    "retrospective top1/top3 omission"
+  ],
+  "notes": "Time exits at first eligible bar open under same completed-candle volume cap; no same-bar reuse; no prospective holdout. No target orders for hold policies."
+}

@@ -1,0 +1,15 @@
+{
+  "n": 2674,
+  "base": 0.6948391922213911,
+  "weights": [
+    -0.503806414837511,
+    9.529755526566863
+  ],
+  "bias": 1.6638204092115547,
+  "features": [
+    "log1p_hours_to_activation",
+    "activation_close"
+  ],
+  "label": "after first completed 3% crossing, later high >=6% of entry before 72h",
+  "note": "No independent prospective test; original development simulated fills; price touch only"
+}

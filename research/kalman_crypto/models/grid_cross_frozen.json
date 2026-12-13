@@ -1,0 +1,17 @@
+{
+  "selection": "Early historical periods ending before July 2025 only; max mean liquidation return within reset/pair_clean family; 14-day windows; no July-August 2025 outcomes inspected",
+  "rv_cuts": [
+    0.02868111000480776,
+    0.04244378068944601
+  ],
+  "gap_map": [
+    0.015,
+    0.015,
+    0.015
+  ],
+  "fixed_gap": 0.015,
+  "pre_cross_median": 5.642857142857142,
+  "during_rv_median": 0.03529084987025356,
+  "during_cross_median": 5.571428571428571,
+  "pre_score_median": 4.376611621393332
+}

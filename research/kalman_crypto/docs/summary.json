@@ -1,0 +1,23 @@
+{
+  "cutoff_utc": "2026-12-13T08:00:00Z",
+  "reported_cumulative_executions": 27224,
+  "count_note": "Prior conversation tally; repeats and overlapping datasets included; not an independently audited total or independent sample size.",
+  "latest_verified_runs": 46,
+  "latest_max_pnl_error": 7.0285750553011894e-09,
+  "latest_max_event_error": 6.984919309616089e-09,
+  "source_scripts": 115,
+  "model_protocol_files": 18,
+  "evidence_csv_files": 55,
+  "evidence_csv_rows": 16119,
+  "raw_dataset_manifest_files": 137,
+  "raw_dataset_rows_sum": 797662,
+  "raw_data_committed": false,
+  "actual_exchange_orders": 0,
+  "best_450_exploratory": {
+    "rule": "hold72",
+    "ret_pct": 3.7869795105571313,
+    "profit_krw": 272662.5247601131,
+    "mdd_pct": -1.047250113021192
+  },
+  "research_status": "exploratory; not live or independently validated"
+}
