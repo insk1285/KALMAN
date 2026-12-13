@@ -1,0 +1,93 @@
+{
+  "version": "G137.1",
+  "registered_utc": "2026-12-13T14:32:03.340199+00:00",
+  "prospective_start_utc": "2026-12-13T15:00:00+00:00",
+  "historical_cutoff_utc": "2026-12-13T08:00:00+00:00",
+  "coins": [
+    "BTC",
+    "ETH",
+    "XRP",
+    "SOL",
+    "DOGE",
+    "ADA",
+    "AVAX",
+    "LINK",
+    "XLM",
+    "TRX",
+    "BCH",
+    "ETC",
+    "HBAR",
+    "SUI",
+    "DOT",
+    "ATOM",
+    "NEAR"
+  ],
+  "rules": [
+    "target60",
+    "target80",
+    "target120",
+    "target150",
+    "hold72"
+  ],
+  "initial_cash_krw": 7200000,
+  "entry_gap": 0.02,
+  "notional_krw": 6000,
+  "score_floor": 0.97,
+  "large_order_score": 0.98,
+  "max_units_per_coin": 24,
+  "max_global_units": 144,
+  "fee_per_side": 0.001,
+  "strict_cross": 0.0015,
+  "bar_participation": 0.0001,
+  "time_exit_hours": 72,
+  "time_exit_slippage": 0.0005,
+  "crash_breadth": 0.6,
+  "crash_age_hours": 6,
+  "engine": "grid_g131.py",
+  "model_sha256": "a202c9c990a1f77a4eea9c39660594bdfb04b5a28be38a041c2b28418fc4c9d6",
+  "engine_sha256": "d3c672daa13206b1cc89ba370c2a283fb700f88a617898b6551726e37bbbe860",
+  "historical_omissions": {
+    "omit_top1": [
+      "2026-01-29T16:00:00"
+    ],
+    "omit_top3": [
+      "2026-01-29T16:00:00",
+      "2025-10-10T16:00:00",
+      "2026-12-03T06:00:00"
+    ]
+  },
+  "cash_rates_hypothetical": [
+    0.02,
+    0.03,
+    0.04
+  ],
+  "minimum_review_criteria": {
+    "calendar_days": 90,
+    "traded_episodes": 20,
+    "closed_orders": 100,
+    "note": "Predeclared review threshold, not statistical proof; if unmet, no definitive ranking."
+  },
+  "prospective_note": "No post-registration data used to choose rules. Start at next full UTC hour; manual public-data capture only. Freeze must be verified in repository before first scored bar; if missed, postpone via new version before viewing outcomes.",
+  "paper_only": true,
+  "actual_orders": 0,
+  "model_canonical_sha256": "eb20cc38347e97727c8cebb245ce5df5239960576c2dc47ea1bf986f95a689f4",
+  "dependency_text_sha256": {
+    "grid_g131.py": "d3c672daa13206b1cc89ba370c2a283fb700f88a617898b6551726e37bbbe860",
+    "grid_g130_paper.py": "ff3ec5f69bf9abfd6b7591fca3ce126a7d6a182db14eb17bbeaccb8699c6a9f5",
+    "grid_g96.py": "7524138ea9cf9f0c1a213e8482867880e487320284b17d52aae5b1f400b2b25b",
+    "grid_g96_context.py": "524444b5f14ca5e1266fb93bf817db12ea6a2f1282ad5b7365b7bbf8c9250adc",
+    "grid_order_v4.py": "78f16e90340fb40150a874f80e307e9a213feee551727244844ebba2df0779b2",
+    "grid_order_v2.py": "5a592e76762516ee878a19f231df250d1d50ce82fbf49489d18ec50cc029376e",
+    "grid_order_v3.py": "811a12735edf21e43ac8a2ff50a32667274fd9955b2b97c25c2f726578e1de45",
+    "grid_cross_study.py": "794931f0e99326717d72b8f293d2dfe9379b4665fc3332eab0dd5e707f2edf47",
+    "grid_crash_phase.py": "272a6ad4e1dbbe645d2d071f18747093078facf5ca2dc7030911568d4f3919f4",
+    "grid_crash_context.py": "e88ddee531007ccad9e62b6025a7343861f421d4bbf55190049044828021ec6d",
+    "grid_pool.py": "ca02ab0c30c5f5797db0cc36b3cb77e6648c4dd0b1517e55fdaed2d6f4d86dde",
+    "grid_recovery.py": "760f6ddf95e556035f6ccdb85a1725af286d17c9a01359d603cc865a40722b34",
+    "grid_pair_v2.py": "499d82bd6c1e30e09480aedc893ea2cf1cea793f24271332ce1e4a583be2ae00",
+    "grid_profit_cleanup.py": "1b70545791e4f6bbe714444df551136fedc2ebffb5fe33f23f4fcf3a3b040a20",
+    "grid_g105_g106.py": "f05110a2396d6604ffc1823edbfe8d995c7f577477c07633e66d6076a0a92ab1",
+    "grid_g138_forward.py": "30dd3cbae09baa65665e3dbfad33f42465b46a2b38828cc17d797be335db1d0f"
+  },
+  "registration_note": "The frozen rule registration timestamp precedes historical sensitivity run. The execution dependency hashes were attached before the future start and before any future scored data were inspected."
+}

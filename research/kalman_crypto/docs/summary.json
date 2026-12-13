@@ -1,6 +1,6 @@
 {
   "cutoff_utc": "2026-12-13T08:00:00Z",
-  "reported_cumulative_executions": 27224,
+  "reported_cumulative_executions": 27248,
   "count_note": "Prior conversation tally; repeats and overlapping datasets included; not an independently audited total or independent sample size.",
   "latest_verified_runs": 46,
   "latest_max_pnl_error": 7.0285750553011894e-09,
@@ -19,5 +19,16 @@
     "profit_krw": 272662.5247601131,
     "mdd_pct": -1.047250113021192
   },
-  "research_status": "exploratory; not live or independently validated"
+  "research_status": "exploratory; not live or independently validated",
+  "current_batch_G137_G142": {
+    "historical_comparison_runs": 24,
+    "baseline_matches": 10,
+    "paper_regressions": 5,
+    "prospective_start_utc": "2026-12-13T15:00:00+00:00",
+    "scored_hours": 0,
+    "prospective_orders": 0,
+    "max_accounting_error": 3.812601789832115e-09,
+    "note": "Historical repeat runs count toward conversational tally. Five additional engineering regressions not counted. Prior latest_verified_runs field refers to G131 import.",
+    "actual_orders": 0
+  }
 }
