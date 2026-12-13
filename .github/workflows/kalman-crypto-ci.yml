@@ -35,3 +35,6 @@ jobs:
       - run: python research/kalman_crypto/verify_g147.py
       - run: python research/kalman_crypto/.work/grid_g149_depth.py --test
       - run: python -c "import sys; sys.path.insert(0, 'research/kalman_crypto/.work'); import grid_g148_gap, grid_g150_funding; grid_g148_gap.tests(); grid_g150_funding.tests()"
+      - run: python research/kalman_crypto/verify_g151.py
+      - run: python research/kalman_crypto/.work/grid_g151_g152.py --test
+      - run: python -c "import sys; sys.path.insert(0, 'research/kalman_crypto/.work'); import grid_g153_buffer; grid_g153_buffer.tests()"

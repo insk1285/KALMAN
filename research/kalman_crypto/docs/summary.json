@@ -1,6 +1,6 @@
 {
   "cutoff_utc": "2026-12-13T08:00:00Z",
-  "reported_cumulative_executions": 27248,
+  "reported_cumulative_executions": 27266,
   "count_note": "Prior conversation tally; repeats and overlapping datasets included; not an independently audited total or independent sample size.",
   "latest_verified_runs": 46,
   "latest_max_pnl_error": 7.0285750553011894e-09,
@@ -48,5 +48,17 @@
     "gap_neighbor_checks": 4,
     "actual_orders": 0,
     "note": "No new exploratory runs; prior tally unchanged."
+  },
+  "current_batch_G151_G154": {
+    "historical_runs": 24,
+    "matched_baselines": 6,
+    "new_counterfactual_runs": 18,
+    "identical_nonbaseline_ledgers": 12,
+    "paired_event_comparisons": 18,
+    "prospective_scored_hours": 0,
+    "valid_depth_observations": 76,
+    "systemic_depth_observations": 0,
+    "actual_orders": 0,
+    "note": "Three representative historical rules, not all five. Count excludes six baseline and serialization repeat runs. Future protocol unchanged."
   }
 }

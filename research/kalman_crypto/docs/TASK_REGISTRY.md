@@ -74,3 +74,17 @@ G147–G150 next: independent capture; distinguish missing/no-trade data; isolat
 | G150 | Historical capacity sensitivity complete | 10 matched regressions, reservation and static cash separation |
 
 G151–G154: prospective coverage; shock-time quote diagnostics; separate reservation/cash sensitivity; uncertainty and reproducibility. No actual orders or background operation.
+
+
+## G151–G154 execution
+
+[Detailed evidence and handoff](G151_G154.md)
+
+| ID | State | Evidence |
+|---|---|---|
+| G151 | Ready, first completed hour pending | 17 new preparation rows; zero eligible completed hours |
+| G152 | Context-labelled diagnostic complete; shock sample missing | 76/85 valid snapshots; 0 systemic observations |
+| G153 | Historical counterfactual complete | 24 replays; six baselines, 18 counterfactuals; 12 nonbaseline identical ledgers |
+| G154 | Historical paired/capital sensitivity complete | 168 episode rows; 18 paired comparisons; full-budget and exchange-risk distinction |
+
+G155–G158 next: prospective common-hour coverage; systemic depth observations; independent reservation feasibility; event-level performance and costs. Frozen strategy unchanged. No live orders or background process.

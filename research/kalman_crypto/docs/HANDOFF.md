@@ -66,3 +66,8 @@
 ## 9. G147–G150 feasibility
 
 [See G147–G150](G147_G150.md). G137.1 unchanged. No scored future hours at 23:54 KST. DOT historical gap consistent with provider no-trade hour; no synthetic candles. 43 valid depth snapshots and nine independent scenarios; no real fills or account changes. Ten matched historical regressions quantify peak simultaneous reservation and static cash separation. Historical capacity is not a future capital requirement. No actual orders or continuous execution.
+
+
+## 10. G151–G154 isolated reservation counterfactual
+
+[See G151–G154](G151_G154.md). Three representative rules at 1m/no-buffer and 2m/60k matched all original historical simulated ledger entries and exits; 600k/no-buffer constrained trades and reduced PnL. All accounts use total 7.2m denominator. Smaller exchange cash raises exchange-equity drawdown. Historical minimum path calculation is 864,864 KRW with no buffer, not a future funding recommendation. 24 replays, 18 nonbaseline comparisons; cumulative conversational tally 27,266, excluding baseline and serialization repeat runs. G137.1 unchanged; no prospective completed hours at 00:36 KST. Public snapshot depth 76/85 valid, no systemic observations. No actual orders or continuous operation.
