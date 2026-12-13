@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "target120",
+    "active_restart": true,
+    "replay_match": true,
+    "bars": 4309,
+    "coins": 17,
+    "liq_ret": 1.0485398854782835,
+    "mdd": -0.6648159478882976,
+    "buys": 108,
+    "cycles": 38,
+    "ledger_n": 207
+  }
+]

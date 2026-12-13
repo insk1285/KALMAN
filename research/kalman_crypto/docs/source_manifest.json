@@ -1,0 +1,807 @@
+[
+  {
+    "file": "scripts/compare.py",
+    "source_sha256": "c0fe7861742ecf5c116b11e0a59c5824ee7ff21742bde7d829d857c9f666a41a",
+    "published_sha256": "a630734e6516c8598411f1c71a92644516fc3fb90742f0aa4da3b43794662e80",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/download.py",
+    "source_sha256": "e1a8801d360a04534e53bc0f32c3b718d8975f175ea6b910e7bc3599f145989d",
+    "published_sha256": "783ac1ebbc76212689541133b5e574643b984fbf628e7f2d38b885452a7f8549",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/extend_data.py",
+    "source_sha256": "c7c2c63501e10a7a892b35c5f60b5c51cd0663028b46c18304f392deeb94385f",
+    "published_sha256": "f060f1bf2b903d8186d39d26c11a4073bccdb43e99f71d56f51a875011237ce3",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_adaptive.py",
+    "source_sha256": "084309558458168bc3ae897585abb93d019e01f5a396a11e1ccc83b866dd68ea",
+    "published_sha256": "6552d220875bb52d7cc84c4e3fe9088925eac67ea328e6d74aa012c3bc55ed1f",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_adaptive_early_download.py",
+    "source_sha256": "87ae30069a67ed33a01e8d0ce7321cbc3778a86b0f00d2b055457e35b3a1149c",
+    "published_sha256": "ac7bfcf3be72f0f12cb06a5fa718ecd956242ffb584858add4afe53848d8f2ff",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_adaptive_event_audit.py",
+    "source_sha256": "e963c6dac84e755c2ed6935e148c8a8548339cb87255597a656c4701ad3240ff",
+    "published_sha256": "c24069ab8274c145be2b3f9dc928e2cfb99592bd6710b922494920adf5de7086",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_adaptive_v2.py",
+    "source_sha256": "fdcd98622342eb7c5be581b5263e39d0530037f3b05b2e69268cb8806c4516fa",
+    "published_sha256": "7a17e3db2a4aed200fee2ae80a0959fb42aac1ef24cf679dc2d542a4208ef928",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_adaptive_v2_build.py",
+    "source_sha256": "4ffff3f5f31513dd0fadf7fcbe34977cebec99ef846a4da636b4e3a16593f538",
+    "published_sha256": "f547ad793f3c3dd37c6dfe4efe168f15361064cefb69753fddb71c281312ba3f",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_adaptive_v2_event_report.py",
+    "source_sha256": "8c82ab176a2ea2c111be39a47f8a155654b892c3c079bd8be01ea444ab43fe16",
+    "published_sha256": "89d4b07741f00342f7163ea44a0b7cbb1390826faaee25f399bc79d6ad225548",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_backtest.py",
+    "source_sha256": "0ac7bef46745d642bd0d5e44e56b9054b86062eb50bcf92b64c8a9d19a683754",
+    "published_sha256": "d263a892fa2ed72ae2971382472300c167240c28fccf681e952e78e047f10b92",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_cleanup_compare.py",
+    "source_sha256": "c6f802f7297b9315920da055d7beca172378bc35e6f8d9277868b4217312a798",
+    "published_sha256": "3b4683be82c87cd894f7356be5eba42e6974be1075b68a52d73f0b4aa8b69b59",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_crash_context.py",
+    "source_sha256": "c2e45dc9b9a83b26f9c35ddd51c872b332b06622aa6528f880945820bde5e34a",
+    "published_sha256": "e88ddee531007ccad9e62b6025a7343861f421d4bbf55190049044828021ec6d",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_crash_expand.py",
+    "source_sha256": "01e9b15e3877eec7b6e06bf0abe780fa24b805c262293e116add2655183e4fab",
+    "published_sha256": "d33fbf6a5ede57403ab2d3085277b3164e4dc4a5f20b197ff4ca2b7a94bde57e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_crash_expand2.py",
+    "source_sha256": "488b7388aa260e2a6258e8082e52dac42121bb7c60dc9defb7282f365881c2b4",
+    "published_sha256": "b223af164b7285f98c0e8b891564e6b419d2036253be4f883a3b6234ea14d9c6",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_crash_inverse.py",
+    "source_sha256": "8783d30e913c036f6f9f33536d11089e30ef26e6195c421078a93cc065978e05",
+    "published_sha256": "c65518fb061f97c8068d4bd6f9a827d5308f062fce6cd0c089136340268e56fb",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_crash_inverse_build.py",
+    "source_sha256": "5f0cce412d59fd46c7a7313952b070d466c014462ade4835a50b96e118102a41",
+    "published_sha256": "1eca690aa288ed036a5b3b4de63b8a5c39558b65d5356bf2ab3e85e739ce298c",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_crash_persistence.py",
+    "source_sha256": "679a672d722a8061b2308c0b14d3c96aadd98223bb385fd83379b74573783b5e",
+    "published_sha256": "63a1c2941295026baf63d45b310ef7f8e8009e55af4fde25f228249ebd14b3ea",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_crash_phase.py",
+    "source_sha256": "cc97aa811052ce23e9f867b17de5a2270149c8220513f4265b5ff96cb718fef2",
+    "published_sha256": "272a6ad4e1dbbe645d2d071f18747093078facf5ca2dc7030911568d4f3919f4",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_crash_replay.py",
+    "source_sha256": "9753ac08d3bc7491515c6ccad7b02ccb88eb54a2ba09c80ce1bce3ef44d046f4",
+    "published_sha256": "e2a3e37db2732b0779de0469c470e3a4694b9e737d574b904bc0b5cef2fa007c",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_crash_replay_build.py",
+    "source_sha256": "f12de2a689533fa36969798d594c2e9c956301fcec5b7e4b9870843628b589b0",
+    "published_sha256": "e1836b9964ee957b7962e98a243073966811bc5dc74bc4ae1da1b8a43d981dd4",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_cross_21d.py",
+    "source_sha256": "099ba1682e65194fa24a08691ce05f87f5acba86ee5158762491bd0c6c98a670",
+    "published_sha256": "7cd9e822cbfd2cef4648dc9cf24a59d7a137e2541307cc4d338c684c0ea1a4b7",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_cash_recycle.py",
+    "source_sha256": "31ecae2e160c8ecca2184517c5ae354cf0b5ca18fc4d5598ada119fadf8336a4",
+    "published_sha256": "d17f36fa0afa2a0e88e3666a0182e29a4492efc069b1e467a95a018b12b5114e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_download.py",
+    "source_sha256": "1ce86dde820165b10aa831e2b767a62b9e572bd0130f087124c2bb830be11c16",
+    "published_sha256": "64c9cb65a8684e84b096c4b8edf27d1d877c6a21eb3b30f99be3db5de2a8fcf2",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_cross_extend21.py",
+    "source_sha256": "2cc8ca90f747060f9a40de4d17d3e069c4711f8a17d1528cd63c75bf052e1c49",
+    "published_sha256": "679f5565dfcf228666729d4ee4daee203edbecd0104da0c609b0f8afc3790a8a",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_cross_fine.py",
+    "source_sha256": "c2e3170fb576f79ecdb9ab01d258ef04f587be28e04f90f7e7e4299ee311884c",
+    "published_sha256": "43e25ea5af84e29643ac7c24572ef3ccee55b3738c88eb241b2a207a9e26f764",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_long.py",
+    "source_sha256": "d67e7531f8f501030ceff171424e66d00685ce0828a9b428fa79c022d93e6cd7",
+    "published_sha256": "e2d0f3f288435f6b686d32ed0b4440986bec2254604e957618c4f4a58aa5fb17",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_predict.py",
+    "source_sha256": "3373fe7083439051ea3c3fb6b8635c01638821967ffc968d6538958a319bef1a",
+    "published_sha256": "e77fe99ff81f40b866d4e8fb63a6528eca4db4bc57525a5976d6c3f8849c0386",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_report.py",
+    "source_sha256": "2f6b49cca6a22736f0f5f125d55bb13cc9aae9b058e611b32e81c0f2fd4d09ef",
+    "published_sha256": "726e041182235165f343101284efde40fbb18c2e8f6ba5f3abd332f1498171ff",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_rotation.py",
+    "source_sha256": "344614683595a6088383936de62e65912d4ec53f252e349c8566c4c3a5e1533b",
+    "published_sha256": "80f2f8df4f7b7ca08cb2a0b8d41d3e70997f1c8fbe85e4af870f875e14139a39",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_cross_study.py",
+    "source_sha256": "3d6c556436b68a53b7168c91d6ffb708942ca43ed69db5727eae65ad16200840",
+    "published_sha256": "794931f0e99326717d72b8f293d2dfe9379b4665fc3332eab0dd5e707f2edf47",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g101.py",
+    "source_sha256": "0a812551cfe22b8842bfc2595ae05787137d5d541b8deec6946ccdf71f6853dc",
+    "published_sha256": "bf8b621b65b8c37332bab61373c276be9ca09f2d85b8233a81083ff3dd6023c7",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g101_patch.py",
+    "source_sha256": "60d85b1c3526dda6b532beae41d697caa5cfcf59f0098b0256d25566784c651d",
+    "published_sha256": "ab8518f9e7ef1762ab8948c3379228b17281e58f20dee46008e06781b7cf2d10",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g105_g106.py",
+    "source_sha256": "5048d3f16756b6d0b4a117b248a3f52016c06add55b62fdcbc58ef68f3589597",
+    "published_sha256": "f05110a2396d6604ffc1823edbfe8d995c7f577477c07633e66d6076a0a92ab1",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g107.py",
+    "source_sha256": "27b3e239c2511833627722bcdf95f26e529da240fea6638d68176135c126e652",
+    "published_sha256": "1e1ecb3d1742eb874284224a2616d450d7e72a75ffeb2939ef24d2c60950a311",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g107_build.py",
+    "source_sha256": "e885ee517facb16e98092648a8385be96a518abb0e85b3eaf1fee84c1a2ebe25",
+    "published_sha256": "6fdf0ee1a83b9b256cd1fbf033a4ee1089f9c5bac8d438bf29ff18a76536cdb0",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g111_ws.py",
+    "source_sha256": "40b64346d23ee0a1f6ce9806b3dbc3a6b296bdcc9b34e0830f679d2505cd0f0f",
+    "published_sha256": "14ec3557df94f3054c02023c4839dc0ff70a6502f87ad0e462a15bd724192ff9",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g112.py",
+    "source_sha256": "a36f17972e4546562b550bc7bb8907606b58105b3794ee84f9dc2eec38fed3ff",
+    "published_sha256": "07d809e58b31c5cbd16ee40b98e8633e0cc3b705d9d90a267787321dd5b2366a",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g112_fallback_test.py",
+    "source_sha256": "5bca2d13d4b810023f1b54971fff831b9dad2ac87115892cdb35bbacf372a95d",
+    "published_sha256": "4d8cb78a00e5b964eb1b7a5c730251e014e3c2f36a152d2fcded8a38de75f096",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g113.py",
+    "source_sha256": "4a64927952057837abf9590b26dd865169d25370e2dd2fdb9f4faf16ee6ed0e8",
+    "published_sha256": "919b0f14cee57511b3a448a4aab52d5ecd4a6f4df047c182bf2e1aab2a8aa185",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g113_build.py",
+    "source_sha256": "1137634f2295ade06a4ded89884cfd6677ba80af5326f8fdc4e8e995cac08cba",
+    "published_sha256": "1995be1e920afa8c73d2d578e9d47d73d686cd227ae410f0deb3d78596aa4ebf",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g113_forecast.py",
+    "source_sha256": "cd5afbee661f3bee11c044189d5549d233894072fbc5ece71520f42792ae6499",
+    "published_sha256": "9f0c99de3fb36747d8ff168480799546b13c1b262e8182b9d7b365064e700149",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g113_market_check.py",
+    "source_sha256": "c9b89dd0febf91a61778e0be77c3274b0f1681ddaaec33e921b5852b1cebdd7b",
+    "published_sha256": "321d03e285ebf25ac2d04f23a2e29eafd572d3206cc470035b6dd1c3802bb704",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g114_audit.py",
+    "source_sha256": "62ca717da757928bebf012fb7808003a5d61b0e007bb9c43a9732195731fba47",
+    "published_sha256": "33195637ca53124636e03af1d8de59298367bbeafb036b9935e41f5436f2d9c5",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g118_shadow.py",
+    "source_sha256": "f008c1d543f97579c14fee3764c0601bddcaf5c9a5d6b9ce5d777207e5d9910a",
+    "published_sha256": "5912cd71349ec2205253094d337adf2deeb8d0ee487765c2c7a08858586a48f1",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g118_stale_audit.py",
+    "source_sha256": "796d43e82b356a80edb093847b83ff8b54fe071c38d71f4f89e50a6522e97a6a",
+    "published_sha256": "b0fec25069ec072c89ffe034bd6bc8a01e983da8164fa5b37a958db2bb943f14",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g119.py",
+    "source_sha256": "8006b1947d96c892eaaf952a3a344f224d4af79d4debe3a0e5b914b093057569",
+    "published_sha256": "c7578c617d2a005f5b6eaaf5e7178cb9fa29d11582894bef0ada9fc289d3b2c2",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g119_build.py",
+    "source_sha256": "57d59b96ec9d7b0581be22ffc5e15a6f04ddca108e97b30ca6fc0b75abff7456",
+    "published_sha256": "459b26634da0bdf76d345cb7aae5f6d0bc922324de0c521f0a7ae65a0162f354",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g122_reconcile.py",
+    "source_sha256": "d7e875ef41549041fee059383a8a367790b3d82f1c8b9dd158b1b7cb39812135",
+    "published_sha256": "8e6ab38ba275b455060fb2b83604e9985dbf966bfcb4c6d7778276786ab57d8a",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g123_audit.py",
+    "source_sha256": "d72eb4602ecefe875e23757823dc77730b1d1dffac6c2cd853f27d5a57725263",
+    "published_sha256": "e52c5ffa11c7bd8fa8c30400cf5b9f47f01e7a870c45edb26cc31f3a6bf9a134",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g123_predict.py",
+    "source_sha256": "f17efed586586fabb061460d5cdbb0668a7a383377cd71bf4910b5db848ee8c4",
+    "published_sha256": "3491cc3b88028067895da91646ee228cc580decafa4c5bea5ce4aaa1078d41e2",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g125.py",
+    "source_sha256": "b8da97b0fc8104a58cb36a452e27b7045c01feb6a1a633ad4fa0d48a2b45b034",
+    "published_sha256": "a5d53e0536db7c08b78cf97117aa010f15d7a4963a8af601de57b0a8457b5c7e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g125_build.py",
+    "source_sha256": "2617422add60bc4bbc76ec394631fb7cde9a16021494c9c87a95661e6adf6a9f",
+    "published_sha256": "a92296380e339e39520b4b74ea1bd9b0b6be18861d1389540817abc6b501ef8f",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g129_audit.py",
+    "source_sha256": "0470e3aeba4f6f9f86bf338c333f4e6fc9ba6c0e1ab240686b1a04a7a7114e10",
+    "published_sha256": "5a956c1422600ef78c1f5ee8f87e83d30175ba7853753f4043a0015c112e1e1d",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g130_build.py",
+    "source_sha256": "911352c881f3441d4513fed4ea35c18c871e305dba5954791c2a19a83b1a6872",
+    "published_sha256": "3fc3f09ec17cf42eacd118b99137ba8f9e3beda9ac28d6eff241f15ba3391f1f",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g130_paper.py",
+    "source_sha256": "c18064dac89c0f3011f38bc9fd08ec4b6d6f6556822502695a66fdf440cad494",
+    "published_sha256": "ff3ec5f69bf9abfd6b7591fca3ce126a7d6a182db14eb17bbeaccb8699c6a9f5",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g130_regression.py",
+    "source_sha256": "3d48f64162c2cc89131bf62e1789ddde0f1ef816ca340ae02e371fc37197398e",
+    "published_sha256": "7b69f9900c3bbf4afd33d6c9bcb043fa1308f21c08e97f41530d95cff7c2d20c",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g131.py",
+    "source_sha256": "ab2082552dd0c51093eb9a90fb61653faaf35374ee3413f827d47bce804d93b8",
+    "published_sha256": "d3c672daa13206b1cc89ba370c2a283fb700f88a617898b6551726e37bbbe860",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g131_build.py",
+    "source_sha256": "33e28ca2b6449008bbacf795cce6c0cec5d600196183addcf0a3f224e0e25fa5",
+    "published_sha256": "73b84fcc4d8a749c34271aeac10a19f25ec77400b83a76c58995cf3729bd9316",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g131_patch.py",
+    "source_sha256": "03594e9033f3ce69a0203fbdc6656bef147c94873aa42bc11ac13b168646c684",
+    "published_sha256": "60bd9863766203b6d407b13a1c084215aeeacdf1f821596d9cc8a8dee2a2a635",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g131_robustness_audit.py",
+    "source_sha256": "e438644a87853c8e0a698d69be4d2333837b4b07a64ee1a9506f0406734676b1",
+    "published_sha256": "9c37dd54c3fd06f6762bbb3840b02951554eb14fb15478553d2a346440a6f6b6",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g133_audit.py",
+    "source_sha256": "e6844a2492fbc11ad8fce9141d10d5e0f5fb404fbcb0a710e2ed45d92efb93d8",
+    "published_sha256": "4ba9f68d4b54bf9d2713cfc002a6379ea878c7b1b36a247091090a84776caadb",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g136_build.py",
+    "source_sha256": "43adb1cc43fdee31c7fbf8dabaeb314840bf14e7724d1ebdcbb63b165c8e3187",
+    "published_sha256": "7c1dde7aa3781ec75f3683e771dedd3757322951f3adb341a13a2de9e5bca4f6",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g136_paper.py",
+    "source_sha256": "3295dc121af7c102a05dc60d97efbaa5326a125812cafb1e0d3fd39155ac5f7d",
+    "published_sha256": "cea92b3015002ea19f5044d150fe2155ac62cfdf80f0f64d413be20be06fcd56",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g136_regression.py",
+    "source_sha256": "4169863dfbdda51a5b684dd19e9d9011720f757a33ac35cd638313d11823ac40",
+    "published_sha256": "6b39321f7e6e9f46539c21d4f7567790a7627f9ff1d9a03499cc371b1425ed14",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g95_data.py",
+    "source_sha256": "5010abd831226f2753f41b799fea45c54deec7d8b51b3691ccda2a7463866799",
+    "published_sha256": "4a34d0d871b97b19d8f25f968bd1826c5b04dddc34ad1b8eda87d2e65a5d07d0",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g96.py",
+    "source_sha256": "46789311b6d76de8f54f63bb9908b3fc2610baa27e290fe7df197fd02c295f96",
+    "published_sha256": "7524138ea9cf9f0c1a213e8482867880e487320284b17d52aae5b1f400b2b25b",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g96_build.py",
+    "source_sha256": "7cd51d581156df317a7e9a7a0dfaa2282a0a0d06e0cadbf51a1220f6d6084227",
+    "published_sha256": "becc2cae0098e62b180688c6c3d844880a420f70cbcb3bcec84f57b68ed7ff9e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_g96_context.py",
+    "source_sha256": "29701561e99710fe8d7e990536f9f136905d9e062b6e400648e6acc37f518fad",
+    "published_sha256": "524444b5f14ca5e1266fb93bf817db12ea6a2f1282ad5b7365b7bbf8c9250adc",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_g97_forecast.py",
+    "source_sha256": "9731f4f62cf936d62688cf2c9e4cc08e768c29b10920ea5fb7057b15c491e2df",
+    "published_sha256": "47397478079665fe621e9288b02151c8afba4cf14fb65b51facfddca3d1de031",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_multi_coin.py",
+    "source_sha256": "e18217d123d385580c228bf117701fe3db84abf1f0321deeeb02c89427873583",
+    "published_sha256": "26bb986d4054b9439033ddd7e20f6897f66e40117d34687fc652b6f0933513fa",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_multi_coin_compact.py",
+    "source_sha256": "27b44e0fa960725f7b433657c7f05a85c5a8b9e737278212a96adf8407916015",
+    "published_sha256": "92323e90cfdabea6d3d0701c407e0c108ea6f388dce8a5b6586074dcdc05557a",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_older_regime.py",
+    "source_sha256": "18b113acc7e04d0ac4e588a04da232ff1a5ad0579735ecae9f498b9f04f860cb",
+    "published_sha256": "a78c9718aefa206eaa1366d3461183efc09e9f2744204410bad774c8934b9321",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_order.py",
+    "source_sha256": "a9bc440806611e3c381827338d835387c5352ccfcd77f55a392a178052ca4301",
+    "published_sha256": "1d8deba917b0c54ec63fdd4034b2464b6c5e2ef950df655b0c66921a30fa9c0b",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_external_download.py",
+    "source_sha256": "844be9b5de24ddd155b965666e5eb03bac8374b8a988874a2edc820d57844fed",
+    "published_sha256": "2b9c9c9f1b3e6476bbb0737956cbb19946edb061f0d92585accd908390a79c3e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_order_v2.py",
+    "source_sha256": "bbaf0321aab8607813b055ab6f3f076ae9b62ddfc2d78e527d401604db9a603c",
+    "published_sha256": "5a592e76762516ee878a19f231df250d1d50ce82fbf49489d18ec50cc029376e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v2_compact.py",
+    "source_sha256": "65e9bf1565c5e5caa3efd635f6d3521699fcecbc2ea90c440b4f63e696a838f2",
+    "published_sha256": "710f302fd8b965d726e67dd8d12341c554c6d64ad3709ef480feb51c611c3607",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v3.py",
+    "source_sha256": "66a65a4de78badfbb9111dfce627612efc096613cbe1848b12942b5c8b81a2f8",
+    "published_sha256": "811a12735edf21e43ac8a2ff50a32667274fd9955b2b97c25c2f726578e1de45",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v3_lowrisk.py",
+    "source_sha256": "34fc6e1860d044579bce7f0fd753184e713716f1242f360a1b49170f66c2d423",
+    "published_sha256": "bacf92e2257749f64b6eaa54a3b0228af873e0f11d661881e6f384a4eba0f7ab",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v3_stress.py",
+    "source_sha256": "56554d10e31f61c70e4a78544d0ccb7a25cf0ddb84ea48a23886cb45d3520f47",
+    "published_sha256": "f92cc8fc0655ddc3b94cb38063e5527ce50647cfcd382c075f9d8f2dc99dbfda",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v4.py",
+    "source_sha256": "6acf68fb45487b28ec2902a547d41199465a72d372e0b6bebf75f59c07a33589",
+    "published_sha256": "78f16e90340fb40150a874f80e307e9a213feee551727244844ebba2df0779b2",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v4_bookcheck.py",
+    "source_sha256": "c9eedda5da895d8da8ff763d296a99cadfe720447a23fb918e07ccc0b8128234",
+    "published_sha256": "4653a49b7a169dd7c39de5479427ce936a26027c55ee0a3eb9c4f4ebee9d43e7",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_order_v4_download.py",
+    "source_sha256": "61f8f74e36e92d9b011545e25fff8b2c4123858719143b4dc7187f5173a4af86",
+    "published_sha256": "5397908e12dea8d8d227f6c069484e2ac3aa15e7c2451bf94118769420df4ebb",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_order_v5.py",
+    "source_sha256": "4e2669fbf588deb7f3776e62090b38464c725d158d145e208a3e070565674c75",
+    "published_sha256": "559c984132ebe3a5671272056709daff555f9b13006b052dc8425937479b627f",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v5_balance.py",
+    "source_sha256": "cdf7ab72dbf12f5c459917ee9595847ad3d70323acf5323f7051254e6999a7b5",
+    "published_sha256": "454d8f5ff2d04023f4a9f75b0d6984dd874f9597d559149e9da9a999febe11a2",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v5_support.py",
+    "source_sha256": "7a62f13dfb506f034f402a37eb02630ae28c0b5e00b3ab1a5bd4c140fd00b303",
+    "published_sha256": "ecd9203833b63c0c2b7db15485408d04e492d995f9408cc993a4eb47cf9476a0",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v5_support_replay.py",
+    "source_sha256": "6202eb88d05b5336233b99d87addaaaafcafec3b7e3efc17de0b3879d19d3e08",
+    "published_sha256": "2869c9e1186788245df10358f2c96a0cbd232295a81e5754216cdf74ddb3c0f1",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_order_v5_universe.py",
+    "source_sha256": "5b2f1b1514f4936b998dab64e99808366b53c28b8831be8ab696eeb6cb2ae37d",
+    "published_sha256": "0f5cf166c86e0cb877fa3e696a1bafa09ceb1ac3b5b1270a367754b5c35f763e",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_pair_existing.py",
+    "source_sha256": "e0ba6b62a5016a9a2b9e491470ad89532dad934d6b33a9535b7dd2ee3296759b",
+    "published_sha256": "afb36c7a7ddc441926070873dcda7598f8aa67e31ee93134a239acf447db09df",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_pair_v2.py",
+    "source_sha256": "0d29d2ba2da796d3dc505bcf06256157aa29b215ad44b124e1b7a23223754a6c",
+    "published_sha256": "499d82bd6c1e30e09480aedc893ea2cf1cea793f24271332ce1e4a583be2ae00",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_paper.py",
+    "source_sha256": "a70fd9c35a027ab0daeffdcc52d94c209a5fba592e52b28500971ad7dee19a83",
+    "published_sha256": "b7015a1f988f14e4e699743f55f9db84c2b22e87d6330e8d73c86910f5bc4edc",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_paper_public_resume.py",
+    "source_sha256": "9c3af03167af08dd421c48d6ab36ccdebce9765f054976fc380e62c6d963f215",
+    "published_sha256": "dd827fc2f9c84abaf1b985f81e49c9eeec60fb030e7690bcd81fe5831954b8db",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_paper_restart_test.py",
+    "source_sha256": "44b689287ee7cfc5e6e2bc96a217434dc677917edc580858ec223d353b094b93",
+    "published_sha256": "e2af2344a2db14481baf486648294d502e4231f0249699c661359c4199f82745",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_phase_build.py",
+    "source_sha256": "624fc537307f47ff54afc4fba506151481965bcea72b3be35ec9cca847dc4e25",
+    "published_sha256": "d5c04ecbd375bb7165bb724f94fe7017a8b833dd00dd60ab8ad5c91a5b22d7aa",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_phase_omission.py",
+    "source_sha256": "cd8be70407d488c4c928e335c72fba7b989a8f53e0dcadc4a00e86271ae27ded",
+    "published_sha256": "8e154c97ff8ca79a95301b5e0f1ebd3e4d351bc70604d247ffa1832d172a0359",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_phase_replay.py",
+    "source_sha256": "dc6d35fa3211ee8560884bd3bd9414252db107f793cde96ce08bbb27475ac61a",
+    "published_sha256": "2fc23d17220ee430585b0c4198c9d9a528a21469eb44962055a82d972b44855d",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_pool.py",
+    "source_sha256": "a94676073acbe80ec29871192893c878de3e60850df358074b63886de802065e",
+    "published_sha256": "ca02ab0c30c5f5797db0cc36b3cb77e6648c4dd0b1517e55fdaed2d6f4d86dde",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_pool_compact.py",
+    "source_sha256": "69ba244c6ef7d90240c719c392e93dc6eed1657a23bc7fe07b66440353813bd9",
+    "published_sha256": "68a4955d252cdd31039a37e0bb97a1bba3eeed3c176fb70f8632251760d67d37",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_profit_cleanup.py",
+    "source_sha256": "0783f5cf5eccb6d3d4b711cc2c9129f8fefefd12c5434c76611fa5874e79876b",
+    "published_sha256": "1b70545791e4f6bbe714444df551136fedc2ebffb5fe33f23f4fcf3a3b040a20",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_recovery.py",
+    "source_sha256": "d6b9738fe81de2efa1a2896520a2ec7ef8fa7784664502d122c1d1e5a00a5e66",
+    "published_sha256": "760f6ddf95e556035f6ccdb85a1725af286d17c9a01359d603cc865a40722b34",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_recovery_core.py",
+    "source_sha256": "4505aa9e7d6c34a941a136fc732f1655be9df0f3e3047de20a68b07116f7eb71",
+    "published_sha256": "b5d230e04bec68c71eb45ca7b166332e5b503ac0ab48f0880e054361149bc133",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_recovery_report.py",
+    "source_sha256": "3da6e740038543a20641c2c72c0afa5d1659e9d86333ac50ea2f21df864a4009",
+    "published_sha256": "18c1d2c56a5833a3eaa007d62a191d3e1f8b71f81be969c7cad8360daceca039",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_regime.py",
+    "source_sha256": "f14d236cc62fc4a8675e95c9f3ed6eb418b357fbc527c7b64ce89a429493dfbd",
+    "published_sha256": "8589e66afc02d2d4b2bc16d6132761f0b783d2c83abf25b3a363a2edaf138179",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_regime_download.py",
+    "source_sha256": "0f689392736b34a43e75bed52d611fb852108c71d82d996d8a5dadf8cfc48918",
+    "published_sha256": "33758108284fb2e231bdbfa0d2348f1dfdbacf513827b838bf7cc24f7d81c95b",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_regime_patch.py",
+    "source_sha256": "b90034b1944713a0f5a23c682a54e2943e6b93655fb89d77c7c70d435ad8ebce",
+    "published_sha256": "e25443ece17325e8730265876b03d4ab546dea0816c5a4e4989c4f6accec7566",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_regime_portfolio.py",
+    "source_sha256": "cb26da590f21ac9608c93358c0019401ce430b8cbcde25111f83b8aa113d2bb7",
+    "published_sha256": "f4cc4722f86e0f3527ce33b313ae2eeac1e3897f844fb59fe0a6107f632428e4",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_regime_v2.py",
+    "source_sha256": "c8beae1d0312a9b5b64d4f10122e39fbc90c121707e70d70757d1d8d22e9a715",
+    "published_sha256": "55f66703da95d9e55b9a8e74e5f8d0aff8b90833f25b408f84b4ff012860959d",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_regime_v2_portfolio.py",
+    "source_sha256": "d800b0929a46328b4362fbf3f59f3bac335b73f735f3b02641d8c8b9c8648994",
+    "published_sha256": "dee46e832eeac16feb46fefc1f28e75621d2ff1567aa857c61b3ac0b6ea9a336",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/grid_v2.py",
+    "source_sha256": "a7b801c782959391d6ed6d3c6781c40ba06b73f6b55bd46af6b9047c56950544",
+    "published_sha256": "8a843bd804ebf54ea527c60c20491f57981d8e1048a37c556ee16ae318461c83",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/grid_v2_report.py",
+    "source_sha256": "0cfa626f116c21ecaff98e6fd831f83ba485e17d44666e47fbac702db80ce7ad",
+    "published_sha256": "7f16f58d1ab4fdf63e34adc91ac5afa1187bae9707a248b91e31424e0b851b1c",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/old_regime_data.py",
+    "source_sha256": "2a38ce8c91fcde9ebcc67b52dbd10d58dff1779e18d6d74ffb0f0ff5e341312d",
+    "published_sha256": "25aa627b4286331335ac6dd448af7667c569d1d2405594c96383b263fb35b775",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/pair_compare.py",
+    "source_sha256": "8fffd9d48208d81c7ba5a1a2a99113900358e2121208a57a94b85dfbe3d3e799",
+    "published_sha256": "62ba4cb4e50e8f72bfa914da1442ac748ebab993e513ebaecbe45287aeab9c3b",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/pair_v2_complete.py",
+    "source_sha256": "4f95b46e892a280a1d524ddfad6533d84419a2863f0fbb88b7ac0de7702b1155",
+    "published_sha256": "7f566cfe70e98d26c83cb401dce7769f3a1fcb79dc6bb5681fb3659afaceb977",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": false
+  },
+  {
+    "file": "scripts/profit_audit.py",
+    "source_sha256": "62d9ff166531384f0aa852b79f735cf8e0515437f54703462015910aa0a19786",
+    "published_sha256": "f416bd012ba9a121d700c135b7fa4db92b44618a52be8ece21a901bef1e82526",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/report.py",
+    "source_sha256": "1d707fb8f4cdc1a56e7ea9032fb0cba440d01429eeaead454806690998873482",
+    "published_sha256": "26408efb15a53038809b36e43356979a479f6051cbc48fb36162ccda51cf5c8a",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  },
+  {
+    "file": "scripts/summarize.py",
+    "source_sha256": "8ee563597aa11945fb287ad1f15be298f8c6c9b01ce9f17742cb47c5a790312c",
+    "published_sha256": "a1805eadc29005a2faf6ca05ed8e8bae6117b06e7cd7bb3e5b1e6f6b965e8da8",
+    "kind": "historical_source_snapshot",
+    "portable_root_changed": true
+  }
+]

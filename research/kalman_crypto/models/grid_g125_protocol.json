@@ -1,0 +1,15 @@
+{
+  "rules": [
+    "6%",
+    "7%",
+    "8%",
+    "10%",
+    "12%",
+    "8/10/12%-120h",
+    "6/8% adaptive",
+    "6/10% adaptive"
+  ],
+  "holdout": "none genuinely prospective",
+  "minute": "matched 21d five coins with 17-coin hourly market signal; strict volume cap per candle; no same bar sale",
+  "episode": "report clustered PNL and paired bootstrap with dependence caveat"
+}

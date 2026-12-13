@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "target60",
+    "active_restart": true,
+    "replay_match": true,
+    "bars": 4309,
+    "coins": 17,
+    "liq_ret": 0.8329809555530199,
+    "mdd": -0.5618810099933258,
+    "buys": 122,
+    "cycles": 87,
+    "ledger_n": 235
+  },
+  {
+    "rule": "target80",
+    "active_restart": true,
+    "replay_match": true,
+    "bars": 4309,
+    "coins": 17,
+    "liq_ret": 0.9082345788568258,
+    "mdd": -0.6213486052505823,
+    "buys": 113,
+    "cycles": 66,
+    "ledger_n": 217
+  }
+]

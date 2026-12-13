@@ -21,3 +21,9 @@ Moved from kimtk94/Codex (draft PR #1402, branch strategy/kalman-trend-v1) on 20
 **Workflows**
 - Most workflows run on pushes to `main` that touch their folder. The paper-weight table can also be run by hand from Actions.
 - `kalman-v4data.yml` and `kalman-v4.yml` need an Environment named `TaehoonServer` with the secret `FRED_API_KEY` (Settings → Environments).
+
+## Crypto grid research (separate, offline only)
+
+- [Crypto research handoff](research/kalman_crypto/README.md)
+- [Key results and limitations](research/kalman_crypto/docs/HANDOFF.md)
+- [Task registry](research/kalman_crypto/docs/TASK_REGISTRY.md)

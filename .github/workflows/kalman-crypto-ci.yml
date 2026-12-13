@@ -1,0 +1,28 @@
+name: KALMAN crypto research CI
+on:
+  pull_request:
+    paths:
+      - 'research/kalman_crypto/**'
+      - '.github/workflows/kalman-crypto-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/kalman_crypto/**'
+      - '.github/workflows/kalman-crypto-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/kalman_crypto/requirements.txt
+      - run: python -m compileall -q research/kalman_crypto/scripts
+      - run: python research/kalman_crypto/verify_evidence.py
+      - run: python research/kalman_crypto/prepare_workspace.py
+      - run: python research/kalman_crypto/smoke_test.py --workdir research/kalman_crypto/.work

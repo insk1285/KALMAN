@@ -1,0 +1,387 @@
+[
+  {
+    "file": "evidence/grid_adaptive_results.csv",
+    "rows": 36,
+    "sha256": "a208de170fc7740ca992771955573133d83e2c39bf2d8f045247cf86fd95b675",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_adaptive_v2_early_results.csv",
+    "rows": 12,
+    "sha256": "6e4a3a1066829c8025af36763bc6aff553c0f0241d3688427cdf0f7b8ef98b1e",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_adaptive_v2_results.csv",
+    "rows": 30,
+    "sha256": "5fcbed2c340fa05de364f5a3a8563af1ca02a8a5762f0718049fe5b5590ca3f6",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_crash_core_results.csv",
+    "rows": 24,
+    "sha256": "1287936bde2dba543567bc2cc7ad9e4a3a84b15d35f092884825917867d6f569",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_crash_episode_rebound.csv",
+    "rows": 69,
+    "sha256": "85243e52b96b01c86d400e8a34376e6f28822ea326a8be96f3938fade2eacb0d",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_crash_expanded_results.csv",
+    "rows": 16,
+    "sha256": "5dbffb918748a0c84d1b98c773936cd5f86523773f9c21a942edfcee447a9c32",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_crash_inverse_results.csv",
+    "rows": 12,
+    "sha256": "257fc19c50296ff90c66841245c9cf681616864541bdddf3944ce4009562f71d",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_crash_minute_results.csv",
+    "rows": 6,
+    "sha256": "d450bec14ba61ab9e6823c4813250d4b94299196f1c55a7703e02abc402bd34b",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_21d_results.csv",
+    "rows": 520,
+    "sha256": "e874b1a1034c9d9633e7b9ba8c48c3e5586215f7e35e255196f4d44b3e4962c8",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_cash_recycle_results.csv",
+    "rows": 72,
+    "sha256": "8cb8d9c82c665a70a360df2ab240e560c60526080190c300d82833915d585429",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_fine_results.csv",
+    "rows": 60,
+    "sha256": "d60d20e81288061e6011b9952669cb31a761fb7a646720f48b0728963c1e101f",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_holdout_results.csv",
+    "rows": 520,
+    "sha256": "4265376dfdf7dfaf8da14ffd7c5c189bde2217433eb90714a74cc397644ca7f1",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_long_results.csv",
+    "rows": 300,
+    "sha256": "c1f59b8988d0d1d3375500d26632d3c36af18cecf17be91bf53ad7f099d51d7d",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_prediction_results.csv",
+    "rows": 360,
+    "sha256": "f6ed872eaf3f911fd097618f8580438abc649a767649fed27038f0587b19eae0",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_rotation_results.csv",
+    "rows": 144,
+    "sha256": "cf7f6da9b33066e3857fba6efe66401761d8bd60b2cc6efb185ab95c479f941e",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_cross_seen_results.csv",
+    "rows": 8840,
+    "sha256": "72e9c682806da65d1fa8fca7d4d820ca66d76f6a7fb6e2d4f049ab033b623a50",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g101_additional_results.csv",
+    "rows": 21,
+    "sha256": "312ad2f4d91dfdf65eed6ac9d5b6e9e659b20b3c54ff93df8c9951f46e98fa44",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g101_core_results.csv",
+    "rows": 28,
+    "sha256": "592cf250146a5817d39d4a2a3b545a0bafbc1fe45d6e8f7c44cd999a7ec5483b",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g107_additional_results.csv",
+    "rows": 18,
+    "sha256": "3a0b6450b8bd10ffead9d800c247d2551912a627ed2cdb143b39f4432b0070f1",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g107_core_results.csv",
+    "rows": 26,
+    "sha256": "d7048e7ed2a7008955c9ddd44d76f79cdd394057e20d084cba657b07e4e0269b",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g113_additional_results.csv",
+    "rows": 18,
+    "sha256": "952ec64432a3684bf4040ef7c57ca18bd21559c07fe5f0232e957470c9f55210",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g113_core_results.csv",
+    "rows": 18,
+    "sha256": "c69b3b1ade8e7735df4cf4f73f3691d371c051d0a66cc7556b2c11ac99af1c04",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g119_additional_results.csv",
+    "rows": 21,
+    "sha256": "467ed6f06e9606c910e683fbdbeae1020e2cd2e11770fd4d2d7714bbcfe09965",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g119_core_results.csv",
+    "rows": 22,
+    "sha256": "54825c6d005346bd451a53175c651d3eda5594caf9dbbd9d32bd369e89a89434",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g123_conditional_excursion.csv",
+    "rows": 799,
+    "sha256": "6c5938a76c25fd486e6f599f2c145beb4d4cdb0ac933a6821d5b99a96edd3287",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g123_continuation_eval.csv",
+    "rows": 799,
+    "sha256": "0d1ec70476cd93b8f7ca666b67f55a84c7c796a5851af192b8c4d61f43fb093c",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_additional_results.csv",
+    "rows": 21,
+    "sha256": "a03f7004377e6fd8ffe908916bc894ffa7bb4262df3d594ac079009b60be70a6",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_core_results.csv",
+    "rows": 20,
+    "sha256": "99a09ffe98158166baffa713d3172e7b1f162108b87ba480a458983a60fe8b1f",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_events_full180_strict_target60.csv",
+    "rows": 122,
+    "sha256": "6bb9d6ea46e904151121834df809365ab1f31346934f495f318c22603a243ba0",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_events_full450_strict_target120.csv",
+    "rows": 416,
+    "sha256": "cad9888a7307fdb0041501160ebaf3bd3df73fc347c3a78986e6ef0b21d0565b",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_events_full450_strict_target60.csv",
+    "rows": 459,
+    "sha256": "d3dc310a13869e9c509ca3398aef1adcd8fac501fb4e5781a848b848993a5d8e",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g125_minute_results.csv",
+    "rows": 32,
+    "sha256": "2ed77fdd066a4c0b7b39ebd280e30ea572a6dd0d2bc52a41eef427ebf6c316f5",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g129_episode_audit.csv",
+    "rows": 10,
+    "sha256": "4b3631bda06cf3007c8577032b9cc1f6159665531c2e4e0a612e1db57fbd5370",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g131_additional_results.csv",
+    "rows": 18,
+    "sha256": "f6fe402f45fa8601cf0444b06648621c2e0e8b921516b6b20f6a95a5fdd8db72",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g131_core_results.csv",
+    "rows": 20,
+    "sha256": "8d30c1778094b51ef3e1de67ebc6dde640cd4046f36469421d896603232d7bb5",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g131_minute_results.csv",
+    "rows": 6,
+    "sha256": "a33089dfac23eb910ad22b9d12dd8e22d8c5ec22c00be08907ee3131e54c938a",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g131_omit_results.csv",
+    "rows": 2,
+    "sha256": "a6fcb01dba293a471acb070584c65fc57c10317f3981194bb22a4f71b872c24f",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g133_fixed_entry_horizons.csv",
+    "rows": 581,
+    "sha256": "baacc6e3a5180479c73fa465c543fe753a9092907f8aed27fae279d23b3aa6ef",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g96_core_results.csv",
+    "rows": 16,
+    "sha256": "4c25494053ed80d2f5875d1e4a01db1e817272802c793d6175518abff7bd2cb7",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g96_long_results.csv",
+    "rows": 5,
+    "sha256": "2abb7112bc8333ee4359d7604642829fed5ca6c48fe6d896be2fc8ffeb021c7e",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g96_pretrain_results.csv",
+    "rows": 5,
+    "sha256": "49f1a2d4712f788965cb1708a619f4e461792781bd80b2832971896f86eb0537",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_g97_episode_forecast.csv",
+    "rows": 31,
+    "sha256": "60db018923bb234d8801dff7c246424f627731dabc0246b9c010c8d4544f258c",
+    "kind": "historical_backtest_audit",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v3_external_results.csv",
+    "rows": 152,
+    "sha256": "8a06e690ee426a6b526eb71b3ccef345f23d9b5ecc3da6ec9978d72199cf6975",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v3_known_results.csv",
+    "rows": 190,
+    "sha256": "eaf3d148efde26325386763c1ce60b993383df74aaabac07fe4ea0c179a51c14",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v3_lowrisk_results.csv",
+    "rows": 108,
+    "sha256": "0e90ffc577002da188324fc55b4b675c4825617f967e1c197ef9d634246adc22",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v3_stress_results.csv",
+    "rows": 207,
+    "sha256": "96c69c818bf5927308e735736ac219c0a0720b9b77e3071b23b89dd3d6eece15",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v4_known_results.csv",
+    "rows": 198,
+    "sha256": "e9e1dd9e256ee45b3ec360c9c49c08826fc4084dd3462133d19bbb0d761e26c5",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v4_new_results.csv",
+    "rows": 176,
+    "sha256": "2f693eb59c464ef1db0d68a054cdf25f88bab88cbb8eb927caa49a942e36746a",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v4_portfolio_results.csv",
+    "rows": 48,
+    "sha256": "191010fe811b16248bbbc17607dca86ec70c08de808b5af1ebc960f618a4e2bd",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v5_balance_results.csv",
+    "rows": 2,
+    "sha256": "df41016a2ae2442a24769fd6f8bf814fa2e18447f6ba9d5031a5c59584d40ea5",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v5_portfolio_results.csv",
+    "rows": 11,
+    "sha256": "e7dcd60cda879528c19b87926ce780f922d22dacf92208b9aa30f31792da93b4",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v5_single_results.csv",
+    "rows": 374,
+    "sha256": "597da618a1d93caee331619ba02b05686482bbb078c10c505367b8635d89b4a8",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_order_v5_support_results.csv",
+    "rows": 68,
+    "sha256": "51fd4cfbb29720d112c19cea24c4585755800639e45afabe38a45a1133b137a3",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_phase_omission_results.csv",
+    "rows": 3,
+    "sha256": "88b87cad50918d9ba42a534aa2fe288e8b579d4b872d2e56d5bb561732c6af02",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  },
+  {
+    "file": "evidence/grid_phase_results.csv",
+    "rows": 27,
+    "sha256": "cf9bec880c75a4b71327a0587507a0ce41b74cff02f28612bc7d5bbfe039e00c",
+    "kind": "aggregate_results",
+    "independent_holdout": false
+  }
+]
