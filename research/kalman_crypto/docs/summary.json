@@ -38,5 +38,15 @@
     "historical_recovery_candles": 902,
     "actual_orders": 0,
     "note": "No new strategy-search runs. Prior tally unchanged."
+  },
+  "current_batch_G147_G150": {
+    "historical_engineering_replays": 10,
+    "prospective_scored_hours": 0,
+    "overlap_verified": 3400,
+    "valid_depth_snapshots": 43,
+    "depth_scenarios": 9,
+    "gap_neighbor_checks": 4,
+    "actual_orders": 0,
+    "note": "No new exploratory runs; prior tally unchanged."
   }
 }

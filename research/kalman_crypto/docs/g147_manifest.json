@@ -1,0 +1,30 @@
+[
+  {
+    "file": "scripts/grid_g148_gap.py",
+    "text_sha256": "9e6862e4212256c6a499fb7d5ac98b853cdada6063269de8fca50d3f161c1942"
+  },
+  {
+    "file": "scripts/grid_g149_depth.py",
+    "text_sha256": "64ba3ec3a9e046c3208cf11292079340bafa74981e29d1adfa641a424b690326"
+  },
+  {
+    "file": "scripts/grid_g150_funding.py",
+    "text_sha256": "8eb34cc286a30aeffa9116df07e2a3617318abc234e7c39c9c5c7a109c2766a8"
+  },
+  {
+    "file": "evidence/grid_g147_capture_summary.json",
+    "text_sha256": "2f493bd5eec6d05b824940998abb7e7f7f88f257744fd56301b4eacc38c7d341"
+  },
+  {
+    "file": "evidence/grid_g148_gap_evidence.json",
+    "text_sha256": "3535c365161de6229bceec680322e9d5dac004c40b2c7276c5c103a6bef78a43"
+  },
+  {
+    "file": "evidence/grid_g149_depth_summary.json",
+    "text_sha256": "a9a1454b6613cc86e0f825e46bb1d1fe2c8758f6f18a1b07eaaeccd5d63f9459"
+  },
+  {
+    "file": "evidence/grid_g150_funding_sensitivity.csv",
+    "text_sha256": "1014371e25a86aa796eeff63e56df94196818bf0ea46fe7e55a7fc10a1ea8789"
+  }
+]

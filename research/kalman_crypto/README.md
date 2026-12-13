@@ -52,3 +52,7 @@ Python 3.12 권장. 원래 검증 환경 Windows, NumPy 2.5.4, requests 2.34.2. 
 
 - [Recovery, timeout, capital sensitivity](docs/G143_G146.md)
 - Use grid_g144_recovery.py --capture for manual frozen capture; do not run the unlocked legacy capture concurrently.
+
+## G147–G150
+
+- [Gap, visible-depth and funding diagnostics](docs/G147_G150.md)

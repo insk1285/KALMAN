@@ -60,3 +60,17 @@
 | G146 | Hypothetical historical sensitivity complete | 2/3/4% cash sidecar, reservation haircut and invested-capital metrics |
 
 G147–G150 next: independent capture; distinguish missing/no-trade data; isolated depth execution; cash and cost feasibility. No continuous automation or actual trading.
+
+
+## G147–G150 execution
+
+[Detailed evidence](G147_G150.md)
+
+| ID | State | Evidence |
+|---|---|---|
+| G147 | Ready, zero scored hours | 17 markets, 3,400 matching candles |
+| G148 | Diagnostic implemented | 5/5 tests, DOT three granularities, 4/4 neighbor checks |
+| G149 | Snapshot diagnostic complete | 43 valid snapshots, 9 scenarios, shared-depth tests |
+| G150 | Historical capacity sensitivity complete | 10 matched regressions, reservation and static cash separation |
+
+G151–G154: prospective coverage; shock-time quote diagnostics; separate reservation/cash sensitivity; uncertainty and reproducibility. No actual orders or background operation.
