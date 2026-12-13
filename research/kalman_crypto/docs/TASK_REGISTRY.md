@@ -46,3 +46,17 @@
 | G144 | P0 | 장기 공백 데이터 페이지 복구와 체크포인트 단일 작성자 잠금 |
 | G145 | P0 | 72h 초과 잔량 원인과 실행 지연의 별도 진단 (모의 계좌와 분리) |
 | G146 | P1 | 실제 자본 사용량·현금 이자·거래비용 민감도 및 동일 위험 비교 |
+
+
+## G143–G146 execution
+
+[Detailed evidence and handoff](G143_G146.md)
+
+| ID | State | Evidence |
+|---|---|---|
+| G143 | Ready, no prospective scored hours yet | 17/17 markets, 3,400 overlap checks |
+| G144 | Bounded recovery and local writer lock implemented | 902/902 recovered public candles; synthetic gap/conflict/budget/process/crash tests |
+| G145 | Historical diagnostic complete | 10 matched engineering replays; time-exit constraints attributed |
+| G146 | Hypothetical historical sensitivity complete | 2/3/4% cash sidecar, reservation haircut and invested-capital metrics |
+
+G147–G150 next: independent capture; distinguish missing/no-trade data; isolated depth execution; cash and cost feasibility. No continuous automation or actual trading.

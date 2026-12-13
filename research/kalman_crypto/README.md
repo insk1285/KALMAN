@@ -47,3 +47,8 @@ Python 3.12 권장. 원래 검증 환경 Windows, NumPy 2.5.4, requests 2.34.2. 
 
 - [고정 비교군과 독립 미래 검증](docs/G137_G142.md)
 - [사전 등록 프로토콜](models/grid_g137_protocol.json)
+
+## G143–G146
+
+- [Recovery, timeout, capital sensitivity](docs/G143_G146.md)
+- Use grid_g144_recovery.py --capture for manual frozen capture; do not run the unlocked legacy capture concurrently.
