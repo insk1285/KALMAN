@@ -1,0 +1,52 @@
+[
+  {
+    "active_restart": true,
+    "bars": 4309,
+    "buys": 122,
+    "cycles": 87,
+    "matched_historical_replay": true,
+    "mdd_pct": -0.5618810099933258,
+    "ret_pct": 0.8329809555530199,
+    "rule": "target60"
+  },
+  {
+    "active_restart": true,
+    "bars": 4309,
+    "buys": 113,
+    "cycles": 66,
+    "matched_historical_replay": true,
+    "mdd_pct": -0.6213486052505823,
+    "ret_pct": 0.9082345788568258,
+    "rule": "target80"
+  },
+  {
+    "active_restart": true,
+    "bars": 4309,
+    "buys": 108,
+    "cycles": 38,
+    "matched_historical_replay": true,
+    "mdd_pct": -0.6648159478882976,
+    "ret_pct": 1.0485398854782835,
+    "rule": "target120"
+  },
+  {
+    "active_restart": true,
+    "bars": 4309,
+    "buys": 108,
+    "cycles": 20,
+    "matched_historical_replay": true,
+    "mdd_pct": -0.6646557580695434,
+    "ret_pct": 1.048684220399787,
+    "rule": "target150"
+  },
+  {
+    "active_restart": true,
+    "bars": 4309,
+    "buys": 107,
+    "cycles": 0,
+    "matched_historical_replay": true,
+    "mdd_pct": -0.6650721691623063,
+    "ret_pct": 0.9639245315115064,
+    "rule": "hold72"
+  }
+]

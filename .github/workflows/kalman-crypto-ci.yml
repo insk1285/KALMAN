@@ -1,4 +1,4 @@
-name: KALMAN crypto research CI
+﻿name: KALMAN crypto research CI
 on:
   pull_request:
     paths:
@@ -26,3 +26,7 @@ jobs:
       - run: python research/kalman_crypto/verify_evidence.py
       - run: python research/kalman_crypto/prepare_workspace.py
       - run: python research/kalman_crypto/smoke_test.py --workdir research/kalman_crypto/.work
+      - run: python research/kalman_crypto/verify_g137.py
+      - run: python -c "import sys; sys.path.insert(0, 'research/kalman_crypto/.work'); import grid_g137_compare; grid_g137_compare.tests()"
+      - run: python research/kalman_crypto/.work/grid_g138_forward.py --test
+
