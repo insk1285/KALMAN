@@ -1,0 +1,101 @@
+import { GridDesigner } from "@/components/GridDesigner";
+import { OrderLedger } from "@/components/OrderLedger";
+import { Card, Disclaimer, Grid, Page, Stat, Status, Tag } from "@/components/ui";
+import { loadAll } from "@/lib/data";
+import { kst, krw, num, price } from "@/lib/format";
+
+export const revalidate = 60;
+export const metadata = { title: "Grid Manager" };
+
+export default async function GridManager() {
+  const { snap, market } = await loadAll();
+  const p = snap.protocol;
+  const lots = snap.paper.open_lots;
+  const now = Date.now();
+  const age = (t: string) => (now - Date.parse(t)) / 3.6e6;
+  const overdue = lots.filter((l) => age(l.entry_utc) > p.time_exit_hours);
+  const quotes = (market.radar?.coins ?? []).map((c) => ({ coin: c.coin, price: c.price, depth: c.depth1pctKrw }));
+  const t = snap.risk.timeout.filter((r) => r.period === "full450");
+  const label = (r: string) => snap.rule_labels[r] ?? r;
+
+  return (
+    <Page title="Grid Manager" sub="그리드별 매수·보유·매도 상태, 재고와 회수 관리">
+      <Disclaimer>모의 장부만 표시합니다. 이 앱에는 거래소 주문 기능과 API 키 입력란이 없습니다.</Disclaimer>
+      <Grid cols={4}>
+        <Stat label="미회수 주문 (모의)" value={`${lots.length}건`} hint={snap.paper.updated_utc ? `엔진 갱신 ${kst(snap.paper.updated_utc)}` : "독립 모의 운용 기록 없음"} />
+        <Stat label={`${p.time_exit_hours}h 초과 재고`} value={`${overdue.length}건`} tone={overdue.length ? "down" : ""} />
+        <Stat label="그리드 한도" value={`${p.max_units_per_coin} / ${p.max_global_units}단위`} hint="코인별 / 전체" />
+        <Stat label="기본 매수 간격" value={`${(p.entry_gap * 100).toFixed(0)}%`} hint={`주문 ${krw(p.notional_krw)} · 확대 ${krw(p.large_notional_krw)}`} />
+      </Grid>
+
+      <Card title="모의 계좌별 주문 상태 (독립 미래 검증)">
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>계좌</th><th className="n">현금</th><th className="n">매입원가</th><th className="n">실현손익</th><th className="n">미회수</th><th className="n">체결</th></tr></thead>
+            <tbody>
+              {snap.paper.accounts.map((a) => (
+                <tr key={a.rule}>
+                  <td>{label(a.rule)}</td><td className="n">{krw(a.cash_krw)}</td><td className="n">{krw(a.cost_krw)}</td>
+                  <td className="n">{krw(a.realized_krw)}</td><td className="n">{a.open_orders}</td><td className="n">{a.fills}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 style={{ fontSize: 13.5, margin: "16px 0 8px" }}>재고 (주문별 매입가·수량·보유시간)</h3>
+        {lots.length ? (
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th>계좌</th><th>코인</th><th>상태</th><th>매수</th><th className="n">매입가</th><th className="n">수량</th><th className="n">원가</th><th className="n">손익분기</th><th className="n">목표가</th><th className="n">보유</th><th>사유</th></tr></thead>
+              <tbody>
+                {lots.map((l, i) => {
+                  const h = age(l.entry_utc);
+                  return (
+                    <tr key={i} className={h > p.time_exit_hours ? "hl" : ""}>
+                      <td>{label(l.rule)}</td><td>{l.coin}</td><td><Tag>{l.status ?? "filled"}</Tag></td><td>{kst(l.entry_utc)}</td>
+                      <td className="n">{price(l.entry_price)}</td><td className="n">{l.qty}</td><td className="n">{krw(l.cost_krw)}</td>
+                      <td className="n">{price((l.entry_price * (1 + p.fee_per_side)) / (1 - p.fee_per_side))}</td>
+                      <td className="n">{l.target_price ? price(l.target_price) : "–"}</td>
+                      <td className={`n ${h > p.time_exit_hours ? "down" : ""}`}>{num(h, 0)}h</td><td>{l.reason ?? "–"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="empty">미회수 재고 없음 — 독립 미래 검증 시작 ({kst(p.prospective_start_utc)}) 이후 모의 체결 0건</p>
+        )}
+      </Card>
+
+      <Card title="그리드 생성 (설계 시뮬레이터)">
+        {quotes.length ? <GridDesigner quotes={quotes} fee={p.fee_per_side} defaultNotional={p.notional_krw} maxUnits={p.max_units_per_coin} /> : <p className="empty">시세 수신 실패</p>}
+      </Card>
+
+      <Card title={<>72시간 초과 주문 진단 <Tag>과거 G145</Tag></>}
+        note="시간 청산은 보장되지 않습니다: 최소 주문금액 5,000원 미만 잔량과 캔들 거래량 참여 제한(0.01%) 때문에 기한을 넘긴 주문이 생깁니다.">
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>전략 (450일)</th><th className="n">매수</th><th className="n">청산 기한 도래</th><th className="n">72h 초과</th><th className="n">초과 후 청산</th><th className="n">기간 말 보유</th><th className="n">초과분 중앙 보유</th><th className="n">최장 보유</th><th className="n">최소금액 미달 시도</th><th className="n">거래량 제한 시도</th></tr></thead>
+            <tbody>
+              {t.map((r) => (
+                <tr key={r.rule as string}>
+                  <td>{label(r.rule as string)}</td><td className="n">{r.buys}</td><td className="n">{r.due_orders}</td>
+                  <td className="n">{r.over72_orders}</td><td className="n">{r.over72_closed}</td>
+                  <td className="n">{(r.over72_still_held as number) > 0 ? <Status level="serious">{String(r.over72_still_held)}</Status> : 0}</td>
+                  <td className="n">{r.median_age_over72}h</td><td className="n">{r.max_age_hours}h</td>
+                  <td className="n">{r.below_minimum_attempts}</td><td className="n">{r.standalone_volume_attempts}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <Card title={<>주문 이력 — 발생 사유와 적용 전략 <Tag>과거 모의 · 12% 익절 · 450일</Tag></>}
+        note="각 주문은 시장 동시 급락 사건 이후 모형 점수 97% 이상에서 2% 그리드로 발생했습니다. 엄격 체결(편도 0.1% 수수료, 가격 교차 0.15%, 참여율 0.01%).">
+        <OrderLedger rows={snap.orders.rows} timeExit={p.time_exit_hours} />
+      </Card>
+    </Page>
+  );
+}
