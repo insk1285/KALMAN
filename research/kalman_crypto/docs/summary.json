@@ -30,5 +30,13 @@
     "max_accounting_error": 3.812601789832115e-09,
     "note": "Historical repeat runs count toward conversational tally. Five additional engineering regressions not counted. Prior latest_verified_runs field refers to G131 import.",
     "actual_orders": 0
+  },
+  "current_batch_G143_G146": {
+    "historical_engineering_replays": 10,
+    "prospective_scored_hours": 0,
+    "overlap_verified": 3400,
+    "historical_recovery_candles": 902,
+    "actual_orders": 0,
+    "note": "No new strategy-search runs. Prior tally unchanged."
   }
 }

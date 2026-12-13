@@ -56,3 +56,8 @@
 ## 7. 최신 G137–G142 (후속 연구)
 
 [사전 등록 및 동일 사건 제외 검증](G137_G142.md)을 참조한다. 24개 추가 과거 실행 완료. 전체 누적 대화 기준 27,248회(기존과 중복 포함). 6/8/12/15% 및 72h 비교군을 고정했다. 12월 14일 00:00 KST부터 미래 공통 완료 시간봉을 사용한다. 450일 전체 72h +3.787%와 동일 상위3개 제외 +0.584%를 구분한다. 450일 72h는 가상 현금 연복리 3%보다 약 5,438원 높지만 최근 180일은 미달했다. 신규 사전 캡처 평가 0시간, 주문 0건. 실제 거래/상시 운용 없음.
+
+
+## 8. G143–G146 operations and diagnostics
+
+[See G143–G146](G143_G146.md). G137.1 unchanged. Manual wrapper validates paginated recovery and enforces local OS writer lock; use in place of unlocked legacy capture. 902/902 public historical recovery comparisons and 10 matched historical engineering replays. No prospective scored hours as of 23:49 KST. Idle cash yield is a hypothetical sidecar, not a trading rule or actual product. No actual orders. Engineering replays are not independent evidence.
