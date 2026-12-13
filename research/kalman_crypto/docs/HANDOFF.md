@@ -61,3 +61,8 @@
 ## 8. G143–G146 operations and diagnostics
 
 [See G143–G146](G143_G146.md). G137.1 unchanged. Manual wrapper validates paginated recovery and enforces local OS writer lock; use in place of unlocked legacy capture. 902/902 public historical recovery comparisons and 10 matched historical engineering replays. No prospective scored hours as of 23:49 KST. Idle cash yield is a hypothetical sidecar, not a trading rule or actual product. No actual orders. Engineering replays are not independent evidence.
+
+
+## 9. G147–G150 feasibility
+
+[See G147–G150](G147_G150.md). G137.1 unchanged. No scored future hours at 23:54 KST. DOT historical gap consistent with provider no-trade hour; no synthetic candles. 43 valid depth snapshots and nine independent scenarios; no real fills or account changes. Ten matched historical regressions quantify peak simultaneous reservation and static cash separation. Historical capacity is not a future capital requirement. No actual orders or continuous execution.
