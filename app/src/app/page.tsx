@@ -4,7 +4,7 @@ import { Card, Disclaimer, Grid, Meter, Page, Stat, Status, Tag } from "@/compon
 import { loadAll } from "@/lib/data";
 import { kst, krw, pct, pp } from "@/lib/format";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
   const { snap, market, alerts, gate, source } = await loadAll();

@@ -203,4 +203,10 @@ table { border-collapse: collapse; width: 100%; }
   .hero { grid-row: auto; }
   .hbar { grid-template-columns: 96px 1fr 84px; }
   .flow { grid-template-columns: 1fr; }
+  /* KPI tiles stay two-up on phones; the hero tile takes the full row. */
+  .grid:has(> .stat) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid:has(> .stat) > .hero { grid-column: 1 / -1; }
+  .stat { padding: 11px 12px; }
+  .stat-v { font-size: 19px; }
+  .hero .stat-v { font-size: 28px; }
 }

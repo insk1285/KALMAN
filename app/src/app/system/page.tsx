@@ -4,7 +4,7 @@ import { kst, num } from "@/lib/format";
 import { driveConfigured } from "@/lib/drive";
 import { DRIVE_FILES } from "@/lib/snapshot";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "System Monitor" };
 
 const STATE: { name: string; state: string; level: "good" | "warning" | "serious" }[] = [

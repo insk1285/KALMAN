@@ -4,7 +4,7 @@ import { Card, Disclaimer, Grid, Page, Stat, Status, Tag } from "@/components/ui
 import { loadAll } from "@/lib/data";
 import { kst, krw, num, price } from "@/lib/format";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Grid Manager" };
 
 export default async function GridManager() {

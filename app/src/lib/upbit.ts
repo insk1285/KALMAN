@@ -5,14 +5,50 @@ import { buildRadar, type Book, type Candle, type RadarParams, type RadarResult 
 const BASE = "https://api.upbit.com/v1";
 const HOUR = 3_600_000;
 
-async function getJson<T>(url: string, revalidate: number): Promise<T> {
-  const res = await fetch(url, {
-    headers: { accept: "application/json" },
-    next: { revalidate },
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) throw new Error(`${res.status} ${url.replace(BASE, "")}`);
-  return (await res.json()) as T;
+// In-process cache + rate limiter. Pages render on every request (never stale HTML);
+// only real network calls are throttled, so warm renders are instant.
+const memo = new Map<string, { at: number; ttl: number; value: Promise<unknown> }>();
+let recent: number[] = [];
+const MAX_PER_SEC = 8; // Upbit public quotation limit is 10 req/s per IP
+
+async function throttle(): Promise<void> {
+  for (;;) {
+    const now = Date.now();
+    recent = recent.filter((t) => now - t < 1000);
+    if (recent.length < MAX_PER_SEC) {
+      recent.push(now);
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 1000 - (now - recent[0]) + 5));
+  }
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    await throttle();
+    const res = await fetch(url, {
+      headers: { accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 429 && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+      continue;
+    }
+    if (!res.ok) throw new Error(`${res.status} ${url.replace(BASE, "").split("?")[0]}`);
+    return (await res.json()) as T;
+  }
+}
+
+function getJson<T>(url: string, ttlSec: number): Promise<T> {
+  const now = Date.now();
+  const hit = memo.get(url);
+  if (hit && now - hit.at < hit.ttl) return hit.value as Promise<T>;
+  const value = fetchJson<T>(url);
+  memo.set(url, { at: now, ttl: ttlSec * 1000, value });
+  value.catch(() => memo.delete(url)); // never cache failures
+  if (memo.size > 200) for (const [k, v] of memo) if (now - v.at >= v.ttl) memo.delete(k);
+  return value;
 }
 
 interface UpCandle {
@@ -26,10 +62,15 @@ interface UpCandle {
 
 /** Completed hourly candles, ascending (up to 199). */
 export async function hourlyCandles(coin: string): Promise<Candle[]> {
-  const raw = await getJson<UpCandle[]>(`${BASE}/candles/minutes/60?market=KRW-${coin}&count=200`, 120);
-  const now = Date.now();
+  // `to` = start of the current hour: Upbit returns only bars that closed before it, so the
+  // in-progress bar is excluded and the response for a given hour never changes (cache 1h).
+  // A 60s grace after the hour lets Upbit finalize the last bar before it is cached.
+  const hourStart = new Date(Math.floor((Date.now() - 60_000) / HOUR) * HOUR).toISOString().slice(0, 19) + "Z";
+  const raw = await getJson<UpCandle[]>(
+    `${BASE}/candles/minutes/60?market=KRW-${coin}&count=200&to=${encodeURIComponent(hourStart)}`,
+    3600,
+  );
   return raw
-    .filter((r) => Date.parse(`${r.candle_date_time_utc}Z`) + HOUR <= now)
     .map((r) => ({
       t: r.candle_date_time_utc,
       o: r.opening_price,
@@ -47,7 +88,7 @@ interface UpBook {
 }
 
 export async function orderbooks(coins: string[]): Promise<Map<string, Book>> {
-  const raw = await getJson<UpBook[]>(`${BASE}/orderbook?markets=${coins.map((c) => `KRW-${c}`).join(",")}`, 30);
+  const raw = await getJson<UpBook[]>(`${BASE}/orderbook?markets=${coins.map((c) => `KRW-${c}`).join(",")}`, 20);
   const out = new Map<string, Book>();
   for (const b of raw) {
     const u = b.orderbook_units;
@@ -91,16 +132,11 @@ export async function loadMarket(coins: string[], params: RadarParams): Promise<
   const t0 = Date.now();
   const errors: string[] = [];
   const candles: { coin: string; candles: Candle[] }[] = [];
-  // Stay well under the public 10 req/s quotation limit.
-  for (let i = 0; i < coins.length; i += 6) {
-    const batch = coins.slice(i, i + 6);
-    const res = await Promise.allSettled(batch.map((c) => hourlyCandles(c)));
-    res.forEach((r, j) => {
-      if (r.status === "fulfilled") candles.push({ coin: batch[j], candles: r.value });
-      else errors.push(`${batch[j]}: ${String(r.reason).slice(0, 120)}`);
-    });
-    if (i + 6 < coins.length) await new Promise((r) => setTimeout(r, 700));
-  }
+  const res = await Promise.allSettled(coins.map((c) => hourlyCandles(c)));
+  res.forEach((r, j) => {
+    if (r.status === "fulfilled") candles.push({ coin: coins[j], candles: r.value });
+    else errors.push(`${coins[j]}: ${String(r.reason).slice(0, 120)}`);
+  });
   let books = new Map<string, Book>();
   let prices = new Map<string, number>();
   try {

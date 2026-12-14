@@ -228,7 +228,15 @@ export function buildRadar(
   const hours = Math.max(...usable.map((d) => d.candles.length));
   const grids = new Map(usable.map((d) => [d.coin, toGrid(d.candles, end, hours)]));
   const series = breadthSeries(grids, p);
-  const coins = usable.map((d) => analyzeCoin(d.coin, d.candles, d.price, d.book));
+  // Analyze on the hourly grid so "24h ago" is 24 hours ago even when a coin has gaps
+  // (same basis as the breadth flags). Gaps are reported from the raw series.
+  const coins = usable.map((d) => {
+    const grid = grids.get(d.coin)!.filter((x): x is Candle => x !== null);
+    const st = analyzeCoin(d.coin, grid, d.price, d.book);
+    const trailing = Math.round((end - toMs(d.candles[d.candles.length - 1].t)) / HOUR);
+    st.missingHours = missingHours(d.candles) + trailing;
+    return st;
+  });
   const med24 = median(coins.map((c) => c.r24));
   const lastFlags = (series[series.length - 1] as { flags?: Set<string> } | undefined)?.flags ?? new Set<string>();
   coins.forEach((c) => {

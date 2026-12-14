@@ -4,7 +4,7 @@ import { Card, Disclaimer, Grid, Meter, Page, Spark, Stat, Status, Tag } from "@
 import { loadAll } from "@/lib/data";
 import { kst, num, pct } from "@/lib/format";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Market Radar" };
 
 const LEAD = { "btc-first": "BTC 저점 선행", "alts-first": "알트 저점 선행", together: "동시", "n/a": "–" } as const;

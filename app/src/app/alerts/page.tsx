@@ -3,7 +3,7 @@ import { Card, Grid, Page, Stat, Status } from "@/components/ui";
 import { loadAll } from "@/lib/data";
 import { kst } from "@/lib/format";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Alert Center" };
 
 const AREA = { market: "시장", risk: "위험", system: "시스템", research: "연구" } as const;

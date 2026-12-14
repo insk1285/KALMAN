@@ -75,3 +75,14 @@ test("breadthSeries uses all coins as denominator", () => {
   const b = breadthSeries(g, P);
   assert.equal(b[b.length - 1].v, 0.5);
 });
+
+test("r24 uses clock hours when a coin has missing candles", () => {
+  // 100 before hour 120, 110 for hours 120-139, 80 from hour 140. Hours 130-139 are missing.
+  // Clock: 24h before hour 149 is hour 125 (110). Row-index 24 back would be hour 115 (100).
+  const closes = Array.from({ length: 150 }, (_, i) => (i >= 140 ? 80 : i >= 120 ? 110 : 100));
+  const gappy = series(closes).filter((_, i) => i < 130 || i >= 140);
+  const r = buildRadar([{ coin: "X", candles: gappy, price: null, book: null }], P);
+  const x = r.coins[0];
+  assert.ok(Math.abs(x.r24 - Math.log(80 / 110)) < 1e-12, `r24=${x.r24}`);
+  assert.equal(x.missingHours, 10);
+});

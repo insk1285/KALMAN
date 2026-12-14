@@ -4,7 +4,7 @@ import { loadAll } from "@/lib/data";
 import { krw, pct, pp } from "@/lib/format";
 import { median } from "@/lib/market-core";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Risk Manager" };
 
 function corr(a: number[], b: number[]) {

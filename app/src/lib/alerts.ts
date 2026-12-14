@@ -1,4 +1,5 @@
 import type { RadarResult } from "./market-core";
+import { kst } from "./format";
 import type { DataSource, Snapshot } from "./types";
 
 export type Level = "critical" | "serious" | "warning" | "good";
@@ -44,7 +45,7 @@ export function buildAlerts(snap: Snapshot, radar: RadarResult | null, marketErr
     if (radar.event?.linked) {
       a.push({ id: "event", level: radar.event.pastAgeGate ? "serious" : "warning", area: "market",
         title: radar.event.pastAgeGate ? `급락 사건 ${radar.event.ageHours}시간 경과 — 연구 매수 구간` : `급락 사건 진행 ${radar.event.ageHours}시간`,
-        detail: `시작 ${radar.event.start} UTC · 연구 조건: 사건 시작 ${p.crash_age_hours}시간 이후 + 주문 점수 ${p.score_floor * 100}% 이상` });
+        detail: `시작 ${kst(radar.event.start)} · 연구 조건: 사건 시작 ${p.crash_age_hours}시간 이후 + 주문 점수 ${p.score_floor * 100}% 이상` });
     }
     for (const c of radar.coins) {
       if (isWideSpread(c))
@@ -66,7 +67,7 @@ export function buildAlerts(snap: Snapshot, radar: RadarResult | null, marketErr
     a.push({ id: "prospective", level: "warning", area: "research", title: "독립 미래 검증 0시간",
       detail: `${p.version} 등록 이후 평가된 완료 시간봉 없음. 과거 순위를 운용 결정으로 해석하지 않음` });
   if (snap.paper.updated_utc && (Date.now() - Date.parse(snap.paper.updated_utc)) / 3.6e6 > 3)
-    a.push({ id: "paper-stale", level: "serious", area: "system", title: "모의 엔진 상태 갱신 지연", detail: `마지막 갱신 ${snap.paper.updated_utc}` });
+    a.push({ id: "paper-stale", level: "serious", area: "system", title: "모의 엔진 상태 갱신 지연", detail: `마지막 갱신 ${kst(snap.paper.updated_utc)}` });
   const order: Level[] = ["critical", "serious", "warning", "good"];
   return a.sort((x, y) => order.indexOf(x.level) - order.indexOf(y.level));
 }
