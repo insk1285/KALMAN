@@ -27,7 +27,7 @@ Paper engine (실행 서버, 미구축) ─────────────�
 Upbit 공개 API ─────────────────────────────────────▶  앱이 직접 조회 (캐시 15–120초)
 ```
 
-앱은 Drive 환경변수가 있으면 Drive의 파일을 먼저 읽고, 없거나 실패하면 저장소 스냅샷을 씁니다.
+앱은 Drive의 두 파일을 **링크 공유(보기 전용)** 로 파일 ID를 통해 비밀키 없이 읽고, 실패하면 저장소 스냅샷을 씁니다. 파일 ID는 `src/lib/drive.ts`에 기본값이 있고 `KALMAN_DRIVE_SNAPSHOT_ID` / `KALMAN_DRIVE_PAPER_ID`로 바꿀 수 있습니다. 엔진은 파일을 새로 만들지 말고 **같은 파일의 내용을 덮어써야** ID가 유지됩니다. 링크를 아는 사람은 누구나 이 파일을 볼 수 있다는 점에 유의하세요.
 
 ### Drive 파일 규격
 
@@ -58,7 +58,7 @@ npm test           # 시장 감지 계산 단위 테스트
 ## Vercel 배포
 
 1. Vercel에서 `insk1285/KALMAN` 가져오기 → **Root Directory = `app`**. 리전은 `vercel.json`에서 서울(`icn1`).
-2. (선택) Drive 연결: Google Cloud 서비스 계정을 만들고 Drive API를 켠 뒤, Drive의 "KALMAN App Data" 폴더를 서비스 계정 이메일에 **뷰어**로 공유. Vercel 환경변수 `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `KALMAN_DRIVE_FOLDER_ID` 설정 (`.env.example` 참고).
+2. Drive 연결은 별도 설정이 필요 없습니다 (링크 공유 파일). Drive를 끄려면 `KALMAN_DRIVE=off`.
 3. 배포 후 `/api/health`로 시장 데이터·Drive 상태 확인.
 
 ## 원칙

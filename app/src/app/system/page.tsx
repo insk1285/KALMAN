@@ -47,7 +47,7 @@ export default async function System() {
             <div><b>KALMAN Web</b><small>Vercel · 대시보드 · 분석 · 알림</small></div>
           </div>
           <dl className="kv" style={{ marginTop: 12 }}>
-            <dt>Drive 연결</dt><dd>{driveConfigured() ? <Status level={source.error ? "serious" : "good"}>{source.error ? "설정됨 · 읽기 실패" : "설정됨"}</Status> : <Status level="warning">미설정 (환경변수)</Status>}</dd>
+            <dt>Drive 연결</dt><dd>{driveConfigured() ? <Status level={source.error ? "serious" : "good"}>{source.error ? "링크 공유 · 읽기 실패" : "링크 공유 · 정상"}</Status> : <Status level="warning">꺼짐 (KALMAN_DRIVE=off)</Status>}</dd>
             <dt>스냅샷 생성</dt><dd>{kst(snap.generated_utc)}</dd>
             <dt>과거 데이터 종료</dt><dd>{kst(snap.status.historical_cutoff_utc)}</dd>
             <dt>모의 엔진 갱신</dt><dd>{snap.paper.updated_utc ? kst(snap.paper.updated_utc) : "기록 없음"}</dd>

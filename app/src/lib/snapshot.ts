@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import bundled from "../../data/snapshot.json";
-import { driveConfigured, readDriveJson } from "./drive";
+import { DRIVE_IDS, driveConfigured, readDriveJson } from "./drive";
 import type { DataSource, Snapshot } from "./types";
 
 /** Files the research / paper engines publish to the Drive folder. */
@@ -21,8 +21,8 @@ export const loadSnapshot = cache(async (): Promise<{ snap: Snapshot; source: Da
   }
   try {
     const [snapFile, paperFile] = await Promise.all([
-      readDriveJson<Snapshot>(DRIVE_FILES.snapshot),
-      readDriveJson<Snapshot["paper"]>(DRIVE_FILES.paper),
+      readDriveJson<Snapshot>(DRIVE_IDS.snapshot),
+      readDriveJson<Snapshot["paper"]>(DRIVE_IDS.paper),
     ]);
     const snap: Snapshot = structuredClone(snapFile?.data?.schema === base.schema ? snapFile.data : base);
     if (paperFile?.data) snap.paper = { ...snap.paper, ...paperFile.data };
