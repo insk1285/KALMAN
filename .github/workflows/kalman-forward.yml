@@ -5,7 +5,10 @@ name: "Kalman Forward Paper G137.1 (hourly, paper only, no orders)"
 # `kalman-paper-state` branch, which the KALMAN web app reads.
 on:
   schedule:
-    - cron: "12 * * * *" # a few minutes after each hour so the last bar is final
+    # Every 30 minutes (:12 and :42). GitHub may skip scheduled runs under load; the
+    # paper capture is idempotent and catches up missed hours, and the extra run
+    # doubles the chance of an order-book snapshot each hour.
+    - cron: "12,42 * * * *"
   workflow_dispatch:
 
 permissions:

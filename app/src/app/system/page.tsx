@@ -41,7 +41,7 @@ export default async function System() {
           <div className="flow">
             <div><b>Upbit 공개 데이터</b><small>시간봉 · 호가 · 시세 (앱이 직접 조회, 캐시 15–120초)</small></div>
             <div><b>Research Engine</b><small>insk1285/KALMAN · GitHub Actions · 백테스트</small></div>
-            <div><b>Paper Engine</b><small>GitHub Actions 매시 12분 · G137.1 고정 엔진 → kalman-paper-state 브랜치</small></div>
+            <div><b>Paper Engine</b><small>GitHub Actions 30분마다(매시 12·42분) · G137.1 고정 엔진 → kalman-paper-state 브랜치</small></div>
             <div><b>Google Drive</b><small>{DRIVE_FILES.snapshot} · {DRIVE_FILES.paper}</small></div>
             <div><b>저장소 스냅샷</b><small>app/data/snapshot.json · 커밋 {snap.source.commit}</small></div>
             <div><b>KALMAN Web</b><small>Vercel · 대시보드 · 분석 · 알림</small></div>
