@@ -27,3 +27,7 @@ Moved from kimtk94/Codex (draft PR #1402, branch strategy/kalman-trend-v1) on 20
 - [Crypto research handoff](research/kalman_crypto/README.md)
 - [Key results and limitations](research/kalman_crypto/docs/HANDOFF.md)
 - [Task registry](research/kalman_crypto/docs/TASK_REGISTRY.md)
+
+## KALMAN AI web app (research & paper only)
+
+- [app/README.md](app/README.md) — 10-screen responsive web app (Dashboard, Market Radar, AI Signal, Grid/Capital/Risk Manager, Research Lab, Performance, Alerts, System). Reads `research/kalman_crypto` evidence via a committed snapshot or Google Drive, and Upbit public quotes. No order or key handling.
