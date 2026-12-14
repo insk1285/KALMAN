@@ -1,0 +1,27 @@
+{
+ "schema": "kalman-live-paper-state/1",
+ "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
+ "started_utc": "2026-12-14T07:59:52Z",
+ "last_run_utc": "2026-12-14T07:59:52Z",
+ "next_id": 1,
+ "accounts": {
+  "G1-T8": {
+   "cash": 1000000,
+   "lots": [],
+   "realized": 0.0,
+   "fees": 0.0,
+   "buys": 0,
+   "sells": 0
+  },
+  "G1-H72": {
+   "cash": 1000000,
+   "lots": [],
+   "realized": 0.0,
+   "fees": 0.0,
+   "buys": 0,
+   "sells": 0
+  }
+ },
+ "episodes": {},
+ "episode_count": 0
+}
