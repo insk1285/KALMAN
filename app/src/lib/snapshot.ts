@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import bundled from "../../data/snapshot.json";
 import { DRIVE_IDS, driveConfigured, readDriveJson } from "./drive";
-import type { BooksSummary, DataSource, Snapshot } from "./types";
+import type { BooksSummary, DataSource, LiveSummary, Snapshot } from "./types";
 
 /** Files the research / paper engines publish. */
 export const DRIVE_FILES = {
@@ -16,6 +16,22 @@ export const PAPER_STATE_URL =
   "https://raw.githubusercontent.com/insk1285/KALMAN/kalman-paper-state/kalman_paper_state.json";
 
 type Paper = Snapshot["paper"];
+
+export const LIVE_URL = PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, "live/summary.json");
+
+/** G1 live-book paper summary (null until the engine's first run). */
+export const loadLive = cache(async (): Promise<{ data: LiveSummary | null; error?: string }> => {
+  try {
+    const res = await fetch(LIVE_URL, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+    if (res.status === 404) return { data: null };
+    if (!res.ok) throw new Error(`live summary ${res.status}`);
+    const j = (await res.json()) as LiveSummary;
+    if (j.schema !== "kalman-live-paper/1" || j.paper_only !== true || j.actual_orders !== 0) throw new Error("live summary schema mismatch");
+    return { data: j };
+  } catch (e) {
+    return { data: null, error: String(e) };
+  }
+});
 
 export const BOOKS_URL = PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, "books/summary.json");
 
