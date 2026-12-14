@@ -6,7 +6,7 @@ Hourly automation of the frozen G137.1 prospective paper test. **No exchange key
 |---|---|
 | Decision engine | `research/kalman_crypto/scripts/grid_g144_recovery.py --capture` (unchanged) |
 | Protocol | `research/kalman_crypto/models/grid_g137_protocol.json` (G137.1, unchanged) |
-| Schedule | `.github/workflows/kalman-forward.yml`, every hour at :12 UTC |
+| Schedule | `.github/workflows/kalman-forward.yml`, every 30 min at :12 and :42 UTC (re-runs within an hour score nothing new; each run adds an order-book snapshot) |
 | State | branch `kalman-paper-state`: paper bundle (+backup), post-cutoff candles, capture summary, `kalman_paper_state.json`, `runs.jsonl` |
 | App | reads `kalman_paper_state.json` from that branch (raw.githubusercontent.com), falls back to Drive, then the bundled initial state |
 
