@@ -46,7 +46,7 @@ jobs:
 
       - name: Runner unit tests (offline)
         working-directory: research/kalman_forward
-        run: python -m unittest -v test_runner test_books test_live_paper
+        run: python -m unittest -v test_runner test_books test_live_paper test_grid_paper
 
       - name: Order-book snapshot (diagnostics only; never touches the paper ledger)
         continue-on-error: true
@@ -55,6 +55,10 @@ jobs:
       - name: G1 live-book paper (separate ledger, pre-registered in G1_PREREG.md)
         continue-on-error: true
         run: python research/kalman_forward/live_paper.py --state state
+
+      - name: G2 fixed-ladder grid paper (separate ledger, pre-registered in G2_PREREG.md)
+        continue-on-error: true
+        run: python research/kalman_forward/grid_paper.py --state state
 
       - name: Frozen tests + capture (fail-closed on gaps, conflicts or changed code)
         run: python research/kalman_forward/runner.py --state state

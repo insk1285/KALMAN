@@ -185,6 +185,20 @@ export interface LiveSummary {
   last_skips: { coin: string; reason: string }[];
 }
 
+/** G2 fixed-ladder grid (research/kalman_forward/grid_paper.py). */
+export interface GridLevel { k: number; buy: number; sell: number; state: "buy" | "sell"; since_utc: string; qty: number; cost_krw: number; round_trips: number }
+export interface GridSummary {
+  schema: string; paper_only: true; actual_orders: 0; rules_digest: string;
+  rules: { coins: string[]; step: number; levels: number; unit_krw: number; fee: number };
+  started_utc: string; last_run_utc: string | null; runs: number;
+  account: { id: string; initial_krw: number; cash_krw: number; positions_krw: number; equity_krw: number; return_pct: number;
+    realized_krw: number; fees_krw: number; buys: number; sells: number; rejected: number };
+  coins: { coin: string; anchor: number; bid: number; ask: number; from_anchor_pct: number; held_qty: number;
+    held_cost_krw: number; held_value_krw: number; levels: GridLevel[] }[];
+  orders: { order_id: string; time_kst: string; coin: string; side: string; reason: string; level: string; price: string;
+    qty: string; krw: string; fee_krw: string; cash_after: string; pnl_krw: string; note: string }[];
+}
+
 export interface DataSource {
   kind: "drive" | "bundled";
   detail: string;
