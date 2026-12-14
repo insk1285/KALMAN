@@ -18,6 +18,10 @@ Hourly automation of the frozen G137.1 prospective paper test. **No exchange key
 4. **Capture.** The G144 wrapper verifies the frozen code and model hashes, recovers candles with exclusive cursors, rejects gaps, overlap conflicts and no-trade hours (no synthetic candles), and advances all five accounts only together.
 5. **Persist + export.** State is committed to `kalman-paper-state`; `kalman_paper_state.json` is the app's view (accounts, open lots, last 100 ledger events, scored hours).
 
+## Order-book diagnostics (`books.py`)
+
+Each hourly run also snapshots the 17 Upbit order books (30 levels) in a separate, non-blocking step that never reads or writes the paper ledger. Per coin it stores spread, depth within ±0.5/1/2% of mid, and walk-the-book slippage for ₩6k / ₩12k / ₩144k (24-unit coin cap) / ₩1M, both vs mid and vs best bid, in `books/YYYY-MM-DD.csv`; `books/summary.json` holds rolling medians/p90 and the share of snapshots worse than the engine's assumptions (time exit 5 bp, strict cross 15 bp). It is evidence for a future execution review, not an input to G137.1; calm-market snapshots alone do not justify changing the engine.
+
 ## Deviation from the research notes (recorded, not a strategy change)
 
 `grid_g137_protocol.json` (`prospective_note`) and `docs/G143_G146.md` describe the capture as **manual** with **no scheduled process**. This runner schedules that same capture hourly. The decision rules, model, dependency hashes, evaluation start (2026-12-13 15:00 UTC), cost model and fail-closed data checks are identical; only the trigger changes from a person to a scheduler. Automated capture does not let anyone see outcomes before rules are fixed, because no rule is chosen here. Hours missed by a delayed or failed run are recovered on the next run (bounded to 20 pages per asset), exactly as a late manual capture would be.

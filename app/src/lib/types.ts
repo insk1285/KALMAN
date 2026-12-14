@@ -131,6 +131,32 @@ export interface HistoricalOrder {
   closed: boolean;
 }
 
+export interface SlipStats {
+  median: number | null;
+  p90: number | null;
+  max: number | null;
+  over_time_exit_share: number | null;
+  too_thin: number;
+  vs_bid_median: number | null;
+}
+
+/** Hourly order-book diagnostics written by research/kalman_forward/books.py. */
+export interface BooksSummary {
+  schema: string;
+  diagnostics_only: true;
+  assumptions: { time_exit_slippage_bp: number; strict_cross_bp: number; sizes_krw: number[] };
+  snapshots: number;
+  first_utc: string | null;
+  last_utc: string | null;
+  coins: Record<string, {
+    n: number;
+    spread_bp: { median: number | null; p90: number | null; max: number | null };
+    over_strict_share: number | null;
+    depth_1pct_krw_median: number | null;
+    [k: `sell_slip_${number}`]: SlipStats;
+  }>;
+}
+
 export interface DataSource {
   kind: "drive" | "bundled";
   detail: string;
