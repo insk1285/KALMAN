@@ -1,0 +1,31 @@
+# KALMAN forward paper runner (G137.1, paper only)
+
+Hourly automation of the frozen G137.1 prospective paper test. **No exchange keys, no orders.**
+
+| Item | Value |
+|---|---|
+| Decision engine | `research/kalman_crypto/scripts/grid_g144_recovery.py --capture` (unchanged) |
+| Protocol | `research/kalman_crypto/models/grid_g137_protocol.json` (G137.1, unchanged) |
+| Schedule | `.github/workflows/kalman-forward.yml`, every hour at :12 UTC |
+| State | branch `kalman-paper-state`: paper bundle (+backup), post-cutoff candles, capture summary, `kalman_paper_state.json`, `runs.jsonl` |
+| App | reads `kalman_paper_state.json` from that branch (raw.githubusercontent.com), falls back to Drive, then the bundled initial state |
+
+## What one run does
+
+1. **Historical base.** Rebuilds the 17 base candle files (`{coin}_60m_465d.csv` / `{coin}_order_external_60m.csv`, 2025-09-04 → 2026-12-13 07:00 UTC) from Upbit public candles and accepts each file only if its SHA-256 equals `research/kalman_crypto/docs/data_manifest.csv` byte for byte (the originals used CRLF line endings). Verified files are cached by Actions, keyed on the manifest hash.
+2. **Workspace.** `prepare_workspace.py` stages scripts, models and evidence into a fresh `.work-forward`; the saved bundle and post-cutoff candles are restored from the state branch.
+3. **Tests.** `grid_g138_forward.py --test` and `grid_g144_recovery.py --test` must pass.
+4. **Capture.** The G144 wrapper verifies the frozen code and model hashes, recovers candles with exclusive cursors, rejects gaps, overlap conflicts and no-trade hours (no synthetic candles), and advances all five accounts only together.
+5. **Persist + export.** State is committed to `kalman-paper-state`; `kalman_paper_state.json` is the app's view (accounts, open lots, last 100 ledger events, scored hours).
+
+## Deviation from the research notes (recorded, not a strategy change)
+
+`grid_g137_protocol.json` (`prospective_note`) and `docs/G143_G146.md` describe the capture as **manual** with **no scheduled process**. This runner schedules that same capture hourly. The decision rules, model, dependency hashes, evaluation start (2026-12-13 15:00 UTC), cost model and fail-closed data checks are identical; only the trigger changes from a person to a scheduler. Automated capture does not let anyone see outcomes before rules are fixed, because no rule is chosen here. Hours missed by a delayed or failed run are recovered on the next run (bounded to 20 pages per asset), exactly as a late manual capture would be.
+
+If a run fails (data gap, Upbit outage, hash mismatch) **no account advances**; the app then shows the last committed state and an alert once it is more than 3 hours old.
+
+## Local run
+
+    python research/kalman_forward/runner.py --state <empty-or-existing-state-dir>
+
+Requires Python 3.11+, `numpy`, `requests` (see `research/kalman_crypto/requirements.txt`).

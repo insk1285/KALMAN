@@ -7,10 +7,13 @@ import { kst, krw, num, price } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Grid Manager" };
 
+const REASON: Record<string, string> = { model_admission: "모델 승인 매수", target: "목표가 익절", time: "72h 시간 청산", loss: "손절" };
+
 export default async function GridManager() {
   const { snap, market } = await loadAll();
   const p = snap.protocol;
   const lots = snap.paper.open_lots;
+  const fills = snap.paper.recent_fills ?? [];
   const now = Date.now();
   const age = (t: string) => (now - Date.parse(t)) / 3.6e6;
   const overdue = lots.filter((l) => age(l.entry_utc) > p.time_exit_hours);
@@ -64,7 +67,30 @@ export default async function GridManager() {
             </table>
           </div>
         ) : (
-          <p className="empty">미회수 재고 없음 — 독립 미래 검증 시작 ({kst(p.prospective_start_utc)}) 이후 모의 체결 0건</p>
+          <p className="empty">미회수 재고 없음 — 독립 미래 검증 시작 ({kst(p.prospective_start_utc)}) 이후 평가 {snap.paper.scored_hours}시간 · 모의 체결 {fills.length}건</p>
+        )}
+        <h3 style={{ fontSize: 13.5, margin: "16px 0 8px" }}>모의 체결 기록 (최근 {fills.length}건, 사유 포함)</h3>
+        {fills.length ? (
+          <div className="tbl-wrap scroll-y">
+            <table className="tbl">
+              <thead><tr><th>시각</th><th>계좌</th><th>코인</th><th>구분</th><th className="n">가격</th><th className="n">단위</th><th className="n">현금 변화</th><th className="n">손익</th><th>사유</th><th className="n">점수</th></tr></thead>
+              <tbody>
+                {fills.map((f, i) => (
+                  <tr key={i}>
+                    <td>{kst(f.time)}</td><td>{label(f.rule)}</td><td>{f.coin}</td>
+                    <td className={f.side === "buy" ? "" : "up"}>{f.side === "buy" ? "매수" : "매도"}</td>
+                    <td className="n">{price(f.price)}</td><td className="n">{f.units}</td>
+                    <td className="n">{krw(f.cash_delta)}</td>
+                    <td className={`n ${f.side === "sell" ? (f.pnl >= 0 ? "up" : "down") : ""}`}>{f.side === "sell" ? krw(f.pnl) : "–"}</td>
+                    <td>{REASON[f.reason] ?? f.reason}</td>
+                    <td className="n">{f.prob !== undefined ? `${(f.prob * 100).toFixed(1)}%` : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="empty">체결 없음 — 모델 점수 {p.score_floor * 100}% 이상 + 급락 조건이 맞을 때만 매수합니다.</p>
         )}
       </Card>
 

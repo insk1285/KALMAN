@@ -8,6 +8,10 @@ export interface PaperAccount {
   open_orders: number;
   fills: number;
   equity_krw?: number;
+  bars?: number;
+  mdd_pct?: number;
+  liq_ret_pct?: number | null;
+  cycles?: number | null;
 }
 
 export interface PaperLot {
@@ -20,6 +24,23 @@ export interface PaperLot {
   target_price?: number;
   reason?: string;
   status?: "reserved" | "filled" | "partial" | "cancelled";
+  units?: number;
+}
+
+/** One paper-engine ledger event (buy admission or exit). */
+export interface PaperFill {
+  rule: string;
+  time: string;
+  coin: string;
+  side: "buy" | "sell";
+  units: number;
+  price: number;
+  qty: number;
+  cash_delta: number;
+  pnl: number;
+  reason: string;
+  entry: string;
+  prob?: number;
 }
 
 export interface EngineSignal {
@@ -86,6 +107,8 @@ export interface Snapshot {
     signals?: EngineSignal[];
     exchange_cash_krw?: number;
     updated_utc: string | null;
+    recent_fills?: PaperFill[];
+    capture_end_exclusive_utc?: string;
   };
   tasks: { section: string; id: string; cols: string[] }[];
   models: { file: string; version: string | null; n: number | null }[];
@@ -113,4 +136,6 @@ export interface DataSource {
   detail: string;
   fetched_utc: string;
   error?: string;
+  /** Where the paper-engine state came from, and why it fell back if it did. */
+  paper?: { kind: "github" | "drive" | "bundled"; detail: string; error?: string };
 }

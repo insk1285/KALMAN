@@ -13,8 +13,8 @@ export default async function Dashboard() {
   const acct = snap.paper.accounts.find((a) => a.rule === "target120") ?? snap.paper.accounts[0];
   const exchangeCash = snap.paper.exchange_cash_krw ?? 1_000_000;
   const total = p.initial_cash_krw + (acct?.realized_krw ?? 0);
-  const openLots = snap.paper.open_lots.length;
-  const reserved = snap.paper.open_lots.filter((l) => l.status === "reserved").reduce((a, l) => a + l.cost_krw, 0);
+  const openLots = snap.paper.open_lots.filter((l) => l.rule === acct?.rule).length;
+  const reserved = snap.paper.open_lots.filter((l) => l.rule === acct?.rule && l.status === "reserved").reduce((a, l) => a + l.cost_krw, 0);
   const cost = acct?.cost_krw ?? 0;
   const comp = snap.performance.comparison.filter((r) => r.scenario === "all");
   const label = (r: string) => snap.rule_labels[r] ?? r;

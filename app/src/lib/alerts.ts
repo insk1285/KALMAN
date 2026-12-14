@@ -60,6 +60,8 @@ export function buildAlerts(snap: Snapshot, radar: RadarResult | null, marketErr
   if (!gate.open) a.push({ id: "gate", level: "critical", area: "system", title: "신규 모의 주문 차단", detail: gate.reason });
   for (const e of marketErrors) a.push({ id: `err-${e}`, level: "serious", area: "system", title: "시장 데이터 수신 오류", detail: e });
   if (source.error) a.push({ id: "drive", level: "serious", area: "system", title: "Drive 연구 결과 읽기 실패", detail: source.error });
+  if (source.paper?.error)
+    a.push({ id: "paper-src", level: "warning", area: "system", title: "모의 엔진 상태 읽기 실패", detail: source.paper.error });
   const overdue = snap.paper.open_lots.filter((l) => (Date.now() - Date.parse(l.entry_utc)) / 3.6e6 > p.time_exit_hours);
   if (overdue.length)
     a.push({ id: "overdue", level: "serious", area: "risk", title: `${p.time_exit_hours}h 초과 미회수 ${overdue.length}건`, detail: "Grid Manager에서 지연 사유 확인" });

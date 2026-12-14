@@ -1,0 +1,65 @@
+name: "Kalman Forward Paper G137.1 (hourly, paper only, no orders)"
+
+# Advances the five frozen G137.1 paper accounts by every newly completed hourly bar.
+# Public Upbit candles only; no exchange keys, no orders. State is committed to the
+# `kalman-paper-state` branch, which the KALMAN web app reads.
+on:
+  schedule:
+    - cron: "12 * * * *" # a few minutes after each hour so the last bar is final
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalman-forward
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out paper state branch
+        uses: actions/checkout@v4
+        with:
+          ref: kalman-paper-state
+          path: state
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install research dependencies (no credentials)
+        run: python -m pip install --disable-pip-version-check -r research/kalman_crypto/requirements.txt
+
+      - name: Restore verified historical candles
+        uses: actions/cache@v4
+        with:
+          path: research/kalman_forward/.hist
+          key: kalman-hist-${{ hashFiles('research/kalman_crypto/docs/data_manifest.csv') }}
+
+      - name: Runner unit tests (offline)
+        working-directory: research/kalman_forward
+        run: python -m unittest -v test_runner
+
+      - name: Frozen tests + capture (fail-closed on gaps, conflicts or changed code)
+        run: python research/kalman_forward/runner.py --state state
+
+      - name: Commit paper state
+        working-directory: state
+        run: |
+          git config user.name "kalman-forward[bot]"
+          git config user.email "kalman-forward@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          hours=$(python -c "import json;print(json.load(open('kalman_paper_state.json'))['scored_hours'])")
+          git commit -q -m "paper state: ${hours} scored hours"
+          git push -q origin HEAD:kalman-paper-state
+
+      - name: Summary
+        if: always()
+        run: |
+          test -f state/grid_g143_capture_summary.json && python -c "import json;d=json.load(open('state/grid_g143_capture_summary.json'));print('scored_hours_total',d.get('scored_hours_total'));print(json.dumps(d.get('accounts'),indent=1))" >> "$GITHUB_STEP_SUMMARY" || true
