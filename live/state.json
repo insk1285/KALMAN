@@ -2,7 +2,7 @@
  "schema": "kalman-live-paper-state/1",
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-14T15:57:34Z",
+ "last_run_utc": "2026-12-14T17:42:56Z",
  "next_id": 1,
  "accounts": {
   "G1-T8": {
@@ -22,6 +22,15 @@
    "sells": 0
   }
  },
- "episodes": {},
- "episode_count": 0
+ "episodes": {
+  "ETC": {
+   "id": 1,
+   "start_utc": "2026-12-14T17:42:56Z",
+   "expires_utc": "2026-12-15T17:00:00Z",
+   "units": 0,
+   "last_fill": null,
+   "r24_pct": -8.43
+  }
+ },
+ "episode_count": 1
 }
