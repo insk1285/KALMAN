@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { PERIOD_DAYS, splitVsCash } from "@/lib/capital";
 import { krw, pp } from "@/lib/format";
 import type { Row } from "@/lib/types";
 
@@ -7,7 +8,7 @@ const CASH = [600_000, 1_000_000, 2_000_000, 7_200_000];
 const BUF = [0, 20_000, 60_000, 120_000, 240_000];
 const n = (x: unknown) => (typeof x === "number" ? x : NaN);
 
-export function CapitalSimulator({ rows, comparison, total, labels }: { rows: Row[]; comparison: Row[]; total: number; labels: Record<string, string> }) {
+export function CapitalSimulator({ rows, total, labels }: { rows: Row[]; total: number; labels: Record<string, string> }) {
   const rules = Array.from(new Set(rows.map((r) => r.rule as string)));
   const [rule, setRule] = useState(rules.includes("target120") ? "target120" : rules[0]);
   const [period, setPeriod] = useState("full450");
@@ -17,7 +18,7 @@ export function CapitalSimulator({ rows, comparison, total, labels }: { rows: Ro
   const required = n(base?.[`path_required_cash_buffer_${buf}`]);
   const diff = cash - required;
   const replay = rows.find((r) => r.rule === rule && r.period === period && r.exchange_cash_krw === cash && r.buffer_per_coin_krw === buf);
-  const comp = comparison.find((r) => r.rule === rule && r.period === period && r.scenario === "all");
+  const days = PERIOD_DAYS[period];
   const external = total - cash;
 
   return (
@@ -72,21 +73,22 @@ export function CapitalSimulator({ rows, comparison, total, labels }: { rows: Ro
       ) : (
         <p className="muted">이 조합은 직접 재실행하지 않았습니다. 재실행된 조합: 60만/없음, 100만/없음, 200만/6만, 720만/24만. 위 필요 자금 비교만 참고하세요.</p>
       )}
-      {comp && (
+      {replay && (
         <>
-          <h3 style={{ fontSize: 13.5, margin: "16px 0 8px" }}>기회비용 (가상 현금 수익률 대비 초과 손익, 720만원 전체)</h3>
+          <h3 style={{ fontSize: 13.5, margin: "16px 0 8px" }}>분리 운용 vs 전액 예금 (거래소 {krw(cash)} + 예금 {krw(external)})</h3>
           <div className="tbl-wrap">
             <table className="tbl">
-              <thead><tr><th className="n">전략 순손익</th><th className="n">평균 투자 비중</th><th className="n">현금 2% 대비</th><th className="n">현금 3% 대비</th><th className="n">현금 4% 대비</th></tr></thead>
+              <thead><tr><th className="n">전략 순손익</th><th className="n">거래소 자금 연수익률</th><th className="n">예금 2% 대비</th><th className="n">3% 대비</th><th className="n">4% 대비</th></tr></thead>
               <tbody>
                 <tr>
-                  <td className="n">{krw(n(comp.profit_krw))}</td><td className="n">{pp(n(comp.average_inventory_pct) , 2, false)}</td>
-                  {["2", "3", "4"].map((k) => { const v = n(comp[`excess_vs_cash_${k}pct_krw`]); return <td key={k} className={`n ${v < 0 ? "down" : "up"}`}>{krw(v)}</td>; })}
+                  <td className="n">{krw(n(replay.profit_krw))}</td>
+                  <td className="n">{pp(splitVsCash(n(replay.profit_krw), cash, total, 3, days).exchangeAnnualPct, 1)}</td>
+                  {[2, 3, 4].map((k) => { const v = splitVsCash(n(replay.profit_krw), cash, total, k, days).excess; return <td key={k} className={`n ${v < 0 ? "down" : "up"}`}>{krw(v)}</td>; })}
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="note">현금 수익률은 가상 비교 기준이며 실제 상품이 아닙니다.</p>
+          <p className="note">거래소 현금만 이자를 포기한다고 보고 계산합니다. 예금 이자율은 비교용 가정입니다.</p>
         </>
       )}
     </div>
