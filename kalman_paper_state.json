@@ -1,0 +1,84 @@
+{
+ "schema": "kalman-paper-state/1",
+ "paper_only": true,
+ "actual_orders": 0,
+ "protocol_version": "G137.1",
+ "prospective_start_utc": "2026-12-13T15:00:00+00:00",
+ "scored_hours": 11,
+ "updated_utc": "2026-12-14T02:50:46.679362+00:00",
+ "capture_end_exclusive_utc": "2026-12-14T02:00:00Z",
+ "accounts": [
+  {
+   "rule": "target60",
+   "cash_krw": 7200000.0,
+   "cost_krw": 0.0,
+   "realized_krw": 0.0,
+   "open_orders": 0,
+   "fills": 0,
+   "equity_krw": 7200000.0,
+   "bars": 11,
+   "mdd_pct": 0.0,
+   "liq_ret_pct": 0.0,
+   "cycles": 0
+  },
+  {
+   "rule": "target80",
+   "cash_krw": 7200000.0,
+   "cost_krw": 0.0,
+   "realized_krw": 0.0,
+   "open_orders": 0,
+   "fills": 0,
+   "equity_krw": 7200000.0,
+   "bars": 11,
+   "mdd_pct": 0.0,
+   "liq_ret_pct": 0.0,
+   "cycles": 0
+  },
+  {
+   "rule": "target120",
+   "cash_krw": 7200000.0,
+   "cost_krw": 0.0,
+   "realized_krw": 0.0,
+   "open_orders": 0,
+   "fills": 0,
+   "equity_krw": 7200000.0,
+   "bars": 11,
+   "mdd_pct": 0.0,
+   "liq_ret_pct": 0.0,
+   "cycles": 0
+  },
+  {
+   "rule": "target150",
+   "cash_krw": 7200000.0,
+   "cost_krw": 0.0,
+   "realized_krw": 0.0,
+   "open_orders": 0,
+   "fills": 0,
+   "equity_krw": 7200000.0,
+   "bars": 11,
+   "mdd_pct": 0.0,
+   "liq_ret_pct": 0.0,
+   "cycles": 0
+  },
+  {
+   "rule": "hold72",
+   "cash_krw": 7200000.0,
+   "cost_krw": 0.0,
+   "realized_krw": 0.0,
+   "open_orders": 0,
+   "fills": 0,
+   "equity_krw": 7200000.0,
+   "bars": 11,
+   "mdd_pct": 0.0,
+   "liq_ret_pct": 0.0,
+   "cycles": 0
+  }
+ ],
+ "open_lots": [],
+ "recent_fills": [],
+ "engine": {
+  "wrapper": "grid_g144_recovery.py --capture",
+  "runner": "research/kalman_forward/runner.py",
+  "protocol_digest": "c5ad3cad37ef75c95cc157db8e87917306d8bc8ee84374e9da3e4f91ff41c162"
+ }
+}
