@@ -1,0 +1,443 @@
+{
+ "schema": "kalman-grid-paper-state/1",
+ "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
+ "started_utc": "2026-12-14T08:34:18Z",
+ "last_run_utc": "2026-12-14T08:34:18Z",
+ "next_id": 1,
+ "cash": 1000000.0,
+ "realized": 0.0,
+ "fees": 0.0,
+ "buys": 0,
+ "sells": 0,
+ "rejected": 0,
+ "coins": {
+  "BTC": {
+   "anchor": 63352500.0,
+   "tick": 1000.0,
+   "cursor_utc": "2026-12-14T08:40:00Z",
+   "levels": [
+    {
+     "k": 1,
+     "buy": 61451000.0,
+     "sell": 63353000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 2,
+     "buy": 59551000.0,
+     "sell": 61452000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 3,
+     "buy": 57650000.0,
+     "sell": 59552000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 4,
+     "buy": 55750000.0,
+     "sell": 57651000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 5,
+     "buy": 53849000.0,
+     "sell": 55751000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 6,
+     "buy": 51949000.0,
+     "sell": 53850000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 7,
+     "buy": 50048000.0,
+     "sell": 51950000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 8,
+     "buy": 48147000.0,
+     "sell": 50049000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 9,
+     "buy": 46247000.0,
+     "sell": 48148000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 10,
+     "buy": 44346000.0,
+     "sell": 46248000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    }
+   ]
+  },
+  "ETH": {
+   "anchor": 1985500.0,
+   "tick": 1000.0,
+   "cursor_utc": "2026-12-14T08:40:00Z",
+   "levels": [
+    {
+     "k": 1,
+     "buy": 1925000.0,
+     "sell": 1986000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 2,
+     "buy": 1866000.0,
+     "sell": 1926000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 3,
+     "buy": 1806000.0,
+     "sell": 1867000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 4,
+     "buy": 1747000.0,
+     "sell": 1807000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 5,
+     "buy": 1687000.0,
+     "sell": 1748000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 6,
+     "buy": 1628000.0,
+     "sell": 1688000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 7,
+     "buy": 1568000.0,
+     "sell": 1629000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 8,
+     "buy": 1508000.0,
+     "sell": 1569000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 9,
+     "buy": 1449000.0,
+     "sell": 1509000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 10,
+     "buy": 1389000.0,
+     "sell": 1450000.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    }
+   ]
+  },
+  "XRP": {
+   "anchor": 1049.5,
+   "tick": 1.0,
+   "cursor_utc": "2026-12-14T08:40:00Z",
+   "levels": [
+    {
+     "k": 1,
+     "buy": 1018.0,
+     "sell": 1050.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 2,
+     "buy": 986.0,
+     "sell": 1019.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 3,
+     "buy": 955.0,
+     "sell": 987.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 4,
+     "buy": 923.0,
+     "sell": 956.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 5,
+     "buy": 892.0,
+     "sell": 924.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 6,
+     "buy": 860.0,
+     "sell": 893.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 7,
+     "buy": 829.0,
+     "sell": 861.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 8,
+     "buy": 797.0,
+     "sell": 830.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 9,
+     "buy": 766.0,
+     "sell": 798.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 10,
+     "buy": 734.0,
+     "sell": 767.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    }
+   ]
+  },
+  "SOL": {
+   "anchor": 77375.0,
+   "tick": 50.0,
+   "cursor_utc": "2026-12-14T08:40:00Z",
+   "levels": [
+    {
+     "k": 1,
+     "buy": 75050.0,
+     "sell": 77400.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 2,
+     "buy": 72700.0,
+     "sell": 75100.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 3,
+     "buy": 70400.0,
+     "sell": 72750.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 4,
+     "buy": 68050.0,
+     "sell": 70450.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 5,
+     "buy": 65750.0,
+     "sell": 68100.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 6,
+     "buy": 63400.0,
+     "sell": 65800.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 7,
+     "buy": 61100.0,
+     "sell": 63450.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 8,
+     "buy": 58800.0,
+     "sell": 61150.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 9,
+     "buy": 56450.0,
+     "sell": 58850.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    },
+    {
+     "k": 10,
+     "buy": 54150.0,
+     "sell": 56500.0,
+     "state": "buy",
+     "since_utc": "2026-12-14T08:34:18Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 0
+    }
+   ]
+  }
+ }
+}
