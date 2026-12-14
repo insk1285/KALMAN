@@ -157,6 +157,34 @@ export interface BooksSummary {
   }>;
 }
 
+/** G1 live-book paper (research/kalman_forward/live_paper.py). */
+export interface LiveOrder {
+  order_id: string; account: string; time_utc: string; time_kst: string; coin: string;
+  side: "BUY" | "SELL"; type: "MARKET" | "LIMIT"; reason: string; lot_id: string;
+  price: string; qty: string; krw: string; fee_krw: string; mid: string; slip_bp: string;
+  cash_after: string; pnl_krw: string; note: string;
+}
+export interface LiveAccount {
+  id: string; target_pct: number | null; time_exit_hours: number; initial_krw: number; cash_krw: number;
+  positions_krw: number; equity_krw: number; return_pct: number; realized_krw: number; fees_krw: number;
+  buys: number; sells: number; open_lots: number;
+}
+export interface LiveLot {
+  lot_id: string; account: string; coin: string; episode: number; entry_utc: string; price: number; qty: number;
+  cost_krw: number; target: number | null; bid: number; value_krw: number; unrealized_krw: number;
+}
+export interface LiveSignal {
+  coin: string; status: string; r24_pct?: number; market_median_pct?: number | null; spread_bp?: number; flagged?: boolean;
+}
+export interface LiveSummary {
+  schema: string; paper_only: true; actual_orders: 0; rules_digest: string;
+  rules: { trigger_r24_max: number; unit_krw: number; max_units_per_episode: number; grid_step: number; fee: number; max_spread_bp: number };
+  started_utc: string; last_run_utc: string | null; runs: number; episodes_total: number;
+  active_episodes: Record<string, { id: number; start_utc: string; expires_utc: string; units: number; last_fill: number | null; r24_pct: number }>;
+  accounts: LiveAccount[]; open_lots: LiveLot[]; orders: LiveOrder[]; last_signals: LiveSignal[];
+  last_skips: { coin: string; reason: string }[];
+}
+
 export interface DataSource {
   kind: "drive" | "bundled";
   detail: string;
