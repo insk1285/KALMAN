@@ -1,1 +1,2 @@
 order_id,account,time_utc,time_kst,coin,side,type,reason,level,price,qty,krw,fee_krw,cash_after,pnl_krw,note
+G2-000001,G2-GRID,2026-12-14T21:10:00Z,2026-12-15 06:10:00,ETH,BUY,LIMIT,grid_buy,1,1925000.0,0.01038961038961039,20000,10.0,979990.0,,"1단 체결, 매도 1.986e+06 등록"
