@@ -19,15 +19,15 @@
  },
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-15T19:29:41Z",
- "runs": 21,
+ "last_run_utc": "2026-12-15T20:50:46Z",
+ "runs": 22,
  "account": {
   "id": "G2-GRID",
   "initial_krw": 1000000,
   "cash_krw": 921200.89,
-  "positions_krw": 80592.28,
-  "equity_krw": 1001793.17,
-  "return_pct": 0.1793,
+  "positions_krw": 80140.57,
+  "equity_krw": 1001341.46,
+  "return_pct": 0.1341,
   "realized_krw": 1240.89,
   "fees_krw": 80.64,
   "buys": 6,
@@ -38,12 +38,12 @@
   {
    "coin": "BTC",
    "anchor": 63352500.0,
-   "bid": 61966000.0,
-   "ask": 61971000.0,
-   "from_anchor_pct": -2.19,
+   "bid": 61526000.0,
+   "ask": 61589000.0,
+   "from_anchor_pct": -2.88,
    "held_qty": 0.000325462563668614,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20157.53,
+   "held_value_krw": 20014.4,
    "levels": [
     {
      "k": 1,
@@ -150,12 +150,12 @@
   {
    "coin": "ETH",
    "anchor": 1985500.0,
-   "bid": 1920000.0,
-   "ask": 1921000.0,
-   "from_anchor_pct": -3.3,
+   "bid": 1905000.0,
+   "ask": 1906000.0,
+   "from_anchor_pct": -4.05,
    "held_qty": 0.01038961038961039,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19938.08,
+   "held_value_krw": 19782.31,
    "levels": [
     {
      "k": 1,
@@ -262,12 +262,12 @@
   {
    "coin": "XRP",
    "anchor": 1049.5,
-   "bid": 1026.0,
-   "ask": 1027.0,
-   "from_anchor_pct": -2.24,
+   "bid": 1025.0,
+   "ask": 1026.0,
+   "from_anchor_pct": -2.33,
    "held_qty": 19.64636542239686,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20147.09,
+   "held_value_krw": 20127.46,
    "levels": [
     {
      "k": 1,
@@ -374,12 +374,12 @@
   {
    "coin": "SOL",
    "anchor": 77375.0,
-   "bid": 76400.0,
-   "ask": 76550.0,
-   "from_anchor_pct": -1.26,
+   "bid": 75900.0,
+   "ask": 76050.0,
+   "from_anchor_pct": -1.91,
    "held_qty": 0.2664890073284477,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20349.58,
+   "held_value_krw": 20216.4,
    "levels": [
     {
      "k": 1,
