@@ -19,18 +19,18 @@
  },
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-15T06:22:49Z",
- "runs": 14,
+ "last_run_utc": "2026-12-15T08:43:31Z",
+ "runs": 15,
  "account": {
   "id": "G2-GRID",
   "initial_krw": 1000000,
-  "cash_krw": 899950.0,
-  "positions_krw": 98264.48,
-  "equity_krw": 998214.48,
-  "return_pct": -0.1786,
+  "cash_krw": 879940.0,
+  "positions_krw": 118460.26,
+  "equity_krw": 998400.26,
+  "return_pct": -0.16,
   "realized_krw": 0.0,
-  "fees_krw": 50.0,
-  "buys": 5,
+  "fees_krw": 60.0,
+  "buys": 6,
   "sells": 0,
   "rejected": 0
  },
@@ -38,12 +38,12 @@
   {
    "coin": "BTC",
    "anchor": 63352500.0,
-   "bid": 60036000.0,
-   "ask": 60051000.0,
-   "from_anchor_pct": -5.23,
-   "held_qty": 0.000325462563668614,
-   "held_cost_krw": 20010.0,
-   "held_value_krw": 19529.7,
+   "bid": 60264000.0,
+   "ask": 60282000.0,
+   "from_anchor_pct": -4.88,
+   "held_qty": 0.0006613091489484582,
+   "held_cost_krw": 40020.0,
+   "held_value_krw": 39833.21,
    "levels": [
     {
      "k": 1,
@@ -59,10 +59,10 @@
      "k": 2,
      "buy": 59551000.0,
      "sell": 61452000.0,
-     "state": "buy",
-     "since_utc": "2026-12-14T08:34:18Z",
-     "qty": 0.0,
-     "cost_krw": 0.0,
+     "state": "sell",
+     "since_utc": "2026-12-15T06:50:00Z",
+     "qty": 0.00033584658527984417,
+     "cost_krw": 20010.0,
      "round_trips": 0
     },
     {
@@ -150,12 +150,12 @@
   {
    "coin": "ETH",
    "anchor": 1985500.0,
-   "bid": 1860000.0,
-   "ask": 1862000.0,
-   "from_anchor_pct": -6.32,
+   "bid": 1853000.0,
+   "ask": 1854000.0,
+   "from_anchor_pct": -6.67,
    "held_qty": 0.021107724001614675,
    "held_cost_krw": 40020.0,
-   "held_value_krw": 39240.74,
+   "held_value_krw": 39093.06,
    "levels": [
     {
      "k": 1,
@@ -374,12 +374,12 @@
   {
    "coin": "SOL",
    "anchor": 77375.0,
-   "bid": 74700.0,
-   "ask": 74750.0,
-   "from_anchor_pct": -3.46,
+   "bid": 74850.0,
+   "ask": 74900.0,
+   "from_anchor_pct": -3.26,
    "held_qty": 0.2664890073284477,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19896.78,
+   "held_value_krw": 19936.73,
    "levels": [
     {
      "k": 1,
@@ -485,6 +485,24 @@
   }
  ],
  "orders": [
+  {
+   "order_id": "G2-000006",
+   "account": "G2-GRID",
+   "time_utc": "2026-12-15T06:50:00Z",
+   "time_kst": "2026-12-15 15:50:00",
+   "coin": "BTC",
+   "side": "BUY",
+   "type": "LIMIT",
+   "reason": "grid_buy",
+   "level": "2",
+   "price": "59551000.0",
+   "qty": "0.00033584658527984417",
+   "krw": "20000",
+   "fee_krw": "10.0",
+   "cash_after": "879940.0",
+   "pnl_krw": "",
+   "note": "2단 체결, 매도 6.1452e+07 등록"
+  },
   {
    "order_id": "G2-000005",
    "account": "G2-GRID",
