@@ -10,3 +10,4 @@
 {"time_utc": "2026-12-14T23:30:42Z", "orders": 4, "candles": {"BTC": 8, "ETH": 8, "XRP": 8, "SOL": 8}}
 {"time_utc": "2026-12-15T00:49:55Z", "orders": 0, "candles": {"BTC": 7, "ETH": 7, "XRP": 7, "SOL": 7}}
 {"time_utc": "2026-12-15T02:49:08Z", "orders": 0, "candles": {"BTC": 12, "ETH": 12, "XRP": 12, "SOL": 12}}
+{"time_utc": "2026-12-15T04:41:22Z", "orders": 0, "candles": {"BTC": 12, "ETH": 12, "XRP": 12, "SOL": 12}}
