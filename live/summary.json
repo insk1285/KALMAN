@@ -47,8 +47,8 @@
  },
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-16T05:18:24Z",
- "runs": 30,
+ "last_run_utc": "2026-12-16T06:18:09Z",
+ "runs": 31,
  "episodes_total": 1,
  "active_episodes": {},
  "accounts": [
@@ -58,9 +58,9 @@
    "time_exit_hours": 72,
    "initial_krw": 1000000,
    "cash_krw": 979990.0,
-   "positions_krw": 20493.4,
-   "equity_krw": 1000483.4,
-   "return_pct": 0.0483,
+   "positions_krw": 20347.25,
+   "equity_krw": 1000337.25,
+   "return_pct": 0.0337,
    "realized_krw": 0.0,
    "fees_krw": 10.0,
    "buys": 1,
@@ -73,9 +73,9 @@
    "time_exit_hours": 72,
    "initial_krw": 1000000,
    "cash_krw": 979990.0,
-   "positions_krw": 20493.4,
-   "equity_krw": 1000483.4,
-   "return_pct": 0.0483,
+   "positions_krw": 20347.25,
+   "equity_krw": 1000337.25,
+   "return_pct": 0.0337,
    "realized_krw": 0.0,
    "fees_krw": 10.0,
    "buys": 1,
@@ -95,9 +95,9 @@
    "cost_krw": 20010.0,
    "target": 6650.0,
    "account": "G1-T8",
-   "bid": 6310.0,
-   "value_krw": 20493.4,
-   "unrealized_krw": 483.4
+   "bid": 6265.0,
+   "value_krw": 20347.25,
+   "unrealized_krw": 337.25
   },
   {
    "lot_id": "G1-H72-000002",
@@ -110,9 +110,9 @@
    "cost_krw": 20010.0,
    "target": null,
    "account": "G1-H72",
-   "bid": 6310.0,
-   "value_krw": 20493.4,
-   "unrealized_krw": 483.4
+   "bid": 6265.0,
+   "value_krw": 20347.25,
+   "unrealized_krw": 337.25
   }
  ],
  "orders": [
@@ -160,156 +160,156 @@
  "last_signals": [
   {
    "coin": "BTC",
-   "r24_pct": 1.36,
-   "market_median_pct": 1.7,
-   "spread_bp": 2.8,
+   "r24_pct": 1.29,
+   "market_median_pct": 1.65,
+   "spread_bp": 3.0,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "ETH",
-   "r24_pct": 2.94,
-   "market_median_pct": 1.64,
+   "r24_pct": 2.84,
+   "market_median_pct": 1.29,
    "spread_bp": 5.2,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "XRP",
-   "r24_pct": 1.59,
-   "market_median_pct": 1.7,
-   "spread_bp": 9.8,
+   "r24_pct": 1.3,
+   "market_median_pct": 1.65,
+   "spread_bp": 9.9,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "SOL",
-   "r24_pct": 1.73,
-   "market_median_pct": 1.64,
-   "spread_bp": 6.5,
+   "r24_pct": 2.01,
+   "market_median_pct": 1.29,
+   "spread_bp": 6.6,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "DOGE",
-   "r24_pct": 0.16,
-   "market_median_pct": 1.7,
-   "spread_bp": 16.3,
+   "r24_pct": -0.16,
+   "market_median_pct": 1.65,
+   "spread_bp": 16.5,
    "flagged": true,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "ADA",
-   "r24_pct": 5.03,
-   "market_median_pct": 1.64,
-   "spread_bp": 60.1,
+   "r24_pct": 3.77,
+   "market_median_pct": 1.29,
+   "spread_bp": 60.8,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "AVAX",
-   "r24_pct": 2.55,
-   "market_median_pct": 1.64,
-   "spread_bp": 13.0,
+   "r24_pct": 2.82,
+   "market_median_pct": 1.29,
+   "spread_bp": 13.1,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "LINK",
-   "r24_pct": 3.23,
-   "market_median_pct": 1.64,
-   "spread_bp": 5.2,
+   "r24_pct": 3.46,
+   "market_median_pct": 1.29,
+   "spread_bp": 15.7,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "XLM",
    "r24_pct": -1.24,
-   "market_median_pct": 1.7,
-   "spread_bp": 62.3,
+   "market_median_pct": 1.65,
+   "spread_bp": 63.1,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "TRX",
-   "r24_pct": 2.12,
-   "market_median_pct": 1.64,
+   "r24_pct": 2.13,
+   "market_median_pct": 1.29,
    "spread_bp": 26.0,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "BCH",
-   "r24_pct": 1.68,
-   "market_median_pct": 1.66,
-   "spread_bp": 12.0,
+   "r24_pct": 2.15,
+   "market_median_pct": 1.29,
+   "spread_bp": 8.1,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "ETC",
-   "r24_pct": 0.64,
-   "market_median_pct": 1.7,
-   "spread_bp": 23.7,
+   "r24_pct": 2.04,
+   "market_median_pct": 1.29,
+   "spread_bp": 8.0,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "HBAR",
-   "r24_pct": 1.94,
-   "market_median_pct": 1.64,
-   "spread_bp": 15.8,
+   "r24_pct": 0.32,
+   "market_median_pct": 1.65,
+   "spread_bp": 16.3,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "SUI",
-   "r24_pct": -0.68,
-   "market_median_pct": 1.7,
-   "spread_bp": 13.7,
+   "r24_pct": -1.09,
+   "market_median_pct": 1.65,
+   "spread_bp": 13.8,
    "flagged": true,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "DOT",
-   "r24_pct": 0.81,
-   "market_median_pct": 1.7,
-   "spread_bp": 26.8,
+   "r24_pct": 0.82,
+   "market_median_pct": 1.65,
+   "spread_bp": 13.5,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "ATOM",
-   "r24_pct": -0.71,
-   "market_median_pct": 1.7,
+   "r24_pct": 0.32,
+   "market_median_pct": 1.65,
    "spread_bp": 7.9,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   },
   {
    "coin": "NEAR",
-   "r24_pct": 1.92,
-   "market_median_pct": 1.64,
-   "spread_bp": 12.6,
+   "r24_pct": 1.13,
+   "market_median_pct": 1.65,
+   "spread_bp": 6.4,
    "flagged": false,
    "status": "quiet",
-   "hour_utc": "2026-12-16T04:00:00Z"
+   "hour_utc": "2026-12-16T05:00:00Z"
   }
  ],
  "last_skips": []
