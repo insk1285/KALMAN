@@ -19,15 +19,15 @@
  },
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-16T10:27:05Z",
- "runs": 34,
+ "last_run_utc": "2026-12-16T11:24:54Z",
+ "runs": 35,
  "account": {
   "id": "G2-GRID",
   "initial_krw": 1000000,
   "cash_krw": 901190.89,
-  "positions_krw": 99197.24,
-  "equity_krw": 1000388.13,
-  "return_pct": 0.0388,
+  "positions_krw": 99258.15,
+  "equity_krw": 1000449.04,
+  "return_pct": 0.0449,
   "realized_krw": 1240.89,
   "fees_krw": 90.64,
   "buys": 7,
@@ -38,12 +38,12 @@
   {
    "coin": "BTC",
    "anchor": 63352500.0,
-   "bid": 60096000.0,
-   "ask": 60097000.0,
-   "from_anchor_pct": -5.14,
+   "bid": 60181000.0,
+   "ask": 60211000.0,
+   "from_anchor_pct": -5.01,
    "held_qty": 0.000325462563668614,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19549.22,
+   "held_value_krw": 19576.87,
    "levels": [
     {
      "k": 1,
@@ -150,12 +150,12 @@
   {
    "coin": "ETH",
    "anchor": 1985500.0,
-   "bid": 1877000.0,
-   "ask": 1878000.0,
-   "from_anchor_pct": -5.46,
+   "bid": 1882000.0,
+   "ask": 1883000.0,
+   "from_anchor_pct": -5.21,
    "held_qty": 0.021107724001614675,
    "held_cost_krw": 40020.0,
-   "held_value_krw": 39599.39,
+   "held_value_krw": 39704.87,
    "levels": [
     {
      "k": 1,
@@ -262,12 +262,12 @@
   {
    "coin": "XRP",
    "anchor": 1049.5,
-   "bid": 1012.0,
-   "ask": 1013.0,
-   "from_anchor_pct": -3.57,
+   "bid": 1009.0,
+   "ask": 1010.0,
+   "from_anchor_pct": -3.86,
    "held_qty": 19.64636542239686,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19872.18,
+   "held_value_krw": 19813.27,
    "levels": [
     {
      "k": 1,
@@ -374,12 +374,12 @@
   {
    "coin": "SOL",
    "anchor": 77375.0,
-   "bid": 75750.0,
+   "bid": 75700.0,
    "ask": 75800.0,
-   "from_anchor_pct": -2.1,
+   "from_anchor_pct": -2.16,
    "held_qty": 0.2664890073284477,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20176.45,
+   "held_value_krw": 20163.13,
    "levels": [
     {
      "k": 1,
