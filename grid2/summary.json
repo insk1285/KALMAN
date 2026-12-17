@@ -19,15 +19,15 @@
  },
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-17T04:49:42Z",
- "runs": 55,
+ "last_run_utc": "2026-12-17T05:46:08Z",
+ "runs": 56,
  "account": {
   "id": "G2-GRID",
   "initial_krw": 1000000,
   "cash_krw": 902464.2,
-  "positions_krw": 100325.32,
-  "equity_krw": 1002789.52,
-  "return_pct": 0.279,
+  "positions_krw": 100554.78,
+  "equity_krw": 1003018.98,
+  "return_pct": 0.3019,
   "realized_krw": 2514.2,
   "fees_krw": 131.3,
   "buys": 9,
@@ -38,12 +38,12 @@
   {
    "coin": "BTC",
    "anchor": 63352500.0,
-   "bid": 61461000.0,
-   "ask": 61469000.0,
-   "from_anchor_pct": -2.99,
+   "bid": 61430000.0,
+   "ask": 61451000.0,
+   "from_anchor_pct": -3.03,
    "held_qty": 0.000325462563668614,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19993.25,
+   "held_value_krw": 19983.17,
    "levels": [
     {
      "k": 1,
@@ -150,12 +150,12 @@
   {
    "coin": "ETH",
    "anchor": 1985500.0,
-   "bid": 1906000.0,
-   "ask": 1907000.0,
-   "from_anchor_pct": -4.0,
+   "bid": 1913000.0,
+   "ask": 1914000.0,
+   "from_anchor_pct": -3.65,
    "held_qty": 0.021107724001614675,
    "held_cost_krw": 40020.0,
-   "held_value_krw": 40211.21,
+   "held_value_krw": 40358.89,
    "levels": [
     {
      "k": 1,
@@ -262,12 +262,12 @@
   {
    "coin": "XRP",
    "anchor": 1049.5,
-   "bid": 1015.0,
-   "ask": 1016.0,
-   "from_anchor_pct": -3.29,
+   "bid": 1019.0,
+   "ask": 1020.0,
+   "from_anchor_pct": -2.91,
    "held_qty": 19.64636542239686,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19931.09,
+   "held_value_krw": 20009.64,
    "levels": [
     {
      "k": 1,
@@ -374,12 +374,12 @@
   {
    "coin": "SOL",
    "anchor": 77375.0,
-   "bid": 75800.0,
-   "ask": 75900.0,
-   "from_anchor_pct": -2.04,
+   "bid": 75850.0,
+   "ask": 75950.0,
+   "from_anchor_pct": -1.97,
    "held_qty": 0.2664890073284477,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20189.77,
+   "held_value_krw": 20203.08,
    "levels": [
     {
      "k": 1,
