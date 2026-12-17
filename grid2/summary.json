@@ -19,15 +19,15 @@
  },
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-17T02:49:43Z",
- "runs": 53,
+ "last_run_utc": "2026-12-17T03:43:32Z",
+ "runs": 54,
  "account": {
   "id": "G2-GRID",
   "initial_krw": 1000000,
   "cash_krw": 902464.2,
-  "positions_krw": 99837.82,
-  "equity_krw": 1002302.02,
-  "return_pct": 0.2302,
+  "positions_krw": 100484.3,
+  "equity_krw": 1002948.5,
+  "return_pct": 0.2949,
   "realized_krw": 2514.2,
   "fees_krw": 131.3,
   "buys": 9,
@@ -38,12 +38,12 @@
   {
    "coin": "BTC",
    "anchor": 63352500.0,
-   "bid": 61156000.0,
-   "ask": 61168000.0,
-   "from_anchor_pct": -3.47,
+   "bid": 61589000.0,
+   "ask": 61596000.0,
+   "from_anchor_pct": -2.78,
    "held_qty": 0.000325462563668614,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19894.04,
+   "held_value_krw": 20034.89,
    "levels": [
     {
      "k": 1,
@@ -150,12 +150,12 @@
   {
    "coin": "ETH",
    "anchor": 1985500.0,
-   "bid": 1897000.0,
-   "ask": 1900000.0,
-   "from_anchor_pct": -4.46,
+   "bid": 1910000.0,
+   "ask": 1911000.0,
+   "from_anchor_pct": -3.8,
    "held_qty": 0.021107724001614675,
    "held_cost_krw": 40020.0,
-   "held_value_krw": 40021.33,
+   "held_value_krw": 40295.59,
    "levels": [
     {
      "k": 1,
@@ -262,12 +262,12 @@
   {
    "coin": "XRP",
    "anchor": 1049.5,
-   "bid": 1011.0,
-   "ask": 1012.0,
-   "from_anchor_pct": -3.67,
+   "bid": 1016.0,
+   "ask": 1017.0,
+   "from_anchor_pct": -3.19,
    "held_qty": 19.64636542239686,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 19852.54,
+   "held_value_krw": 19950.73,
    "levels": [
     {
      "k": 1,
@@ -374,12 +374,12 @@
   {
    "coin": "SOL",
    "anchor": 77375.0,
-   "bid": 75350.0,
-   "ask": 75400.0,
-   "from_anchor_pct": -2.62,
+   "bid": 75850.0,
+   "ask": 75900.0,
+   "from_anchor_pct": -1.97,
    "held_qty": 0.2664890073284477,
    "held_cost_krw": 20010.0,
-   "held_value_krw": 20069.91,
+   "held_value_krw": 20203.08,
    "levels": [
     {
      "k": 1,
