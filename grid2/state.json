@@ -2,7 +2,7 @@
  "schema": "kalman-grid-paper-state/1",
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-17T08:54:51Z",
+ "last_run_utc": "2026-12-17T09:51:58Z",
  "next_id": 14,
  "cash": 902464.2038075384,
  "realized": 2514.2038075383025,
@@ -14,7 +14,7 @@
   "BTC": {
    "anchor": 63352500.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-17T08:50:00Z",
+   "cursor_utc": "2026-12-17T09:50:00Z",
    "levels": [
     {
      "k": 1,
@@ -121,7 +121,7 @@
   "ETH": {
    "anchor": 1985500.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-17T08:50:00Z",
+   "cursor_utc": "2026-12-17T09:50:00Z",
    "levels": [
     {
      "k": 1,
@@ -228,7 +228,7 @@
   "XRP": {
    "anchor": 1049.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-17T08:50:00Z",
+   "cursor_utc": "2026-12-17T09:50:00Z",
    "levels": [
     {
      "k": 1,
@@ -335,7 +335,7 @@
   "SOL": {
    "anchor": 77375.0,
    "tick": 50.0,
-   "cursor_utc": "2026-12-17T08:50:00Z",
+   "cursor_utc": "2026-12-17T09:50:00Z",
    "levels": [
     {
      "k": 1,
