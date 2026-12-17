@@ -4,9 +4,9 @@
  "actual_orders": 0,
  "protocol_version": "G137.1",
  "prospective_start_utc": "2026-12-13T15:00:00+00:00",
- "scored_hours": 81,
- "updated_utc": "2026-12-17T00:10:09.419010+00:00",
- "capture_end_exclusive_utc": "2026-12-17T00:00:00Z",
+ "scored_hours": 82,
+ "updated_utc": "2026-12-17T01:00:44.878528+00:00",
+ "capture_end_exclusive_utc": "2026-12-17T01:00:00Z",
  "accounts": [
   {
    "rule": "target60",
@@ -16,7 +16,7 @@
    "open_orders": 0,
    "fills": 0,
    "equity_krw": 7200000.0,
-   "bars": 81,
+   "bars": 82,
    "mdd_pct": 0.0,
    "liq_ret_pct": 0.0,
    "cycles": 0
@@ -29,7 +29,7 @@
    "open_orders": 0,
    "fills": 0,
    "equity_krw": 7200000.0,
-   "bars": 81,
+   "bars": 82,
    "mdd_pct": 0.0,
    "liq_ret_pct": 0.0,
    "cycles": 0
@@ -42,7 +42,7 @@
    "open_orders": 0,
    "fills": 0,
    "equity_krw": 7200000.0,
-   "bars": 81,
+   "bars": 82,
    "mdd_pct": 0.0,
    "liq_ret_pct": 0.0,
    "cycles": 0
@@ -55,7 +55,7 @@
    "open_orders": 0,
    "fills": 0,
    "equity_krw": 7200000.0,
-   "bars": 81,
+   "bars": 82,
    "mdd_pct": 0.0,
    "liq_ret_pct": 0.0,
    "cycles": 0
@@ -68,7 +68,7 @@
    "open_orders": 0,
    "fills": 0,
    "equity_krw": 7200000.0,
-   "bars": 81,
+   "bars": 82,
    "mdd_pct": 0.0,
    "liq_ret_pct": 0.0,
    "cycles": 0
