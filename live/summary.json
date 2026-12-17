@@ -47,8 +47,8 @@
  },
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-17T18:11:30Z",
- "runs": 70,
+ "last_run_utc": "2026-12-17T18:52:16Z",
+ "runs": 71,
  "episodes_total": 1,
  "active_episodes": {},
  "accounts": [
@@ -58,9 +58,9 @@
    "time_exit_hours": 72,
    "initial_krw": 1000000,
    "cash_krw": 979990.0,
-   "positions_krw": 21029.29,
-   "equity_krw": 1001019.29,
-   "return_pct": 0.1019,
+   "positions_krw": 21045.52,
+   "equity_krw": 1001035.52,
+   "return_pct": 0.1036,
    "realized_krw": 0.0,
    "fees_krw": 10.0,
    "buys": 1,
@@ -73,9 +73,9 @@
    "time_exit_hours": 72,
    "initial_krw": 1000000,
    "cash_krw": 979990.0,
-   "positions_krw": 21029.29,
-   "equity_krw": 1001019.29,
-   "return_pct": 0.1019,
+   "positions_krw": 21045.52,
+   "equity_krw": 1001035.52,
+   "return_pct": 0.1036,
    "realized_krw": 0.0,
    "fees_krw": 10.0,
    "buys": 1,
@@ -95,9 +95,9 @@
    "cost_krw": 20010.0,
    "target": 6650.0,
    "account": "G1-T8",
-   "bid": 6475.0,
-   "value_krw": 21029.29,
-   "unrealized_krw": 1019.29
+   "bid": 6480.0,
+   "value_krw": 21045.52,
+   "unrealized_krw": 1035.52
   },
   {
    "lot_id": "G1-H72-000002",
@@ -110,9 +110,9 @@
    "cost_krw": 20010.0,
    "target": null,
    "account": "G1-H72",
-   "bid": 6475.0,
-   "value_krw": 21029.29,
-   "unrealized_krw": 1019.29
+   "bid": 6480.0,
+   "value_krw": 21045.52,
+   "unrealized_krw": 1035.52
   }
  ],
  "orders": [
@@ -162,7 +162,7 @@
    "coin": "BTC",
    "r24_pct": 6.36,
    "market_median_pct": 8.16,
-   "spread_bp": 4.1,
+   "spread_bp": 5.3,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -171,7 +171,7 @@
    "coin": "ETH",
    "r24_pct": 11.29,
    "market_median_pct": 7.45,
-   "spread_bp": 5.0,
+   "spread_bp": 14.9,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -189,7 +189,7 @@
    "coin": "SOL",
    "r24_pct": 7.91,
    "market_median_pct": 7.7,
-   "spread_bp": 6.3,
+   "spread_bp": 6.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -198,7 +198,7 @@
    "coin": "DOGE",
    "r24_pct": 9.32,
    "market_median_pct": 7.45,
-   "spread_bp": 15.5,
+   "spread_bp": 15.6,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -225,7 +225,7 @@
    "coin": "LINK",
    "r24_pct": 11.0,
    "market_median_pct": 7.45,
-   "spread_bp": 19.3,
+   "spread_bp": 9.7,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -234,7 +234,7 @@
    "coin": "XLM",
    "r24_pct": 5.81,
    "market_median_pct": 8.16,
-   "spread_bp": 60.8,
+   "spread_bp": 61.2,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -243,7 +243,7 @@
    "coin": "TRX",
    "r24_pct": -0.52,
    "market_median_pct": 8.16,
-   "spread_bp": 26.2,
+   "spread_bp": 26.3,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -252,7 +252,7 @@
    "coin": "BCH",
    "r24_pct": 3.0,
    "market_median_pct": 8.16,
-   "spread_bp": 15.9,
+   "spread_bp": 20.0,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -270,7 +270,7 @@
    "coin": "HBAR",
    "r24_pct": 6.25,
    "market_median_pct": 8.16,
-   "spread_bp": 30.9,
+   "spread_bp": 15.5,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -288,7 +288,7 @@
    "coin": "DOT",
    "r24_pct": 10.26,
    "market_median_pct": 7.45,
-   "spread_bp": 25.3,
+   "spread_bp": 25.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -297,7 +297,7 @@
    "coin": "ATOM",
    "r24_pct": 3.89,
    "market_median_pct": 8.16,
-   "spread_bp": 31.1,
+   "spread_bp": 7.8,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
@@ -306,7 +306,7 @@
    "coin": "NEAR",
    "r24_pct": 9.03,
    "market_median_pct": 7.45,
-   "spread_bp": 12.4,
+   "spread_bp": 18.7,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-17T17:00:00Z"
