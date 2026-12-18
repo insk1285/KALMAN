@@ -2,48 +2,24 @@
  "schema": "kalman-live-paper-state/1",
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-18T01:55:48Z",
- "next_id": 3,
+ "last_run_utc": "2026-12-18T02:49:42Z",
+ "next_id": 5,
  "accounts": {
   "G1-T8": {
-   "cash": 979990.0,
-   "lots": [
-    {
-     "lot_id": "G1-T8-000001",
-     "coin": "ETC",
-     "episode": 1,
-     "entry_utc": "2026-12-15T02:49:00Z",
-     "placed_utc": "2026-12-15T02:49:00Z",
-     "price": 6155.0,
-     "qty": 3.249390739236393,
-     "cost_krw": 20010.0,
-     "target": 6650.0
-    }
-   ],
-   "realized": 0.0,
-   "fees": 10.0,
+   "cash": 1000607.0705483347,
+   "lots": [],
+   "realized": 607.0705483346865,
+   "fees": 20.313692120227458,
    "buys": 1,
-   "sells": 0
+   "sells": 1
   },
   "G1-H72": {
-   "cash": 979990.0,
-   "lots": [
-    {
-     "lot_id": "G1-H72-000002",
-     "coin": "ETC",
-     "episode": 1,
-     "entry_utc": "2026-12-15T02:49:00Z",
-     "placed_utc": "2026-12-15T02:49:00Z",
-     "price": 6155.0,
-     "qty": 3.249390739236393,
-     "cost_krw": 20010.0,
-     "target": null
-    }
-   ],
-   "realized": 0.0,
-   "fees": 10.0,
+   "cash": 1000607.0705483347,
+   "lots": [],
+   "realized": 607.0705483346865,
+   "fees": 20.313692120227458,
    "buys": 1,
-   "sells": 0
+   "sells": 1
   }
  },
  "episodes": {},
