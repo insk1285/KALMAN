@@ -2,7 +2,7 @@
  "schema": "kalman-live-paper-state/1",
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-19T15:05:02Z",
+ "last_run_utc": "2026-12-19T15:36:46Z",
  "next_id": 5,
  "accounts": {
   "G1-T8": {
