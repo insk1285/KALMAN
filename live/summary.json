@@ -47,8 +47,8 @@
  },
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-19T10:11:56Z",
- "runs": 118,
+ "last_run_utc": "2026-12-19T10:40:12Z",
+ "runs": 119,
  "episodes_total": 1,
  "active_episodes": {},
  "accounts": [
@@ -171,7 +171,7 @@
    "coin": "BTC",
    "r24_pct": 5.22,
    "market_median_pct": 7.08,
-   "spread_bp": 8.3,
+   "spread_bp": 8.2,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -198,7 +198,7 @@
    "coin": "SOL",
    "r24_pct": 8.79,
    "market_median_pct": 6.33,
-   "spread_bp": 6.1,
+   "spread_bp": 6.2,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -207,7 +207,7 @@
    "coin": "DOGE",
    "r24_pct": 8.65,
    "market_median_pct": 6.33,
-   "spread_bp": 14.8,
+   "spread_bp": 14.6,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -243,7 +243,7 @@
    "coin": "XLM",
    "r24_pct": 3.14,
    "market_median_pct": 7.08,
-   "spread_bp": 61.2,
+   "spread_bp": 61.5,
    "flagged": true,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -270,7 +270,7 @@
    "coin": "ETC",
    "r24_pct": 8.19,
    "market_median_pct": 6.33,
-   "spread_bp": 29.1,
+   "spread_bp": 7.3,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -279,7 +279,7 @@
    "coin": "HBAR",
    "r24_pct": 5.06,
    "market_median_pct": 7.08,
-   "spread_bp": 30.1,
+   "spread_bp": 15.1,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -288,7 +288,7 @@
    "coin": "SUI",
    "r24_pct": 10.1,
    "market_median_pct": 6.33,
-   "spread_bp": 11.9,
+   "spread_bp": 12.0,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
@@ -315,7 +315,7 @@
    "coin": "NEAR",
    "r24_pct": 7.34,
    "market_median_pct": 6.33,
-   "spread_bp": 6.1,
+   "spread_bp": 12.2,
    "flagged": true,
    "status": "quiet",
    "hour_utc": "2026-12-19T09:00:00Z"
