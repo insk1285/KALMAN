@@ -47,8 +47,8 @@
  },
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2026-12-20T10:10:11Z",
- "runs": 155,
+ "last_run_utc": "2026-12-20T10:39:33Z",
+ "runs": 156,
  "episodes_total": 1,
  "active_episodes": {},
  "accounts": [
@@ -171,7 +171,7 @@
    "coin": "BTC",
    "r24_pct": -0.94,
    "market_median_pct": -1.62,
-   "spread_bp": 7.6,
+   "spread_bp": 0.5,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -180,7 +180,7 @@
    "coin": "ETH",
    "r24_pct": -0.89,
    "market_median_pct": -1.62,
-   "spread_bp": 9.5,
+   "spread_bp": 14.3,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -198,7 +198,7 @@
    "coin": "SOL",
    "r24_pct": -0.8,
    "market_median_pct": -1.62,
-   "spread_bp": 6.2,
+   "spread_bp": 12.3,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -216,7 +216,7 @@
    "coin": "ADA",
    "r24_pct": -2.17,
    "market_median_pct": -1.25,
-   "spread_bp": 56.0,
+   "spread_bp": 55.7,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -234,7 +234,7 @@
    "coin": "LINK",
    "r24_pct": -1.11,
    "market_median_pct": -1.62,
-   "spread_bp": 9.3,
+   "spread_bp": 18.6,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -252,7 +252,7 @@
    "coin": "TRX",
    "r24_pct": 0.0,
    "market_median_pct": -1.62,
-   "spread_bp": 52.2,
+   "spread_bp": 26.1,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -261,7 +261,7 @@
    "coin": "BCH",
    "r24_pct": -1.89,
    "market_median_pct": -1.25,
-   "spread_bp": 16.0,
+   "spread_bp": 12.1,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -270,7 +270,7 @@
    "coin": "ETC",
    "r24_pct": -0.58,
    "market_median_pct": -1.62,
-   "spread_bp": 14.7,
+   "spread_bp": 14.6,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -306,7 +306,7 @@
    "coin": "ATOM",
    "r24_pct": -2.52,
    "market_median_pct": -1.25,
-   "spread_bp": 7.6,
+   "spread_bp": 30.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
@@ -315,7 +315,7 @@
    "coin": "NEAR",
    "r24_pct": -1.85,
    "market_median_pct": -1.25,
-   "spread_bp": 6.2,
+   "spread_bp": 12.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2026-12-20T09:00:00Z"
