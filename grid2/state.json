@@ -2,29 +2,29 @@
  "schema": "kalman-grid-paper-state/1",
  "rules_digest": "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d",
  "started_utc": "2026-12-14T08:34:18Z",
- "last_run_utc": "2026-12-22T20:48:02Z",
- "next_id": 25,
- "cash": 966762.8295002951,
- "realized": 6782.829500294974,
- "fees": 243.5031663333141,
+ "last_run_utc": "2026-12-22T21:40:36Z",
+ "next_id": 27,
+ "cash": 1007989.9191331647,
+ "realized": 7989.919133164571,
+ "fees": 264.12702307812134,
  "buys": 13,
- "sells": 11,
+ "sells": 13,
  "rejected": 0,
  "coins": {
   "BTC": {
    "anchor": 63352500.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-22T20:40:00Z",
+   "cursor_utc": "2026-12-22T21:40:00Z",
    "levels": [
     {
      "k": 1,
      "buy": 61451000.0,
      "sell": 63353000.0,
-     "state": "sell",
-     "since_utc": "2026-12-21T09:00:00Z",
-     "qty": 0.000325462563668614,
-     "cost_krw": 20010.0,
-     "round_trips": 1
+     "state": "buy",
+     "since_utc": "2026-12-22T20:50:00Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 2
     },
     {
      "k": 2,
@@ -121,7 +121,7 @@
   "ETH": {
    "anchor": 1985500.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-22T20:40:00Z",
+   "cursor_utc": "2026-12-22T21:40:00Z",
    "levels": [
     {
      "k": 1,
@@ -228,17 +228,17 @@
   "XRP": {
    "anchor": 1049.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-22T20:40:00Z",
+   "cursor_utc": "2026-12-22T21:40:00Z",
    "levels": [
     {
      "k": 1,
      "buy": 1018.0,
      "sell": 1050.0,
-     "state": "sell",
-     "since_utc": "2026-12-21T14:40:00Z",
-     "qty": 19.64636542239686,
-     "cost_krw": 20010.0,
-     "round_trips": 1
+     "state": "buy",
+     "since_utc": "2026-12-22T21:30:00Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 2
     },
     {
      "k": 2,
@@ -335,7 +335,7 @@
   "SOL": {
    "anchor": 77375.0,
    "tick": 50.0,
-   "cursor_utc": "2026-12-22T20:40:00Z",
+   "cursor_utc": "2026-12-22T21:40:00Z",
    "levels": [
     {
      "k": 1,
