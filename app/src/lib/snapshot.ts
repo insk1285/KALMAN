@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import bundled from "../../data/snapshot.json";
 import { DRIVE_IDS, driveConfigured, readDriveJson } from "./drive";
-import type { BooksSummary, DataSource, GridSummary, LiveSummary, Snapshot } from "./types";
+import type { BooksSummary, DataSource, GridSummary, LiveSummary, RegimeSummary, Snapshot } from "./types";
 
 /** Files the research / paper engines publish. */
 export const DRIVE_FILES = {
@@ -43,6 +43,22 @@ export const loadLadder = cache(async (id: "grid2" | "grid3"): Promise<{ data: G
     if (!res.ok) throw new Error(`${id} summary ${res.status}`);
     const j = (await res.json()) as GridSummary;
     if (j.schema !== "kalman-grid-paper/1" || j.paper_only !== true || j.actual_orders !== 0) throw new Error(`${id} summary schema mismatch`);
+    return { data: j };
+  } catch (e) {
+    return { data: null, error: String(e) };
+  }
+});
+
+const REGIME_URL = PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, "regime/summary.json");
+
+/** Daily market regime, information only (null until the first record). */
+export const loadRegime = cache(async (): Promise<{ data: RegimeSummary | null; error?: string }> => {
+  try {
+    const res = await fetch(REGIME_URL, { next: { revalidate: 300 }, signal: AbortSignal.timeout(8000) });
+    if (res.status === 404) return { data: null };
+    if (!res.ok) throw new Error(`regime summary ${res.status}`);
+    const j = (await res.json()) as RegimeSummary;
+    if (j.schema !== "kalman-regime/1" || j.information_only !== true) throw new Error("regime summary schema mismatch");
     return { data: j };
   } catch (e) {
     return { data: null, error: String(e) };

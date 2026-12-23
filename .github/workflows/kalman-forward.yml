@@ -46,7 +46,7 @@ jobs:
 
       - name: Runner unit tests (offline)
         working-directory: research/kalman_forward
-        run: python -m unittest -v test_runner test_books test_live_paper test_grid_paper
+        run: python -m unittest -v test_runner test_books test_live_paper test_grid_paper test_regime
 
       - name: Order-book snapshot (diagnostics only; never touches the paper ledger)
         continue-on-error: true
@@ -63,6 +63,10 @@ jobs:
       - name: G3 wide fixed-ladder grid paper (separate ledger, pre-registered in G3_PREREG.md)
         continue-on-error: true
         run: python research/kalman_forward/grid_paper.py --state state --grid g3
+
+      - name: Daily market regime record (information only; no strategy reads it)
+        continue-on-error: true
+        run: python research/kalman_forward/regime.py --state state
 
       - name: Frozen tests + capture (fail-closed on gaps, conflicts or changed code)
         run: python research/kalman_forward/runner.py --state state
