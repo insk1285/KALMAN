@@ -1,0 +1,201 @@
+{
+ "protocol_sha256": "990f702166abd6d372e70cff9f8884c614f72a7a1153eaf2b9a8b149796de660",
+ "data": {
+  "BTC_10m.csv": "27e90b7457b1fdc2a394e3f8354d491897790cb7de76c3947433aedb3cd56b43",
+  "BTC_1d.csv": "aa54de625bb4cfd8c65a01c16cca85889af33fd5a0225e58f308fe1dc27e313f",
+  "DFEDTAR.csv": "323b6d9fb014cdd8b39eab02025bb37111e9497c75fdd24ea1731ed3f360376c",
+  "DFEDTARU.csv": "9ae07e9ec3c66c26965d7b5bdb8b5ef820fd7e48c1949500e8d4737735ee8a8a",
+  "DFII10.csv": "cee8ba9406c617d467101e9269f2ac58e1938c8a9bc226c015dfc8a985bc592b",
+  "DGS2.csv": "5c1b011ab5d97dca2a5a11ad720d26433ff65df4e5df31287d5919e8fe0df86f",
+  "ETH_10m.csv": "662c40bb4a27a31b549f3b6c8e9af54f4b4d864f2bc414c86cb87d7837fae077",
+  "NASDAQCOM.csv": "6add59720fe23598b2c0272f3213121510a9d36c17e014a3d2a4fdff601d57e3",
+  "SOL_10m.csv": "75161ee0109613ab44f0ed6959c6bd3bb7ffd173fe597ec33958816c2c4e23a8",
+  "stablecoins.json": "c8cd5d90f753f58ec8d5102ede660cf92a1b45a26c541a1605aa1da723af6c5b",
+  "XRP_10m.csv": "8952b522df252657fc460fa859b7a765d5cc07778c9c5a0835e5cbd497a0bbf7"
+ },
+ "GA": {
+  "starts": 438,
+  "first": "2018-05-07",
+  "last": "2026-09-21",
+  "groups": {
+   "DOWN-HIGH": {
+    "n": 53,
+    "mean_pct": 1.02,
+    "p5_pct": -12.81,
+    "loss_share": 0.23
+   },
+   "DOWN-LOW": {
+    "n": 92,
+    "mean_pct": -5.23,
+    "p5_pct": -27.37,
+    "loss_share": 0.51
+   },
+   "SIDE-HIGH": {
+    "n": 44,
+    "mean_pct": 1.12,
+    "p5_pct": -9.65,
+    "loss_share": 0.25
+   },
+   "SIDE-LOW": {
+    "n": 42,
+    "mean_pct": -0.77,
+    "p5_pct": -18.18,
+    "loss_share": 0.24
+   },
+   "UP-HIGH": {
+    "n": 88,
+    "mean_pct": 2.26,
+    "p5_pct": -8.55,
+    "loss_share": 0.19
+   },
+   "UP-LOW": {
+    "n": 119,
+    "mean_pct": 0.2,
+    "p5_pct": -11.07,
+    "loss_share": 0.29
+   }
+  },
+  "all_mean_pct": -0.43,
+  "all_p5_pct": -17.15,
+  "all_worst_pct": -41.99,
+  "loss_share": 0.3,
+  "beat_3pct_deposit_share": 0.55,
+  "coin_mean_pct": {
+   "BTC": -0.53,
+   "ETH": -1.6,
+   "XRP": 1.67,
+   "SOL": -2.49
+  },
+  "diff": 0.016498950810764135,
+  "p": 0.5541237113402062,
+  "pass": false
+ },
+ "GB_down_high": {
+  "pause_share": 0.141,
+  "mean_gain_pct": -0.189,
+  "boot_p": 0.6151384861513849,
+  "ci90_pct": [
+   -0.73,
+   0.113
+  ],
+  "shift_p": 0.7425742574257426,
+  "shifted_mean_gain_pct": 0.069,
+  "halves_pct": [
+   -0.695,
+   0.317
+  ],
+  "mean_pct": -0.62,
+  "p5_pct": -15.76,
+  "worst_pct": -41.91,
+  "coins_pct": {
+   "BTC": -0.155,
+   "ETH": -0.122,
+   "XRP": -0.268,
+   "SOL": 0.123
+  },
+  "checks": {
+   "mean_gain": false,
+   "beats_shifted": false,
+   "both_halves": false,
+   "p5_better": true,
+   "coins": false
+  },
+  "pass": false
+ },
+ "GCa_any_down": {
+  "pause_share": 0.335,
+  "mean_gain_pct": 1.213,
+  "boot_p": 0.039696030396960305,
+  "ci90_pct": [
+   -0.338,
+   2.324
+  ],
+  "shift_p": 0.09900990099009901,
+  "shifted_mean_gain_pct": 0.078,
+  "halves_pct": [
+   1.684,
+   0.742
+  ],
+  "mean_pct": 0.79,
+  "p5_pct": -7.53,
+  "worst_pct": -17.83,
+  "coins_pct": {
+   "BTC": 0.829,
+   "ETH": 1.617,
+   "XRP": 0.439,
+   "SOL": 2.876
+  },
+  "checks": {
+   "mean_gain": false,
+   "beats_shifted": false,
+   "both_halves": true,
+   "p5_better": true,
+   "coins": true
+  },
+  "pass": false
+ },
+ "GCb_rates": {
+  "pause_share": 0.254,
+  "mean_gain_pct": 0.64,
+  "boot_p": 0.1797820217978202,
+  "ci90_pct": [
+   -0.515,
+   2.003
+  ],
+  "shift_p": 0.1782178217821782,
+  "shifted_mean_gain_pct": 0.141,
+  "halves_pct": [
+   1.055,
+   0.226
+  ],
+  "mean_pct": 0.21,
+  "p5_pct": -13.96,
+  "worst_pct": -22.4,
+  "coins_pct": {
+   "BTC": 0.442,
+   "ETH": 0.859,
+   "XRP": 0.576,
+   "SOL": 1.639
+  },
+  "checks": {
+   "mean_gain": false,
+   "beats_shifted": false,
+   "both_halves": true,
+   "p5_better": true,
+   "coins": true
+  },
+  "pass": false
+ },
+ "GCc_flow": {
+  "pause_share": 0.342,
+  "mean_gain_pct": 0.428,
+  "boot_p": 0.0974902509749025,
+  "ci90_pct": [
+   -0.588,
+   1.079
+  ],
+  "shift_p": 0.33663366336633666,
+  "shifted_mean_gain_pct": 0.234,
+  "halves_pct": [
+   0.465,
+   0.392
+  ],
+  "mean_pct": 0.0,
+  "p5_pct": -12.45,
+  "worst_pct": -29.21,
+  "coins_pct": {
+   "BTC": 0.213,
+   "ETH": 0.352,
+   "XRP": 0.185,
+   "SOL": 1.911
+  },
+  "checks": {
+   "mean_gain": false,
+   "beats_shifted": false,
+   "both_halves": true,
+   "p5_better": true,
+   "coins": true
+  },
+  "pass": false
+ }
+}

@@ -13,6 +13,7 @@ Moved from kimtk94/Codex (draft PR #1402, branch strategy/kalman-trend-v1) on 20
 | research/kalman_shortterm | short-term ranking (rejected) |
 | research/kalman_zoo | 38-strategy comparison |
 | research/kalman_regime, kalman_volregime | regime and volatility-regime studies |
+| research/kalman_macro_regime | rate cycle, BTC regime and G2 grid pause rules (all pause rules rejected), TradingView script |
 | research/kalman_v4data, kalman_v4 | FRED/ALFRED vintage data and macro/technical signals (needs FRED_API_KEY) |
 | research/kalman_robust | candidate robustness study |
 | research/kalman_x | KALMAN-X batches 1–4 (all modules rejected) |

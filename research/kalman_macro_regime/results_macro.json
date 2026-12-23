@@ -1,0 +1,369 @@
+{
+ "protocol_sha256": "990f702166abd6d372e70cff9f8884c614f72a7a1153eaf2b9a8b149796de660",
+ "data": {
+  "BTC_1d.csv": "aa54de625bb4cfd8c65a01c16cca85889af33fd5a0225e58f308fe1dc27e313f",
+  "DFEDTAR.csv": "323b6d9fb014cdd8b39eab02025bb37111e9497c75fdd24ea1731ed3f360376c",
+  "DFEDTARU.csv": "9ae07e9ec3c66c26965d7b5bdb8b5ef820fd7e48c1949500e8d4737735ee8a8a",
+  "DFII10.csv": "cee8ba9406c617d467101e9269f2ac58e1938c8a9bc226c015dfc8a985bc592b",
+  "DGS2.csv": "5c1b011ab5d97dca2a5a11ad720d26433ff65df4e5df31287d5919e8fe0df86f",
+  "NASDAQCOM.csv": "6add59720fe23598b2c0272f3213121510a9d36c17e014a3d2a4fdff601d57e3",
+  "stablecoins.json": "c8cd5d90f753f58ec8d5102ede660cf92a1b45a26c541a1605aa1da723af6c5b"
+ },
+ "rates_now": {
+  "dir": 1,
+  "streak": 2,
+  "days_streak": 96,
+  "days_last": 12,
+  "cum": 0.5,
+  "phase": "HIKE_EARLY",
+  "date": "2026-12-22",
+  "target": 4.25,
+  "dgs2": 4.86,
+  "gap": 0.735,
+  "gap_chg21": -0.15,
+  "gap_chg63": -0.15
+ },
+ "streaks": [
+  {
+   "first": "1994-02-04",
+   "dir": 1,
+   "changes": 7
+  },
+  {
+   "first": "1995-07-06",
+   "dir": -1,
+   "changes": 3
+  },
+  {
+   "first": "1997-03-25",
+   "dir": 1,
+   "changes": 1
+  },
+  {
+   "first": "1998-09-29",
+   "dir": -1,
+   "changes": 3
+  },
+  {
+   "first": "1999-06-30",
+   "dir": 1,
+   "changes": 6
+  },
+  {
+   "first": "2001-01-03",
+   "dir": -1,
+   "changes": 13
+  },
+  {
+   "first": "2004-06-30",
+   "dir": 1,
+   "changes": 17
+  },
+  {
+   "first": "2007-09-18",
+   "dir": -1,
+   "changes": 10
+  },
+  {
+   "first": "2015-12-16",
+   "dir": 1,
+   "changes": 9
+  },
+  {
+   "first": "2019-08-01",
+   "dir": -1,
+   "changes": 5
+  },
+  {
+   "first": "2022-03-17",
+   "dir": 1,
+   "changes": 11
+  },
+  {
+   "first": "2024-09-19",
+   "dir": -1,
+   "changes": 6
+  },
+  {
+   "first": "2026-09-17",
+   "dir": 1,
+   "changes": 2
+  }
+ ],
+ "H1a": {
+  "moves": [
+   {
+    "first": "1994-02-04",
+    "dir": 1,
+    "changes": 7,
+    "before": 0.12,
+    "after": 1.98,
+    "earlier": false
+   },
+   {
+    "first": "1995-07-06",
+    "dir": -1,
+    "changes": 3,
+    "before": -0.93,
+    "after": -0.03,
+    "earlier": true
+   },
+   {
+    "first": "1997-03-25",
+    "dir": 1,
+    "changes": 1,
+    "before": 0.46,
+    "after": -0.26,
+    "earlier": true
+   },
+   {
+    "first": "1998-09-29",
+    "dir": -1,
+    "changes": 3,
+    "before": -1.06,
+    "after": 0.09,
+    "earlier": true
+   },
+   {
+    "first": "1999-06-30",
+    "dir": 1,
+    "changes": 6,
+    "before": 0.69,
+    "after": 0.0,
+    "earlier": true
+   },
+   {
+    "first": "2001-01-03",
+    "dir": -1,
+    "changes": 13,
+    "before": -1.11,
+    "after": -0.75,
+    "earlier": true
+   },
+   {
+    "first": "2004-06-30",
+    "dir": 1,
+    "changes": 17,
+    "before": 1.2,
+    "after": -0.22,
+    "earlier": true
+   },
+   {
+    "first": "2007-09-18",
+    "dir": -1,
+    "changes": 10,
+    "before": -0.93,
+    "after": -0.96,
+    "earlier": false
+   },
+   {
+    "first": "2015-12-16",
+    "dir": 1,
+    "changes": 9,
+    "before": 0.25,
+    "after": -0.14,
+    "earlier": true
+   },
+   {
+    "first": "2019-08-01",
+    "dir": -1,
+    "changes": 5,
+    "before": -0.42,
+    "after": -0.37,
+    "earlier": true
+   },
+   {
+    "first": "2022-03-17",
+    "dir": 1,
+    "changes": 11,
+    "before": 1.28,
+    "after": 1.19,
+    "earlier": true
+   },
+   {
+    "first": "2024-09-19",
+    "dir": -1,
+    "changes": 6,
+    "before": -1.08,
+    "after": 0.69,
+    "earlier": true
+   },
+   {
+    "first": "2026-09-17",
+    "dir": 1,
+    "changes": 2,
+    "before": 0.69,
+    "after": 0.07,
+    "earlier": true
+   }
+  ],
+  "share": 0.8461538461538461,
+  "pass": true
+ },
+ "H1b": {
+  "n": 392,
+  "corr": -0.16782998685860584,
+  "p": 0.021621621621621623,
+  "pass": true
+ },
+ "H2": {
+  "n": 93,
+  "spearman": -0.0032533744654716966,
+  "p": 0.49125087491250874,
+  "pass": false
+ },
+ "H3": {
+  "groups": {
+   "FAST": {
+    "n": 39,
+    "mean_pct": -0.56
+   },
+   "NO": {
+    "n": 288,
+    "mean_pct": 7.24
+   },
+   "SLOW": {
+    "n": 62,
+    "mean_pct": 10.85
+   }
+  },
+  "diff": -0.11410751670433955,
+  "p": 0.02997275204359673,
+  "pass": true
+ },
+ "regime_now": {
+  "decision_day": "2026-12-23",
+  "trend": "DOWN",
+  "vol": "HIGH",
+  "cell": "DOWN-HIGH",
+  "phase": "HIKE_EARLY",
+  "gap63": -0.15,
+  "flow": -0.0097
+ },
+ "regime_share": {
+  "UP-LOW": 0.257,
+  "UP-HIGH": 0.209,
+  "DOWN-LOW": 0.194,
+  "DOWN-HIGH": 0.141,
+  "SIDE-LOW": 0.106,
+  "SIDE-HIGH": 0.092
+ },
+ "M1": {
+  "groups": {
+   "HIGH": {
+    "n": 189,
+    "mean_pct": 51.99
+   },
+   "LOW": {
+    "n": 257,
+    "mean_pct": 47.01
+   }
+  },
+  "diff": 0.04976763536871859,
+  "p": 0.045454545454545456,
+  "pass": true
+ },
+ "M2": {
+  "groups": {
+   "DOWN": {
+    "n": 147,
+    "mean_pct": 0.98
+   },
+   "SIDE": {
+    "n": 86,
+    "mean_pct": 6.72
+   },
+   "UP": {
+    "n": 213,
+    "mean_pct": 4.74
+   }
+  },
+  "cells": {
+   "DOWN-HIGH": {
+    "n": 55,
+    "mean_pct": 2.52
+   },
+   "DOWN-LOW": {
+    "n": 92,
+    "mean_pct": 0.07
+   },
+   "SIDE-HIGH": {
+    "n": 44,
+    "mean_pct": 7.33
+   },
+   "SIDE-LOW": {
+    "n": 42,
+    "mean_pct": 6.07
+   },
+   "UP-HIGH": {
+    "n": 90,
+    "mean_pct": 9.03
+   },
+   "UP-LOW": {
+    "n": 123,
+    "mean_pct": 1.6
+   }
+  },
+  "diff": 0.03754644800933763,
+  "p": 0.16161616161616163,
+  "pass": false
+ },
+ "H4": {
+  "nasdaq_63s": {
+   "CUT_EARLY": {
+    "n": 43,
+    "mean_pct": 3.9
+   },
+   "CUT_LATE": {
+    "n": 58,
+    "mean_pct": 2.25
+   },
+   "HIKE_EARLY": {
+    "n": 36,
+    "mean_pct": 8.26
+   },
+   "HIKE_LATE": {
+    "n": 90,
+    "mean_pct": 2.24
+   },
+   "HOLD": {
+    "n": 165,
+    "mean_pct": 3.49
+   }
+  },
+  "btc_90d": {
+   "CUT_EARLY": {
+    "n": 70,
+    "mean_pct": 6.34
+   },
+   "CUT_LATE": {
+    "n": 65,
+    "mean_pct": 4.05
+   },
+   "HIKE_EARLY": {
+    "n": 20,
+    "mean_pct": -25.07
+   },
+   "HIKE_LATE": {
+    "n": 137,
+    "mean_pct": 23.57
+   },
+   "HOLD": {
+    "n": 146,
+    "mean_pct": 22.96
+   }
+  },
+  "p": 0.4756756756756757,
+  "rank_corr": -0.7,
+  "pass": false
+ },
+ "F1": {
+  "n": 446,
+  "corr": -0.13615387247639543,
+  "p": 0.16414141414141414,
+  "pass": false,
+  "reverse_corr": 0.00966587617514047,
+  "reverse_p": 0.9017632241813602,
+  "same_time_corr": 0.03301952967700716
+ }
+}
