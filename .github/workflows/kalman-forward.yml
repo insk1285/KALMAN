@@ -60,6 +60,10 @@ jobs:
         continue-on-error: true
         run: python research/kalman_forward/grid_paper.py --state state
 
+      - name: G3 wide fixed-ladder grid paper (separate ledger, pre-registered in G3_PREREG.md)
+        continue-on-error: true
+        run: python research/kalman_forward/grid_paper.py --state state --grid g3
+
       - name: Frozen tests + capture (fail-closed on gaps, conflicts or changed code)
         run: python research/kalman_forward/runner.py --state state
 

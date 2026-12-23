@@ -33,16 +33,16 @@ export const loadLive = cache(async (): Promise<{ data: LiveSummary | null; erro
   }
 });
 
-export const GRID2_URL = PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, "grid2/summary.json");
+const gridUrl = (id: "grid2" | "grid3") => PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, `${id}/summary.json`);
 
-/** G2 fixed-ladder grid summary (null until the engine's first run). */
-export const loadGrid2 = cache(async (): Promise<{ data: GridSummary | null; error?: string }> => {
+/** Fixed-ladder grid summary, G2 or G3 (null until that grid's first run). */
+export const loadLadder = cache(async (id: "grid2" | "grid3"): Promise<{ data: GridSummary | null; error?: string }> => {
   try {
-    const res = await fetch(GRID2_URL, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(gridUrl(id), { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
     if (res.status === 404) return { data: null };
-    if (!res.ok) throw new Error(`grid2 summary ${res.status}`);
+    if (!res.ok) throw new Error(`${id} summary ${res.status}`);
     const j = (await res.json()) as GridSummary;
-    if (j.schema !== "kalman-grid-paper/1" || j.paper_only !== true || j.actual_orders !== 0) throw new Error("grid2 summary schema mismatch");
+    if (j.schema !== "kalman-grid-paper/1" || j.paper_only !== true || j.actual_orders !== 0) throw new Error(`${id} summary schema mismatch`);
     return { data: j };
   } catch (e) {
     return { data: null, error: String(e) };

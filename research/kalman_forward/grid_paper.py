@@ -1,15 +1,15 @@
-"""G2 fixed-ladder grid, live paper (see G2_PREREG.md). Paper only: no keys, no orders.
+"""Fixed-ladder grids, live paper: G2 (G2_PREREG.md) and G3 (G3_PREREG.md). Paper only: no keys, no orders.
 
 Limit buys rest at fixed steps below an anchor; a filled step gets a limit sell one step up;
 when that sells the buy is placed again. Fills come from completed 10-minute candles in time
 order (strictly through the price), and every fill is written to a brokerage-style history.
 
-State (under --state):
+State (under --state; G3 uses grid3/):
   grid2/state.json     ladder, account, per-coin candle cursor, rules digest
   grid2/orders.csv     append-only fill history
   grid2/summary.json   what the KALMAN app shows
 
-Usage: python grid_paper.py --state <dir>
+Usage: python grid_paper.py --state <dir> [--grid g2|g3]
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from live_paper import book_sides, ceil10, ceil_tick, get, iso, kst, parse, tick_of
+from live_paper import COINS, book_sides, ceil10, ceil_tick, get, iso, kst, parse, tick_of
 
 RULES = {
     "name": "G2 fixed-ladder grid",
@@ -34,7 +34,24 @@ RULES = {
     "account": "G2-GRID",
     "cash": 1_000_000,
 }
-DIGEST = hashlib.sha256(json.dumps(RULES, sort_keys=True).encode()).hexdigest()
+RULES_G3 = {
+    "name": "G3 wide fixed-ladder grid",
+    "coins": list(COINS),
+    "step": 0.03,
+    "levels": 10,
+    "unit_krw": 6_000,
+    "fee": 0.0005,
+    "account": "G3-WIDE",
+    "cash": 1_200_000,
+}
+
+
+def digest(rules: dict) -> str:
+    return hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest()
+
+
+DIGEST = digest(RULES)
+GRIDS = {"g2": RULES, "g3": RULES_G3}
 FIELDS = ["order_id", "account", "time_utc", "time_kst", "coin", "side", "type", "reason", "level",
           "price", "qty", "krw", "fee_krw", "cash_after", "pnl_krw", "note"]
 M10 = timedelta(minutes=10)
@@ -44,21 +61,21 @@ def floor_tick(x: float, tick: float) -> float:
     return round(math.floor(x / tick + 1e-9) * tick, 10) if tick > 0 else x
 
 
-def new_state(now: datetime, books: dict) -> dict:
+def new_state(now: datetime, books: dict, rules: dict = RULES) -> dict:
     coins = {}
-    for c in RULES["coins"]:
+    for c in rules["coins"]:
         bids, asks = book_sides(books[c])
         anchor = (bids[0][0] + asks[0][0]) / 2
         tick = tick_of(bids + asks)
         levels = []
-        for k in range(1, RULES["levels"] + 1):
-            upper = anchor * (1 - RULES["step"] * (k - 1))
-            levels.append({"k": k, "buy": floor_tick(anchor * (1 - RULES["step"] * k), tick),
+        for k in range(1, rules["levels"] + 1):
+            upper = anchor * (1 - rules["step"] * (k - 1))
+            levels.append({"k": k, "buy": floor_tick(anchor * (1 - rules["step"] * k), tick),
                            "sell": ceil_tick(upper, tick), "state": "buy", "since_utc": iso(now),
                            "qty": 0.0, "cost_krw": 0.0, "round_trips": 0})
         coins[c] = {"anchor": anchor, "tick": tick, "cursor_utc": iso(ceil10(now)), "levels": levels}
-    return {"schema": "kalman-grid-paper-state/1", "rules_digest": DIGEST, "started_utc": iso(now),
-            "last_run_utc": None, "next_id": 1, "cash": float(RULES["cash"]), "realized": 0.0, "fees": 0.0,
+    return {"schema": "kalman-grid-paper-state/1", "rules_digest": digest(rules), "started_utc": iso(now),
+            "last_run_utc": None, "next_id": 1, "cash": float(rules["cash"]), "realized": 0.0, "fees": 0.0,
             "buys": 0, "sells": 0, "rejected": 0, "coins": coins}
 
 
@@ -85,14 +102,15 @@ def candles10(coin: str, since: datetime, now: datetime) -> list[dict]:
     return res
 
 
-def run(state: dict, candles: dict[str, list[dict]], now: datetime) -> list[dict]:
-    if state["rules_digest"] != DIGEST:
-        raise SystemExit("G2 rules changed since this paper state began; start a new account instead")
-    fee, unit = RULES["fee"], RULES["unit_krw"]
+def run(state: dict, candles: dict[str, list[dict]], now: datetime, rules: dict = RULES) -> list[dict]:
+    gid = rules["account"].split("-")[0]
+    if state["rules_digest"] != digest(rules):
+        raise SystemExit(f"{gid} rules changed since this paper state began; start a new account instead")
+    fee, unit = rules["fee"], rules["unit_krw"]
     orders = []
 
     def record(coin, when, **kw):
-        o = {"order_id": f"G2-{state['next_id']:06d}", "account": RULES["account"], "time_utc": iso(when),
+        o = {"order_id": f"{gid}-{state['next_id']:06d}", "account": rules["account"], "time_utc": iso(when),
              "time_kst": kst(when), "coin": coin, "cash_after": round(state["cash"], 2), **kw}
         state["next_id"] += 1
         orders.append(o)
@@ -139,13 +157,13 @@ def run(state: dict, candles: dict[str, list[dict]], now: datetime) -> list[dict
     return orders
 
 
-def summarize(state: dict, books: dict, orders_all: list[dict], runs: int) -> dict:
+def summarize(state: dict, books: dict, orders_all: list[dict], runs: int, rules: dict = RULES) -> dict:
     value = 0.0
     coins = []
     for coin, cs in state["coins"].items():
         bids, asks = book_sides(books[coin])
         held = sum(lv["qty"] for lv in cs["levels"] if lv["state"] == "sell")
-        v = held * bids[0][0] * (1 - RULES["fee"])
+        v = held * bids[0][0] * (1 - rules["fee"])
         cost = sum(lv["cost_krw"] for lv in cs["levels"] if lv["state"] == "sell")
         value += v
         coins.append({"coin": coin, "anchor": cs["anchor"], "bid": bids[0][0], "ask": asks[0][0],
@@ -153,11 +171,11 @@ def summarize(state: dict, books: dict, orders_all: list[dict], runs: int) -> di
                       "held_qty": held, "held_cost_krw": round(cost, 2), "held_value_krw": round(v, 2),
                       "levels": cs["levels"]})
     equity = state["cash"] + value
-    return {"schema": "kalman-grid-paper/1", "paper_only": True, "actual_orders": 0, "rules": RULES, "rules_digest": DIGEST,
+    return {"schema": "kalman-grid-paper/1", "paper_only": True, "actual_orders": 0, "rules": rules, "rules_digest": digest(rules),
             "started_utc": state["started_utc"], "last_run_utc": state["last_run_utc"], "runs": runs,
-            "account": {"id": RULES["account"], "initial_krw": RULES["cash"], "cash_krw": round(state["cash"], 2),
+            "account": {"id": rules["account"], "initial_krw": rules["cash"], "cash_krw": round(state["cash"], 2),
                         "positions_krw": round(value, 2), "equity_krw": round(equity, 2),
-                        "return_pct": round((equity / RULES["cash"] - 1) * 100, 4), "realized_krw": round(state["realized"], 2),
+                        "return_pct": round((equity / rules["cash"] - 1) * 100, 4), "realized_krw": round(state["realized"], 2),
                         "fees_krw": round(state["fees"], 2), "buys": state["buys"], "sells": state["sells"], "rejected": state["rejected"]},
             "coins": coins, "orders": orders_all[-200:][::-1]}
 
@@ -165,14 +183,17 @@ def summarize(state: dict, books: dict, orders_all: list[dict], runs: int) -> di
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True)
-    root = Path(ap.parse_args().state) / "grid2"
+    ap.add_argument("--grid", choices=sorted(GRIDS), default="g2")
+    args = ap.parse_args()
+    rules, name = GRIDS[args.grid], "grid" + args.grid[1:]
+    root = Path(args.state) / name
     root.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).replace(microsecond=0)
-    books = {b["market"][4:]: b for b in get("https://api.upbit.com/v1/orderbook?markets=" + ",".join(f"KRW-{c}" for c in RULES["coins"]))}
+    books = {b["market"][4:]: b for b in get("https://api.upbit.com/v1/orderbook?markets=" + ",".join(f"KRW-{c}" for c in rules["coins"]))}
     sp = root / "state.json"
-    state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else new_state(now, books)
+    state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else new_state(now, books, rules)
     candles = {c: candles10(c, parse(cs["cursor_utc"]), now) for c, cs in state["coins"].items()}
-    orders = run(state, candles, now)
+    orders = run(state, candles, now, rules)
     op = root / "orders.csv"
     new = not op.exists()
     with op.open("a", newline="", encoding="utf-8") as f:
@@ -188,9 +209,9 @@ def main() -> None:
     with op.open(encoding="utf-8") as f:
         all_orders = list(csv.DictReader(f))
     runs = sum(1 for _ in (root / "runs.jsonl").open(encoding="utf-8"))
-    (root / "summary.json").write_text(json.dumps(summarize(state, books, all_orders, runs), ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[grid2] {iso(now)} orders={len(orders)} cash={state['cash']:.0f} "
-          + " ".join(f"{c}:{sum(l['state'] == 'sell' for l in cs['levels'])}/10" for c, cs in state["coins"].items()))
+    (root / "summary.json").write_text(json.dumps(summarize(state, books, all_orders, runs, rules), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[{name}] {iso(now)} orders={len(orders)} cash={state['cash']:.0f} "
+          + " ".join(f"{c}:{sum(l['state'] == 'sell' for l in cs['levels'])}/{rules['levels']}" for c, cs in state["coins"].items()))
 
 
 if __name__ == "__main__":

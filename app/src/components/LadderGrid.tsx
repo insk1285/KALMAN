@@ -4,11 +4,11 @@ import type { GridSummary } from "@/lib/types";
 
 const f = (s: string) => (s === "" || s == null ? NaN : Number(s));
 
-export function LadderGrid({ g, error }: { g: GridSummary | null; error?: string }) {
+export function LadderGrid({ name, g, error }: { name: string; g: GridSummary | null; error?: string }) {
   if (!g)
     return (
-      <Card title={<>G2 계단식 그리드 <Tag>지정가 · 사전 등록</Tag></>}>
-        <p className="empty">{error ? `G2 기록 읽기 실패: ${error}` : "첫 실행 전입니다."}</p>
+      <Card title={<>{name} <Tag>지정가 · 사전 등록</Tag></>}>
+        <p className="empty">{error ? `기록 읽기 실패: ${error}` : "첫 실행 전입니다."}</p>
       </Card>
     );
   const a = g.account;
@@ -16,7 +16,7 @@ export function LadderGrid({ g, error }: { g: GridSummary | null; error?: string
   const trips = g.coins.reduce((s, c) => s + c.levels.reduce((t, l) => t + l.round_trips, 0), 0);
   return (
     <Card
-      title={<>G2 계단식 그리드 — {r.coins.join("·")} <Tag>지정가 · 사전 등록</Tag></>}
+      title={<>{name} — {r.coins.length > 6 ? `${r.coins.length}개 코인` : r.coins.join("·")} <Tag>지정가 · 사전 등록</Tag></>}
       note={`시작 ${kst(g.started_utc)} · 마지막 실행 ${kst(g.last_run_utc)} · ${g.runs}회 실행 · 규칙 ${g.rules_digest.slice(0, 12)} · 체결은 완료된 10분봉이 가격을 '넘었을 때'만 인정`}
     >
       <p style={{ marginTop: 0 }}>
