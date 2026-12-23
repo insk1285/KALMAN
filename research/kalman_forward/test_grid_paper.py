@@ -67,6 +67,23 @@ class GridPaperTest(unittest.TestCase):
         self.assertEqual(sum(o["reason"] == "grid_buy" for o in orders), 2)
         self.assertEqual(sum(o["reason"] == "rejected_cash" for o in orders), 8)
 
+    def test_g2_rules_are_unchanged(self):
+        # digest already stored in the live G2 paper state; it must never move
+        self.assertEqual(gp.DIGEST, "374b75b143a87d264be66ed1fe8f442dd572aa4ce2782fefe0acd665b695a95d")
+
+    def test_g3_is_a_separate_wide_account(self):
+        g3 = gp.RULES_G3
+        books = {c: book(1000.0) for c in g3["coins"]}
+        st = gp.new_state(T0, books, g3)
+        self.assertEqual(len(st["coins"]), 17)
+        crash = {c: [candle(0, 600.0, 1000.0)] for c in g3["coins"]}
+        orders = gp.run(st, crash, T0 + 2 * M, g3)
+        self.assertEqual([o["reason"] for o in orders], ["grid_buy"] * 170)  # cash covers every step
+        self.assertAlmostEqual(st["cash"], 1_200_000 - 170 * 6_000 * 1.0005)
+        self.assertEqual((orders[0]["order_id"], orders[0]["account"], orders[0]["krw"]), ("G3-000001", "G3-WIDE", 6_000))
+        with self.assertRaises(SystemExit):
+            gp.run(st, {}, T0)  # G3 state under G2 rules
+
     def test_digest_guard(self):
         self.st["rules_digest"] = "x"
         with self.assertRaises(SystemExit):

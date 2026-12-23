@@ -185,7 +185,7 @@ export interface LiveSummary {
   last_skips: { coin: string; reason: string }[];
 }
 
-/** G2 fixed-ladder grid (research/kalman_forward/grid_paper.py). */
+/** Fixed-ladder grids G2 and G3 (research/kalman_forward/grid_paper.py). */
 export interface GridLevel { k: number; buy: number; sell: number; state: "buy" | "sell"; since_utc: string; qty: number; cost_krw: number; round_trips: number }
 export interface GridSummary {
   schema: string; paper_only: true; actual_orders: 0; rules_digest: string;

@@ -4,7 +4,7 @@ import { LivePaper } from "@/components/LivePaper";
 import { OrderLedger } from "@/components/OrderLedger";
 import { Card, Disclaimer, Grid, Page, Stat, Status, Tag } from "@/components/ui";
 import { loadAll } from "@/lib/data";
-import { loadGrid2, loadLive } from "@/lib/snapshot";
+import { loadLadder, loadLive } from "@/lib/snapshot";
 import { kst, krw, num, price } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export const metadata = { title: "Grid Manager" };
 const REASON: Record<string, string> = { model_admission: "모델 승인 매수", target: "목표가 익절", time: "72h 시간 청산", loss: "손절" };
 
 export default async function GridManager() {
-  const [{ snap, market }, live, grid2] = await Promise.all([loadAll(), loadLive(), loadGrid2()]);
+  const [{ snap, market }, live, grid2, grid3] = await Promise.all([loadAll(), loadLive(), loadLadder("grid2"), loadLadder("grid3")]);
   const p = snap.protocol;
   const lots = snap.paper.open_lots;
   const fills = snap.paper.recent_fills ?? [];
@@ -34,7 +34,9 @@ export default async function GridManager() {
         <Stat label="기본 매수 간격" value={`${(p.entry_gap * 100).toFixed(0)}%`} hint={`주문 ${krw(p.notional_krw)} · 확대 ${krw(p.large_notional_krw)}`} />
       </Grid>
 
-      <LadderGrid g={grid2.data} error={grid2.error} />
+      <LadderGrid name="G2 계단식 그리드" g={grid2.data} error={grid2.error} />
+
+      <LadderGrid name="G3 넓은 계단식 그리드" g={grid3.data} error={grid3.error} />
 
       <LivePaper live={live.data} error={live.error} />
 

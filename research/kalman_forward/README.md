@@ -30,6 +30,10 @@ A second, separate paper strategy pre-registered in [G1_PREREG.md](G1_PREREG.md)
 
 Pre-registered in [G2_PREREG.md](G2_PREREG.md): BTC, ETH, XRP and SOL, ten limit-buy steps every 3% below each coin's price at the first run (₩20,000 each), every filled step sold one step higher and then bought again. Fills come from completed 10-minute candles in time order, strictly through the price; missed runs are caught up from the candle history. History in `grid2/orders.csv`, app view in `grid2/summary.json`. Account G2-GRID, ₩1,000,000. Separate from G137.1 and G1.
 
+## G3 wide fixed-ladder grid (`grid_paper.py --grid g3`)
+
+Pre-registered in [G3_PREREG.md](G3_PREREG.md): the G2 engine and rules on G1's 17 coins with ₩6,000 per step. Account G3-WIDE, ₩1,200,000. Files in `grid3/`, separate from every other ledger.
+
 ## Deviation from the research notes (recorded, not a strategy change)
 
 `grid_g137_protocol.json` (`prospective_note`) and `docs/G143_G146.md` describe the capture as **manual** with **no scheduled process**. This runner schedules that same capture hourly. The decision rules, model, dependency hashes, evaluation start (2026-12-13 15:00 UTC), cost model and fail-closed data checks are identical; only the trigger changes from a person to a scheduler. Automated capture does not let anyone see outcomes before rules are fixed, because no rule is chosen here. Hours missed by a delayed or failed run are recovered on the next run (bounded to 20 pages per asset), exactly as a late manual capture would be.
