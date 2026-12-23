@@ -2,7 +2,7 @@
  "schema": "kalman-grid-paper-state/1",
  "rules_digest": "cac34baad3f86538048b41f6571532551ea1f0f319afdf0d0bde45d583513739",
  "started_utc": "2026-12-23T05:27:52Z",
- "last_run_utc": "2026-12-23T09:53:59Z",
+ "last_run_utc": "2026-12-23T09:56:09Z",
  "next_id": 1,
  "cash": 1200000.0,
  "realized": 0.0,
