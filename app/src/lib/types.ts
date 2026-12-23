@@ -207,3 +207,20 @@ export interface DataSource {
   /** Where the paper-engine state came from, and why it fell back if it did. */
   paper?: { kind: "github" | "drive" | "bundled"; detail: string; error?: string };
 }
+
+/** Daily market regime record (regime/summary.json). Information only. */
+export interface RegimeSummary {
+  schema: "kalman-regime/1";
+  information_only: true;
+  updated_utc: string;
+  since: string;
+  today: {
+    day: string; trend: "UP" | "SIDE" | "DOWN"; btc_close: number; sma200: number; dist_pct: number; vol20_pct: number;
+    rate_dir: number | null; rate_streak: number | null; days_since_first: number | null; days_since_last: number | null;
+    rate_cum: number | null; holding: number | null; target_upper: number | null; us2y: number | null; gap: number | null; gap_chg63: number | null;
+  };
+  trend_days: number;
+  counts: Record<"UP" | "SIDE" | "DOWN", number>;
+  recent: { day: string; trend: "UP" | "SIDE" | "DOWN" }[];
+  error: string | null;
+}
