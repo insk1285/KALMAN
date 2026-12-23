@@ -1,0 +1,198 @@
+{
+ "protocol_sha256": "9c768718bd6f31c59d417693a09efe51c142cc452735cfe07bfcf79629fa28c8",
+ "starts": 438,
+ "variants": {
+  "G2": {
+   "mean_pct": -0.43,
+   "median_pct": 1.32,
+   "p5_pct": -17.15,
+   "worst_pct": -41.99,
+   "loss_share": 0.3,
+   "beat_deposit_share": 0.55,
+   "exposure_pct": 16.4,
+   "holding_pct": 45.4,
+   "sells": 17.7,
+   "coins_pct": {
+    "BTC": -0.53,
+    "ETH": -1.6,
+    "XRP": 1.67,
+    "SOL": -2.49
+   },
+   "by_coin_move_pct": {
+    "fell_10": -7.41,
+    "between": 5.66,
+    "rose_10": 2.51
+   },
+   "halves_pct": [
+    -1.0,
+    0.15
+   ]
+  },
+  "HALF": {
+   "mean_pct": -0.69,
+   "median_pct": 4.86,
+   "p5_pct": -25.38,
+   "worst_pct": -48.26,
+   "loss_share": 0.38,
+   "beat_deposit_share": 0.61,
+   "exposure_pct": 33.2,
+   "holding_pct": 71.4,
+   "sells": 26.3,
+   "coins_pct": {
+    "BTC": -0.99,
+    "ETH": -1.98,
+    "XRP": 1.49,
+    "SOL": -2.82
+   },
+   "by_coin_move_pct": {
+    "fell_10": -15.87,
+    "between": 8.17,
+    "rose_10": 8.16
+   },
+   "halves_pct": [
+    -1.53,
+    0.16
+   ],
+   "gain_pct": -0.261,
+   "gain_p": 0.6973302669733027,
+   "gain_ci90_pct": [
+    -1.533,
+    1.298
+   ],
+   "gain_halves_pct": [
+    -0.533,
+    0.011
+   ],
+   "gain_coins_pct": {
+    "BTC": -0.453,
+    "ETH": -0.385,
+    "XRP": -0.181,
+    "SOL": -0.326
+   },
+   "checks": {
+    "gain": false,
+    "both_halves": false,
+    "p5_not_lower": false,
+    "coins": false,
+    "above_deposit": false
+   },
+   "pass": false
+  },
+  "N10": {
+   "mean_pct": -1.02,
+   "median_pct": 1.19,
+   "p5_pct": -19.99,
+   "worst_pct": -44.6,
+   "loss_share": 0.33,
+   "beat_deposit_share": 0.55,
+   "exposure_pct": 20.4,
+   "holding_pct": 46.8,
+   "sells": 32.2,
+   "coins_pct": {
+    "BTC": -1.12,
+    "ETH": -2.34,
+    "XRP": 1.1,
+    "SOL": -2.96
+   },
+   "by_coin_move_pct": {
+    "fell_10": -10.54,
+    "between": 7.01,
+    "rose_10": 3.19
+   },
+   "halves_pct": [
+    -1.81,
+    -0.24
+   ],
+   "gain_pct": -0.598,
+   "gain_p": 0.9873012698730127,
+   "gain_ci90_pct": [
+    -1.0,
+    -0.087
+   ],
+   "gain_halves_pct": [
+    -0.808,
+    -0.387
+   ],
+   "gain_coins_pct": {
+    "BTC": -0.583,
+    "ETH": -0.742,
+    "XRP": -0.563,
+    "SOL": -0.467
+   },
+   "checks": {
+    "gain": false,
+    "both_halves": false,
+    "p5_not_lower": false,
+    "coins": false,
+    "above_deposit": false
+   },
+   "pass": false
+  },
+  "N15": {
+   "mean_pct": -0.57,
+   "median_pct": 1.24,
+   "p5_pct": -16.84,
+   "worst_pct": -42.07,
+   "loss_share": 0.3,
+   "beat_deposit_share": 0.54,
+   "exposure_pct": 16.4,
+   "holding_pct": 46.8,
+   "sells": 40.6,
+   "coins_pct": {
+    "BTC": -0.62,
+    "ETH": -1.7,
+    "XRP": 1.4,
+    "SOL": -2.58
+   },
+   "by_coin_move_pct": {
+    "fell_10": -7.59,
+    "between": 5.48,
+    "rose_10": 2.42
+   },
+   "halves_pct": [
+    -1.16,
+    0.02
+   ],
+   "gain_pct": -0.144,
+   "gain_p": 1.0,
+   "gain_ci90_pct": [
+    -0.202,
+    -0.104
+   ],
+   "gain_halves_pct": [
+    -0.164,
+    -0.125
+   ],
+   "gain_coins_pct": {
+    "BTC": -0.088,
+    "ETH": -0.1,
+    "XRP": -0.267,
+    "SOL": -0.083
+   },
+   "checks": {
+    "gain": false,
+    "both_halves": false,
+    "p5_not_lower": true,
+    "coins": false,
+    "above_deposit": false
+   },
+   "pass": false
+  }
+ },
+ "hold_200k": {
+  "mean_pct": 13.34,
+  "median_pct": 2.73,
+  "p5_pct": -32.38,
+  "worst_pct": -51.05,
+  "loss_share": 0.47,
+  "halves_pct": [
+   14.53,
+   12.14
+  ]
+ },
+ "coin_moves": {
+  "fell_10": 0.38,
+  "between": 0.22,
+  "rose_10": 0.41
+ }
+}
