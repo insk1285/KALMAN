@@ -2,7 +2,7 @@
  "schema": "kalman-grid-paper-state/1",
  "rules_digest": "cac34baad3f86538048b41f6571532551ea1f0f319afdf0d0bde45d583513739",
  "started_utc": "2026-12-23T05:27:52Z",
- "last_run_utc": "2026-12-24T23:19:01Z",
+ "last_run_utc": "2026-12-25T00:10:27Z",
  "next_id": 2,
  "cash": 1193997.0,
  "realized": 0.0,
@@ -14,7 +14,7 @@
   "BTC": {
    "anchor": 63531500.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -121,7 +121,7 @@
   "ETH": {
    "anchor": 2050000.0,
    "tick": 1000.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -228,7 +228,7 @@
   "XRP": {
    "anchor": 1029.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -335,7 +335,7 @@
   "SOL": {
    "anchor": 78725.0,
    "tick": 50.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -442,7 +442,7 @@
   "DOGE": {
    "anchor": 66.5,
    "tick": 0.1,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -549,7 +549,7 @@
   "ADA": {
    "anchor": 169.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -656,7 +656,7 @@
   "AVAX": {
    "anchor": 7657.5,
    "tick": 5.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -763,7 +763,7 @@
   "LINK": {
    "anchor": 10335.0,
    "tick": 10.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -870,7 +870,7 @@
   "XLM": {
    "anchor": 151.5,
    "tick": 0.1,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -977,7 +977,7 @@
   "TRX": {
    "anchor": 383.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1084,7 +1084,7 @@
   "BCH": {
    "anchor": 242900.0,
    "tick": 100.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1191,7 +1191,7 @@
   "ETC": {
    "anchor": 6620.0,
    "tick": 5.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1298,7 +1298,7 @@
   "HBAR": {
    "anchor": 61.05,
    "tick": 0.1,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1405,7 +1405,7 @@
   "SUI": {
    "anchor": 754.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1512,7 +1512,7 @@
   "DOT": {
    "anchor": 729.0,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1619,7 +1619,7 @@
   "ATOM": {
    "anchor": 1313.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
@@ -1726,7 +1726,7 @@
   "NEAR": {
    "anchor": 2881.5,
    "tick": 1.0,
-   "cursor_utc": "2026-12-24T23:10:00Z",
+   "cursor_utc": "2026-12-25T00:10:00Z",
    "levels": [
     {
      "k": 1,
