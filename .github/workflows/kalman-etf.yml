@@ -1,0 +1,68 @@
+name: "Kalman E1 ETF Paper (daily, paper only, no orders)"
+
+# Records the E1 ETF blend, SPY and 60/40 after each US session. Free Yahoo closes, no keys, no orders.
+# State lives on its own branch, `kalman-etf-state`, so it never collides with the half-hourly crypto run.
+on:
+  schedule:
+    # Tue-Sat 01:30 UTC (10:30 KST), and again at 09:30 UTC in case the first run fails or is skipped.
+    - cron: "30 1,9 * * 2-6"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/kalman_etf/**'
+      - 'research/kalman_paper/**'
+      - 'research/kalman_robust/**'
+      - 'research/kalman_zoo/**'
+      - 'research/kalman_trend_v1/**'
+      - '.github/workflows/kalman-etf.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalman-etf-${{ github.event_name == 'pull_request' && github.ref || 'record' }}
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install research dependencies (no credentials)
+        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50'
+
+      - name: Unit tests (offline)
+        working-directory: research/kalman_etf
+        run: python -m unittest -v test_etf_paper
+
+      - name: Check out the state branch (created on the first run)
+        if: github.event_name != 'pull_request'
+        run: |
+          if git ls-remote --exit-code --heads origin kalman-etf-state; then
+            git fetch -q --depth 1 origin kalman-etf-state
+            git worktree add -q -B kalman-etf-state state FETCH_HEAD
+          else
+            test $? -eq 2
+            git worktree add -q --orphan -b kalman-etf-state state
+          fi
+
+      - name: Record finished sessions (stops on missing, stale or suspicious data)
+        if: github.event_name != 'pull_request'
+        run: python research/kalman_etf/etf_paper.py --state state
+
+      - name: Commit the record
+        if: always() && github.event_name != 'pull_request'
+        working-directory: state
+        run: |
+          git config user.name "kalman-etf[bot]"
+          git config user.email "kalman-etf@users.noreply.github.com"
+          git add etf
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "etf paper: $(python -c "import json;print(json.load(open('etf/summary.json'))['last_session'] or 'registered')")"
+          git push -q origin HEAD:kalman-etf-state

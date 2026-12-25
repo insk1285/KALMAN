@@ -224,3 +224,24 @@ export interface RegimeSummary {
   recent: { day: string; trend: "UP" | "SIDE" | "DOWN" }[];
   error: string | null;
 }
+
+type EtfWeights = Record<"SPY" | "QQQ" | "TLT" | "IEF" | "GLD" | "CASH", number>;
+
+/** E1 ETF blend paper record (etf/summary.json on branch kalman-etf-state). */
+export interface EtfSummary {
+  schema: "kalman-etf/1";
+  paper_only: true;
+  actual_orders: 0;
+  checked_utc: string;
+  registered_utc: string;
+  started: string | null;
+  last_session: string | null;
+  sessions: number;
+  initial_usd: number;
+  reviews: string[];
+  decisions: number;
+  error: string | null;
+  accounts: { id: string; name: string; value_usd: number; return_pct: number; max_dd_pct: number; cost_usd: number; weights: EtfWeights }[];
+  decision: { decided: string; traded: string; turnover: number; weights: EtfWeights } | null;
+  upcoming: { decided: string; weights: EtfWeights } | null;
+}
