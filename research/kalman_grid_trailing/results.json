@@ -1,0 +1,135 @@
+{
+ "protocol_sha256": "3b3afa80a8122c20526aa5a5a6bcaee1f2f41547e3c5aa0f8688bb8ecec26ede",
+ "starts": 438,
+ "variants": {
+  "G2": {
+   "mean_pct": -0.43,
+   "median_pct": 1.32,
+   "p5_pct": -17.15,
+   "worst_pct": -41.99,
+   "loss_share": 0.3,
+   "beat_deposit_share": 0.55,
+   "exposure_pct": 16.4,
+   "holding_pct": 45.4,
+   "sells": 17.7,
+   "moves": 0.0,
+   "coins_pct": {
+    "BTC": -0.53,
+    "ETH": -1.6,
+    "XRP": 1.67,
+    "SOL": -2.49
+   },
+   "by_coin_move_pct": {
+    "fell_10": -7.41,
+    "between": 5.66,
+    "rose_10": 2.51
+   },
+   "halves_pct": [
+    -1.0,
+    0.15
+   ]
+  },
+  "T3": {
+   "mean_pct": 0.38,
+   "median_pct": 3.85,
+   "p5_pct": -22.38,
+   "worst_pct": -43.31,
+   "loss_share": 0.39,
+   "beat_deposit_share": 0.59,
+   "exposure_pct": 29.6,
+   "holding_pct": 85.1,
+   "sells": 37.3,
+   "moves": 8.8,
+   "coins_pct": {
+    "BTC": 0.17,
+    "ETH": -0.59,
+    "XRP": 1.95,
+    "SOL": -1.02
+   },
+   "by_coin_move_pct": {
+    "fell_10": -12.59,
+    "between": 3.28,
+    "rose_10": 10.52
+   },
+   "halves_pct": [
+    -0.73,
+    1.5
+   ],
+   "gain_pct": 0.811,
+   "gain_p": 0.28347165283471654,
+   "gain_ci90_pct": [
+    -0.743,
+    2.867
+   ],
+   "gain_halves_pct": [
+    0.265,
+    1.358
+   ],
+   "gain_coins_pct": {
+    "BTC": 0.702,
+    "ETH": 1.01,
+    "XRP": 0.284,
+    "SOL": 1.473
+   },
+   "checks": {
+    "gain": false,
+    "both_halves": true,
+    "p5_not_lower": false,
+    "coins": true,
+    "above_deposit": false
+   },
+   "pass": false
+  },
+  "T6": {
+   "mean_pct": 0.34,
+   "median_pct": 3.68,
+   "p5_pct": -21.49,
+   "worst_pct": -43.53,
+   "loss_share": 0.38,
+   "beat_deposit_share": 0.6,
+   "exposure_pct": 27.8,
+   "holding_pct": 79.7,
+   "sells": 35.5,
+   "moves": 4.7,
+   "coins_pct": {
+    "BTC": -0.08,
+    "ETH": -0.67,
+    "XRP": 2.2,
+    "SOL": -1.12
+   },
+   "by_coin_move_pct": {
+    "fell_10": -11.81,
+    "between": 3.3,
+    "rose_10": 9.69
+   },
+   "halves_pct": [
+    -0.73,
+    1.41
+   ],
+   "gain_pct": 0.768,
+   "gain_p": 0.27447255274472554,
+   "gain_ci90_pct": [
+    -0.682,
+    2.664
+   ],
+   "gain_halves_pct": [
+    0.271,
+    1.265
+   ],
+   "gain_coins_pct": {
+    "BTC": 0.456,
+    "ETH": 0.923,
+    "XRP": 0.534,
+    "SOL": 1.377
+   },
+   "checks": {
+    "gain": false,
+    "both_halves": true,
+    "p5_not_lower": false,
+    "coins": true,
+    "above_deposit": false
+   },
+   "pass": false
+  }
+ }
+}
