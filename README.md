@@ -20,6 +20,7 @@ Moved from kimtk94/Codex (draft PR #1402, branch strategy/kalman-trend-v1) on 20
 | research/kalman_robust | candidate robustness study |
 | research/kalman_x | KALMAN-X batches 1–4 (all modules rejected) |
 | research/kalman_paper | monthly paper-weight table for the frozen candidate |
+| research/kalman_etf | E1: daily forward paper record of the frozen candidate beside SPY and 60/40 |
 
 **Workflows**
 - Most workflows run on pushes to `main` that touch their folder. The paper-weight table can also be run by hand from Actions.
