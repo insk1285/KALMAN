@@ -1,3 +1,4 @@
+import { EtfCard } from "@/components/EtfCard";
 import { GridDesigner } from "@/components/GridDesigner";
 import { LadderGrid } from "@/components/LadderGrid";
 import { LivePaper } from "@/components/LivePaper";
@@ -5,7 +6,7 @@ import { OrderLedger } from "@/components/OrderLedger";
 import { RegimeCard } from "@/components/RegimeCard";
 import { Card, Disclaimer, Grid, Page, Stat, Status, Tag } from "@/components/ui";
 import { loadAll } from "@/lib/data";
-import { loadLadder, loadLive, loadRegime } from "@/lib/snapshot";
+import { loadEtf, loadLadder, loadLive, loadRegime } from "@/lib/snapshot";
 import { kst, krw, num, price } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export const metadata = { title: "Grid Manager" };
 const REASON: Record<string, string> = { model_admission: "모델 승인 매수", target: "목표가 익절", time: "72h 시간 청산", loss: "손절" };
 
 export default async function GridManager() {
-  const [{ snap, market }, live, grid2, grid3, regime] = await Promise.all([loadAll(), loadLive(), loadLadder("grid2"), loadLadder("grid3"), loadRegime()]);
+  const [{ snap, market }, live, grid2, grid3, regime, etf] = await Promise.all([loadAll(), loadLive(), loadLadder("grid2"), loadLadder("grid3"), loadRegime(), loadEtf()]);
   const p = snap.protocol;
   const lots = snap.paper.open_lots;
   const fills = snap.paper.recent_fills ?? [];
@@ -36,6 +37,8 @@ export default async function GridManager() {
       </Grid>
 
       <RegimeCard r={regime.data} error={regime.error} />
+
+      <EtfCard e={etf.data} error={etf.error} now={now} />
 
       <LadderGrid name="G2 계단식 그리드" g={grid2.data} error={grid2.error} />
 
