@@ -1,0 +1,10 @@
+{
+ "schema": "kalman-etf-state/1",
+ "rules_digest": "385e3a5f23ec9d37b99aede531a4da4dfa648fd6367312aa67a8f14ab279204b",
+ "registered_utc": "2026-12-26T14:50:29Z",
+ "last_session": null,
+ "accounts": {},
+ "decision": null,
+ "decisions": [],
+ "history": []
+}
