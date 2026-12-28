@@ -28,7 +28,7 @@ A second, separate paper strategy pre-registered in [G1_PREREG.md](G1_PREREG.md)
 
 ## G2 fixed-ladder grid (`grid_paper.py`)
 
-Pre-registered in [G2_PREREG.md](G2_PREREG.md): BTC, ETH, XRP and SOL, ten limit-buy steps every 3% below each coin's price at the first run (₩20,000 each), every filled step sold one step higher and then bought again. Fills come from completed 10-minute candles in time order, strictly through the price; missed runs are caught up from the candle history. History in `grid2/orders.csv`, app view in `grid2/summary.json`. Account G2-GRID, ₩1,000,000. Separate from G137.1 and G1.
+Pre-registered in [G2_PREREG.md](G2_PREREG.md): BTC, ETH, XRP and SOL, ten limit-buy steps every 3% below each coin's price at the first run (₩20,000 each), every filled step sold one step higher and then bought again. Fills come from completed 10-minute candles in time order, strictly through the price; missed runs are caught up from the candle history. History in `grid2/orders.csv`, app view in `grid2/summary.json`, account value per run in `grid2/equity.csv` (reporting only, for the app's peak and drawdown). Account G2-GRID, ₩1,000,000. Separate from G137.1 and G1.
 
 ## G3 wide fixed-ladder grid (`grid_paper.py --grid g3`)
 

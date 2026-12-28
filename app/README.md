@@ -8,7 +8,7 @@
 | Dashboard | `/` | 모의 계좌 + 실시간 시장 요약 + 전략 비교 |
 | Market Radar | `/radar` | Upbit 시간봉·호가 (동시 급락 비율, 사건 경과, BTC 주도, 회복 진행률, 스프레드) |
 | AI Signal | `/signal?coin=BTC` | 실시간 근거 + G123/G125/G133 과거 통계 + 엔진 점수(Drive) |
-| Grid Manager | `/grid` | 모의 재고, 그리드 설계 도구, 72h 초과 진단(G145), 주문 이력(G125) |
+| Grid Manager | `/grid` | G2·G3 그리드 트래커(순손익, 90일 목표, 낙폭, 보유 계단), 모의 재고, 그리드 설계 도구, 72h 초과 진단(G145), 주문 이력(G125) |
 | Capital Manager | `/capital` | 예약 버퍼 시뮬레이터(G153), 현금 부족 시간봉(G150), 기회비용(G137) |
 | Risk Manager | `/risk` | P0/P1 통제 상태, 사건 집중도(G129) |
 | Research Lab | `/research` | 과거 최고 vs 독립 평가, Parameter Matrix(G131), 사건 손익(G154), 모델·과제 레지스트리 |

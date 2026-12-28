@@ -1,6 +1,8 @@
 """Offline tests for grid_paper.py (no network)."""
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import grid_paper as gp
 
@@ -83,6 +85,18 @@ class GridPaperTest(unittest.TestCase):
         self.assertEqual((orders[0]["order_id"], orders[0]["account"], orders[0]["krw"]), ("G3-000001", "G3-WIDE", 6_000))
         with self.assertRaises(SystemExit):
             gp.run(st, {}, T0)  # G3 state under G2 rules
+
+    def test_equity_row_per_run(self):
+        gp.run(self.st, {"XRP": [candle(0, 935.0, 990.0)]}, T0 + 2 * M)
+        s = gp.summarize(self.st, BOOKS, [], 1)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "equity.csv"
+            gp.append_equity(p, s)
+            gp.append_equity(p, s)
+            lines = p.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[0], "time_utc,equity_krw,held_steps")
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(lines[1], f"{s['last_run_utc']},{s['account']['equity_krw']},2")
 
     def test_digest_guard(self):
         self.st["rules_digest"] = "x"

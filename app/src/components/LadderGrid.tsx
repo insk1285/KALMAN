@@ -1,4 +1,4 @@
-import { Card, Grid, Stat, Tag } from "@/components/ui";
+import { Card, Tag } from "@/components/ui";
 import { kst, krw, num, pp } from "@/lib/format";
 import type { GridSummary } from "@/lib/types";
 
@@ -11,9 +11,7 @@ export function LadderGrid({ name, g, error }: { name: string; g: GridSummary | 
         <p className="empty">{error ? `기록 읽기 실패: ${error}` : "첫 실행 전입니다."}</p>
       </Card>
     );
-  const a = g.account;
   const r = g.rules;
-  const trips = g.coins.reduce((s, c) => s + c.levels.reduce((t, l) => t + l.round_trips, 0), 0);
   return (
     <Card
       title={<>{name} — {r.coins.length > 6 ? `${r.coins.length}개 코인` : r.coins.join("·")} <Tag>지정가 · 사전 등록</Tag></>}
@@ -22,13 +20,6 @@ export function LadderGrid({ name, g, error }: { name: string; g: GridSummary | 
       <p style={{ marginTop: 0 }}>
         시작 가격 아래 {r.step * 100}% 간격 {r.levels}계단에 ₩{num(r.unit_krw)}씩 지정가 매수를 걸어 두고, 체결된 계단은 한 계단 위에서 팔고 다시 매수를 겁니다. 손절·기준가 이동 없음. 실제 주문은 0건입니다.
       </p>
-      <Grid cols={4}>
-        <Stat label={`${a.id} 평가금액`} value={krw(a.equity_krw)} tone={a.return_pct > 0 ? "up" : a.return_pct < 0 ? "down" : ""} hint={`${pp(a.return_pct, 2)} · 시작 ${krw(a.initial_krw)}`} />
-        <Stat label="현금 / 보유 평가" value={krw(a.cash_krw)} hint={`보유 ${krw(a.positions_krw)}`} />
-        <Stat label="실현 손익" value={krw(a.realized_krw)} hint={`왕복 ${trips}회 · 수수료 ${krw(a.fees_krw)}`} />
-        <Stat label="체결" value={`매수 ${a.buys} · 매도 ${a.sells}`} hint={a.rejected ? `현금 부족 거절 ${a.rejected}회` : "거절 없음"} />
-      </Grid>
-
       <h3 style={{ fontSize: 13.5, margin: "14px 0 8px" }}>계단 현황 (■ 보유 중 · □ 매수 대기)</h3>
       <div className="tbl-wrap">
         <table className="tbl">

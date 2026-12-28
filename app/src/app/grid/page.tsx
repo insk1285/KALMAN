@@ -1,12 +1,14 @@
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { EtfCard } from "@/components/EtfCard";
 import { GridDesigner } from "@/components/GridDesigner";
+import { GridTracker } from "@/components/GridTracker";
 import { LadderGrid } from "@/components/LadderGrid";
 import { LivePaper } from "@/components/LivePaper";
 import { OrderLedger } from "@/components/OrderLedger";
 import { RegimeCard } from "@/components/RegimeCard";
 import { Card, Disclaimer, Grid, Page, Stat, Status, Tag } from "@/components/ui";
 import { loadAll } from "@/lib/data";
-import { loadEtf, loadLadder, loadLive, loadRegime } from "@/lib/snapshot";
+import { loadEquity, loadEtf, loadLadder, loadLive, loadRegime } from "@/lib/snapshot";
 import { kst, krw, num, price } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +17,7 @@ export const metadata = { title: "Grid Manager" };
 const REASON: Record<string, string> = { model_admission: "모델 승인 매수", target: "목표가 익절", time: "72h 시간 청산", loss: "손절" };
 
 export default async function GridManager() {
-  const [{ snap, market }, live, grid2, grid3, regime, etf] = await Promise.all([loadAll(), loadLive(), loadLadder("grid2"), loadLadder("grid3"), loadRegime(), loadEtf()]);
+  const [{ snap, market }, live, grid2, grid3, regime, etf, eq2, eq3] = await Promise.all([loadAll(), loadLive(), loadLadder("grid2"), loadLadder("grid3"), loadRegime(), loadEtf(), loadEquity("grid2"), loadEquity("grid3")]);
   const p = snap.protocol;
   const lots = snap.paper.open_lots;
   const fills = snap.paper.recent_fills ?? [];
@@ -27,8 +29,12 @@ export default async function GridManager() {
   const label = (r: string) => snap.rule_labels[r] ?? r;
 
   return (
-    <Page title="Grid Manager" sub="그리드별 매수·보유·매도 상태, 재고와 회수 관리">
+    <Page title="Grid Manager" sub="그리드별 매수·보유·매도 상태, 재고와 회수 관리" aside={<AutoRefresh seconds={60} />}>
       <Disclaimer>모의 장부만 표시합니다. 이 앱에는 거래소 주문 기능과 API 키 입력란이 없습니다.</Disclaimer>
+      <div className="gt-board">
+        <GridTracker name="G2 그리드" g={grid2.data} error={grid2.error} history={eq2} now={now} />
+        <GridTracker name="G3 넓은 그리드" g={grid3.data} error={grid3.error} history={eq3} now={now} />
+      </div>
       <Grid cols={4}>
         <Stat label="미회수 주문 (모의)" value={`${lots.length}건`} hint={snap.paper.updated_utc ? `엔진 갱신 ${kst(snap.paper.updated_utc)}` : "독립 모의 운용 기록 없음"} />
         <Stat label={`${p.time_exit_hours}h 초과 재고`} value={`${overdue.length}건`} tone={overdue.length ? "down" : ""} />

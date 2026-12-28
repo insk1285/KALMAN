@@ -1,7 +1,9 @@
 import "server-only";
 import { cache } from "react";
+import equitySeed from "../../data/grid-equity-seed.json";
 import bundled from "../../data/snapshot.json";
 import { DRIVE_IDS, driveConfigured, readDriveJson } from "./drive";
+import { parseEquityCsv, type EquityRow } from "./grid-tracker";
 import type { BooksSummary, DataSource, EtfSummary, GridSummary, LiveSummary, RegimeSummary, Snapshot } from "./types";
 
 /** Files the research / paper engines publish. */
@@ -46,6 +48,17 @@ export const loadLadder = cache(async (id: "grid2" | "grid3"): Promise<{ data: G
     return { data: j };
   } catch (e) {
     return { data: null, error: String(e) };
+  }
+});
+
+/** Account value per run: history recovered from the state branch up to 2026-12-28, then the engine's equity.csv. */
+export const loadEquity = cache(async (id: "grid2" | "grid3"): Promise<EquityRow[]> => {
+  const seed = equitySeed[id] as unknown as EquityRow[];
+  try {
+    const res = await fetch(PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, `${id}/equity.csv`), { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+    return res.ok ? [...seed, ...parseEquityCsv(await res.text())] : seed;
+  } catch {
+    return seed;
   }
 });
 

@@ -8,6 +8,7 @@ State (under --state; G3 uses grid3/):
   grid2/state.json     ladder, account, per-coin candle cursor, rules digest
   grid2/orders.csv     append-only fill history
   grid2/summary.json   what the KALMAN app shows
+  grid2/equity.csv     one row per run: account value and filled steps (app: peak and drawdown)
 
 Usage: python grid_paper.py --state <dir> [--grid g2|g3]
 """
@@ -180,6 +181,17 @@ def summarize(state: dict, books: dict, orders_all: list[dict], runs: int, rules
             "coins": coins, "orders": orders_all[-200:][::-1]}
 
 
+def append_equity(path: Path, summary: dict) -> None:
+    """Record this run's account value. Reporting only; the engine never reads it back."""
+    new = not path.exists()
+    held = sum(lv["state"] == "sell" for c in summary["coins"] for lv in c["levels"])
+    with path.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(["time_utc", "equity_krw", "held_steps"])
+        w.writerow([summary["last_run_utc"], summary["account"]["equity_krw"], held])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True)
@@ -209,7 +221,9 @@ def main() -> None:
     with op.open(encoding="utf-8") as f:
         all_orders = list(csv.DictReader(f))
     runs = sum(1 for _ in (root / "runs.jsonl").open(encoding="utf-8"))
-    (root / "summary.json").write_text(json.dumps(summarize(state, books, all_orders, runs, rules), ensure_ascii=False, indent=1), encoding="utf-8")
+    summary = summarize(state, books, all_orders, runs, rules)
+    (root / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    append_equity(root / "equity.csv", summary)
     print(f"[{name}] {iso(now)} orders={len(orders)} cash={state['cash']:.0f} "
           + " ".join(f"{c}:{sum(l['state'] == 'sell' for l in cs['levels'])}/{rules['levels']}" for c, cs in state["coins"].items()))
 
