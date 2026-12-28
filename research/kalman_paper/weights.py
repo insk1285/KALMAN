@@ -14,13 +14,15 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for sub in ("kalman_robust", "kalman_zoo", "kalman_trend_v1", "kalman_target"):
+for sub in ("kalman_robust", "kalman_zoo", "kalman_trend_v1", "kalman_target", "kalman_fund",
+            "kalman_v4data", "kalman_v4"):
     sys.path.insert(0, os.path.join(HERE, "..", sub))
 import robust as RB  # noqa: E402
 import zoo as Z  # noqa: E402
 from strategy import month_end_dates  # noqa: E402
 import target as TG  # noqa: E402
 
+OVERLAY_SIGNALS = ("G", "G_dir", "E", "E_dir", "R_lvl", "R_dir", "M_lvl", "M")
 LEV_TARGET = 0.20          # kalman_target pre-registered pick (20% vol target, cap TG.LMAX)
 
 ASSETS = ["SPY", "QQQ", "TLT", "IEF", "GLD"]
@@ -90,7 +92,18 @@ def levered_book(w: pd.Series, L: float) -> dict:
             "cash_or_borrow": round(1 - gross, 4)}        # negative = borrowed
 
 
-def build(prices, aux, months=24, today=None, ret=None):
+def regime_scores(prices, fred, upto: pd.Timestamp):
+    """8-signal learned score (kalman_fund amendment 1) at every month-end up to `upto`. Point-in-time."""
+    import fund as F
+    gdp, cp, dgs10, m2 = fred
+    dates = F.RB.decision_dates(prices.index, 0)
+    dates = dates[dates <= upto]
+    table = F.flag_table(gdp, cp, dgs10, dates, m2)
+    share, weights = F.learned_share(prices, table, F.SIG8)
+    return share, table, weights
+
+
+def build(prices, aux, months=24, today=None, ret=None, fred=None):
     idx = prices.index
     me = complete_month_ends(idx)
     hist_dates = me[-months:]
@@ -124,10 +137,36 @@ def build(prices, aux, months=24, today=None, ret=None):
         L, vol = leverage_at(ret, d)
         if L is None:
             raise DataGateError("leverage undefined: fewer than 63 candidate returns or zero vol")
+        hist_L = {t: leverage_at(ret, t)[0] for t in hist_dates}
+        ov = {"status": "unavailable"}
+        if fred is not None:
+            share, table, weights = regime_scores(prices, fred, d)
+            sc = float(share.loc[d])
+            cut = sc <= 1 / 3 + 1e-9
+            ov = {"status": "ok", "score_spy_share": round(sc, 3), "cut_to_1x": bool(cut),
+                  "signals": {k: (None if table.at[d, k] is None else bool(table.at[d, k])) for k in OVERLAY_SIGNALS},
+                  "inputs": {k: (None if table.at[d, k] is None else round(float(table.at[d, k]), 4))
+                             for k in ("gdp_yoy", "cp_yoy", "dgs10_chg", "dgs10_vs_3y", "m2_yoy")},
+                  "weights": {k: float(v) for k, v in weights.get(d, {}).items()},
+                  "history_score": {str(t.date()): round(float(share.get(t, np.nan)), 3) for t in hist_dates}}
+            applied = min(L, 1.0) if cut else L
+        else:
+            applied = min(L, 1.0)          # fail-closed: no regime data -> no leverage
+        hist_applied = {}
+        for t in hist_dates:
+            lt = hist_L[t]
+            if lt is None:
+                continue
+            if fred is None:
+                hist_applied[str(t.date())] = round(min(lt, 1.0), 3)
+            else:
+                st = ov["history_score"].get(str(t.date()), np.nan)
+                hist_applied[str(t.date())] = round(min(lt, 1.0) if (np.isfinite(st) and st <= 1 / 3 + 1e-9) else lt, 3)
         rep["leverage"] = {"target_vol": LEV_TARGET, "cap": TG.LMAX, "realized_vol_63d": round(vol, 4),
-                           "multiplier": round(L, 3), "book": levered_book(tot.loc[d], L),
-                           "history": {str(t.date()): round(float(leverage_at(ret, t)[0] or np.nan), 3)
-                                       for t in hist_dates}}
+                           "multiplier": round(L, 3), "applied_multiplier": round(applied, 3),
+                           "overlay": ov, "book": levered_book(tot.loc[d], applied),
+                           "history": {str(t.date()): round(float(hist_L[t] or np.nan), 3) for t in hist_dates},
+                           "history_applied": hist_applied}
     return rep
 
 
@@ -148,10 +187,20 @@ def to_markdown(rep) -> str:
     lv = rep.get("leverage")
     if lv:
         b = lv["book"]
-        L += ["", f"## Optional: 20% vol-target leverage (kalman_target) — multiplier {lv['multiplier']:.2f}x", "",
+        ov = lv["overlay"]
+        L += ["", f"## Leverage (20% vol target + regime cap) — applied {lv['applied_multiplier']:.2f}x", "",
               f"Candidate realized vol (63 sessions to {dec['date']}): {lv['realized_vol_63d']:.1%}; "
-              f"multiplier = min({lv['cap']:.0f}, {lv['target_vol']:.0%} / vol). Simulated only; "
-              "execution route (margin / futures / leveraged ETFs) is the user's choice.", "",
+              f"vol-target multiplier = min({lv['cap']:.0f}, {lv['target_vol']:.0%} / vol) = {lv['multiplier']:.2f}x.", ""]
+        if ov["status"] == "ok":
+            sig = ", ".join(f"{k} {'on' if v else 'off' if v is not None else 'n/a'}" for k, v in ov["signals"].items())
+            L += [f"Regime cap (kalman_fund, 8 signals, learned weights): score {ov['score_spy_share']:.2f} "
+                  f"(cap to 1x if <= 0.33) -> {'CUT to 1x' if ov['cut_to_1x'] else 'no cut'}.", "",
+                  f"Signals: {sig}.", "",
+                  "Inputs: " + ", ".join(f"{k} {'n/a' if v is None else f'{v:+.2%}' if k != 'dgs10_chg' and k != 'dgs10_vs_3y' else f'{v:+.2f}pp'}"
+                                         for k, v in ov["inputs"].items()) + ".", ""]
+        else:
+            L += ["Regime cap: FRED data unavailable -> fail-closed, leverage limited to 1x.", ""]
+        L += ["Simulated only; execution route (margin / futures / leveraged ETFs) is the user's choice.", "",
               "| " + " | ".join(ASSETS) + " | Gross | Cash(+)/Borrow(-) |", "|" + "---|" * (len(ASSETS) + 2),
               "| " + " | ".join(f"{b['exposure'][c]:.1%}" for c in ASSETS)
               + f" | {b['gross_exposure']:.1%} | {b['cash_or_borrow']:.1%} |"]
@@ -162,13 +211,14 @@ def to_markdown(rep) -> str:
           "## History (month-end decisions)", "", "| Date | " + " | ".join(cols) + " | Turnover |",
           "|---|" + "---|" * (len(cols) + 1)]
     lh = (lv or {}).get("history", {})
+    la = (lv or {}).get("history_applied", {})
     if lh:
-        L[-2] += " Leverage |"; L[-1] += "---|"
+        L[-2] += " Vol-target lev | Applied lev |"; L[-1] += "---|---|"
     for t, w in reversed(list(rep["history"].items())):
         to = rep["history_turnover"].get(t)
         row = f"| {t} | " + " | ".join(f"{w[c]:.1%}" for c in cols) + f" | {'' if to is None else f'{to:.1%}'} |"
         if lh:
-            row += f" {lh.get(t, float('nan')):.2f}x |"
+            row += f" {lh.get(t, float('nan')):.2f}x | {la.get(t, float('nan')):.2f}x |"
         L.append(row)
     L += ["", "Informational only: the same book without the macro leg (1/2 trend + 1/2 risk parity), last 3 months.", "",
           "| Date | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
@@ -185,8 +235,19 @@ def main(argv=None):
     a = ap.parse_args(argv)
     prices, aux, cash = Z.load()
     ret = RB.run(prices, aux, cash, RB.BASE, start="2002-06-01")["ret"]
+    fred = None
+    key = (os.environ.get("FRED_API_KEY") or "").strip()
+    if key:
+        try:
+            import fund as F
+            gdp, cp, dgs10, m2, _ = F.load_fred(key)
+            fred = (gdp, cp, dgs10, m2)
+        except Exception as e:  # noqa: BLE001  (message never contains the key)
+            print(f"regime data unavailable ({type(e).__name__}); leverage limited to 1x")
+    else:
+        print("FRED_API_KEY not set; leverage limited to 1x")
     try:
-        rep = build(prices, aux, a.months, today=pd.Timestamp.today().normalize(), ret=ret)
+        rep = build(prices, aux, a.months, today=pd.Timestamp.today().normalize(), ret=ret, fred=fred)
     except DataGateError as e:
         print(f"FAIL-CLOSED: {e}")
         raise SystemExit(2)

@@ -6,11 +6,13 @@ on:
     paths:
       - 'research/kalman_paper/**'
       - 'research/kalman_target/target.py'
+      - 'research/kalman_fund/fund.py'
       - '.github/workflows/kalman-paper.yml'
   pull_request:
     paths:
       - 'research/kalman_paper/**'
       - 'research/kalman_target/target.py'
+      - 'research/kalman_fund/fund.py'
       - '.github/workflows/kalman-paper.yml'
 
 permissions:
@@ -19,7 +21,9 @@ permissions:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
+    # FRED_API_KEY is an Environment secret of TaehoonServer; only that key is passed, never printed.
+    environment: TaehoonServer
     defaults:
       run:
         working-directory: research/kalman_paper
@@ -29,10 +33,12 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install research dependencies (no credentials)
-        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50'
+        run: python -m pip install --disable-pip-version-check 'pandas>=2.2,<3' 'numpy>=1.26,<2.4' 'yfinance>=0.2.50' requests
       - name: Offline contracts
         run: python -m unittest -v test_weights
       - name: Build paper weights (fail-closed on bad data)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           python weights.py --json paper_weights.json --md paper_weights.md
           cat paper_weights.md >> "$GITHUB_STEP_SUMMARY"

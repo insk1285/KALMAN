@@ -74,7 +74,30 @@ class Paper(unittest.TestCase):
         self.assertEqual(W.build(p, a, 6, ret=tiny)["leverage"]["multiplier"], 3.0)
         b = lv["book"]
         self.assertAlmostEqual(b["gross_exposure"] + b["cash_or_borrow"], 1.0, places=3)
-        self.assertIn("vol-target leverage", W.to_markdown(rep))
+        self.assertIn("regime cap", W.to_markdown(rep).lower())
+        self.assertEqual(lv["applied_multiplier"], min(lv["multiplier"], 1.0))   # no FRED -> fail-closed 1x
+
+    def test_overlay_cuts_when_score_low(self):
+        p, a = data()
+        rng = np.random.default_rng(1)
+        ret = pd.Series(rng.normal(0, 0.005, len(p)), index=p.index)
+        import fund as F
+        orig = W.regime_scores
+        try:
+            for sc, want_cut in ((0.2, True), (0.6, False)):
+                def fake(prices, fred, upto, sc=sc):
+                    dates = F.RB.decision_dates(prices.index, 0)
+                    dates = dates[dates <= upto]
+                    t = pd.DataFrame({k: [True] * len(dates) for k in W.OVERLAY_SIGNALS}, index=dates)
+                    for k in ("gdp_yoy", "cp_yoy", "dgs10_chg", "dgs10_vs_3y", "m2_yoy"):
+                        t[k] = 0.01
+                    return pd.Series(sc, index=dates), t, {}
+                W.regime_scores = fake
+                lv = W.build(p, a, 6, ret=ret, fred=("x",))["leverage"]
+                self.assertEqual(lv["overlay"]["cut_to_1x"], want_cut)
+                self.assertEqual(lv["applied_multiplier"], min(lv["multiplier"], 1.0) if want_cut else lv["multiplier"])
+        finally:
+            W.regime_scores = orig
 
 
 if __name__ == "__main__":
