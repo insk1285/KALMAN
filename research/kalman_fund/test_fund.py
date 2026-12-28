@@ -49,6 +49,13 @@ class Fund(unittest.TestCase):
         self.assertAlmostEqual(g_before, 0.04)
         self.assertAlmostEqual(g_after, -0.10)
 
+    def test_restored_value_overlap_uses_latest_vintage(self):
+        rows = [("2000-01-01", 100, "2000-02-01", "2262-04-11"),      # A, merged A..A interval
+                ("2000-01-01", 90, "2000-06-01", "2000-08-31")]       # interim B
+        v = vint(rows)
+        self.assertEqual(F.snapshot(v, pd.Timestamp("2000-07-01")).iloc[0], 90)
+        self.assertEqual(F.snapshot(v, pd.Timestamp("2000-10-01")).iloc[0], 100)
+
     def test_rate_flag_and_vote(self):
         idx = pd.bdate_range("2000-01-03", periods=300)
         val = pd.Series(np.linspace(4, 5, 300), index=idx)

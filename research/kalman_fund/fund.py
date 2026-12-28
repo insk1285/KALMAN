@@ -37,6 +37,9 @@ HOLD = ("2003-07-01", "2009-12-31")
 def snapshot(v: pd.DataFrame, d: pd.Timestamp) -> pd.Series:
     """The whole series as it was published at d (one vintage)."""
     cur = v[(v["realtime_start"] <= d) & (v["realtime_end"] >= d)].dropna(subset=["value"])
+    # v4data merges rows on (date, value); a value that was revised away and later restored gets one
+    # merged interval that overlaps the interim vintage. The most recent realtime_start <= d wins.
+    cur = cur.sort_values(["date", "realtime_start"]).drop_duplicates("date", keep="last")
     return cur.set_index("date")["value"].sort_index()
 
 
