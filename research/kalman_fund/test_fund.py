@@ -66,10 +66,27 @@ class Fund(unittest.TestCase):
         lev = pd.Series(2.0, index=idx)
         me = [d for d in idx if (d + pd.offsets.BDay(1)).month != d.month]
         t = pd.DataFrame({"G": [False, True, True], "E": [False, True, True], "R": [True, True, True]}, index=me[:3])
-        out = F.overlay_leverage(lev, t)
+        out = F.overlay_leverage(lev, F.vote_share(t))
         self.assertEqual(out.loc[me[0]], 2.0)                      # decided at close, effective next session
         self.assertEqual(out.loc[me[0] + pd.offsets.BDay(1)], 1.0)
         self.assertEqual(out.loc[me[1] + pd.offsets.BDay(1)], 2.0)
+
+    def test_learned_share_uses_only_finished_outcomes(self):
+        idx = pd.bdate_range("2003-01-01", "2012-12-31")
+        rng = np.random.default_rng(3)
+        prices = pd.DataFrame({"SPY": 100 * np.exp(rng.normal(3e-4, .01, len(idx)).cumsum()),
+                               "IEF": 100 * np.exp(rng.normal(1e-4, .004, len(idx)).cumsum())}, index=idx)
+        me = pd.DatetimeIndex([d for d in idx if (d + pd.offsets.BDay(1)).month != d.month])
+        t = pd.DataFrame({k: rng.random(len(me)) > .4 for k in F.SIG8}, index=me).astype(object)
+        s1, w1 = F.learned_share(prices, t)
+        d = me[60]
+        p2 = prices.copy(); m = p2.index > d
+        p2.loc[m, "SPY"] *= np.exp(np.linspace(0, 2, m.sum()))
+        s2, w2 = F.learned_share(p2, t)
+        self.assertAlmostEqual(s1[d], s2[d], places=12)
+        self.assertNotEqual(w1[me[-1]], w2[me[-1]])          # later decisions do learn from the change
+        self.assertTrue(((s1 >= 0) & (s1 <= 1)).all())
+        self.assertEqual(len(w1), len(me) - F.MIN_TRAIN - 1)
 
 
 if __name__ == "__main__":

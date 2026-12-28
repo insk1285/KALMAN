@@ -57,3 +57,34 @@ All use the existing simulator: decided at month-end close, traded next close, 1
 - Next-month SPY return, SPY − IEF and SPY realized vol by each flag and by number of flags on (0–3), 2003–latest.
 - Share of months in each of the 8 (G, E, R) cells.
 - Release-lag audit: median days from quarter end to first vintage for GDPC1 and CP.
+
+---
+
+## Amendment 1 (frozen 2026-12-28 KST, after the 3-flag run above, before any run with these additions)
+
+Kim asked to add money supply ("통화량도 넣어라") and then "상승 여부와 실제 값에 대한 가중치 모두 넣어봐": use both direction and level for each indicator, with weights.
+
+**New data:** FRED/ALFRED `M2SL` (US M2, monthly, every vintage, read from the vintage in force at d, like GDP).
+
+**Eight signals (risk-on = True):**
+
+| Indicator | Level (실제 값) | Direction (상승 여부) |
+|---|---|---|
+| Growth | G: GDP YoY > 1% | G_dir: GDP YoY ≥ last quarter's YoY |
+| Earnings | E: profits YoY > 0 | E_dir: profits YoY ≥ last quarter's YoY |
+| Rates | R_lvl: 10y yield ≤ its trailing 3-year mean | R_dir: 10y 6-month change ≤ 0 |
+| Money | M_lvl: M2 YoY > 5% | M: M2 YoY ≥ M2 YoY 6 months earlier |
+
+- **Already-seen warning:** E_dir was the best diagnostic in the 3-flag run (t = 1.82). It is in the set because Kim asked for direction on every indicator, but any result driven by it is partly in-sample.
+- **Level thresholds:** the 5% M2 line is close to M2's long-run average growth, which is a number already known; disclosed as a mild look-ahead.
+
+**Four signal sets, each run through the same 5 strategies and decision rules as above:**
+
+1. `3flags`: G, E, R (the original run, reproduced).
+2. `4flags`: G, E, R, M.
+3. `8eq`: all 8 signals, equal weight; SPY share = share of signals on.
+4. `8learned`: all 8, weights learned point-in-time. At each month-end d, a ridge regression (λ = 10) of next-month SPY − IEF on the 8 flags uses only decisions whose holding month ended before d. At least 36 months are required, otherwise the equal-weight score is used. SPY share = clip(0.5 + 2 × predicted / training std, 0, 1).
+
+The leverage overlay now caps leverage at 1x when the score is ≤ 1/3.
+
+**Multiple testing:** the vol-matched reality check is run over all 20 challengers vs SPY. The learned weights are reported at the last date and every 12 months.
