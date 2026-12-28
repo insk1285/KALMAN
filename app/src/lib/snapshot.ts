@@ -37,10 +37,11 @@ export const loadLive = cache(async (): Promise<{ data: LiveSummary | null; erro
 
 const gridUrl = (id: "grid2" | "grid3") => PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, `${id}/summary.json`);
 
-/** Fixed-ladder grid summary, G2 or G3 (null until that grid's first run). */
+/** Fixed-ladder grid summary, G2 or G3 (null until that grid's first run).
+ *  Not cached: a revalidating cache serves the first visit after a quiet spell hours-old data. */
 export const loadLadder = cache(async (id: "grid2" | "grid3"): Promise<{ data: GridSummary | null; error?: string }> => {
   try {
-    const res = await fetch(gridUrl(id), { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(gridUrl(id), { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (res.status === 404) return { data: null };
     if (!res.ok) throw new Error(`${id} summary ${res.status}`);
     const j = (await res.json()) as GridSummary;
@@ -55,7 +56,7 @@ export const loadLadder = cache(async (id: "grid2" | "grid3"): Promise<{ data: G
 export const loadEquity = cache(async (id: "grid2" | "grid3"): Promise<EquityRow[]> => {
   const seed = equitySeed[id] as unknown as EquityRow[];
   try {
-    const res = await fetch(PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, `${id}/equity.csv`), { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(PAPER_STATE_URL.replace(/kalman_paper_state\.json$/, `${id}/equity.csv`), { cache: "no-store", signal: AbortSignal.timeout(8000) });
     return res.ok ? [...seed, ...parseEquityCsv(await res.text())] : seed;
   } catch {
     return seed;
