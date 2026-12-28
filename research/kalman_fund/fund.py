@@ -128,7 +128,10 @@ def learned_share(prices, table: pd.DataFrame, flags=SIG8):
     d_{i+1} < d_j are used (their full holding period ended by d_j). Before MIN_TRAIN months: equal score."""
     dates = list(table.index)
     y_all = outcomes(prices, pd.DatetimeIndex(dates))
-    X_all = table[list(flags)].apply(lambda c: c.map(lambda v: np.nan if v is None else float(bool(v)))).astype(float)
+    def num(v):
+        return np.nan if v is None or (isinstance(v, float) and math.isnan(v)) else float(bool(v))
+    X_all = table[list(flags)].apply(lambda c: c.map(num)).astype(float)
+    y_all = y_all.dropna()
     eq = vote_share(table, flags)
     share, weights = {}, {}
     for j, d in enumerate(dates):

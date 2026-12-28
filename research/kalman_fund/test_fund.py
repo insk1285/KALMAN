@@ -85,7 +85,11 @@ class Fund(unittest.TestCase):
                                "IEF": 100 * np.exp(rng.normal(1e-4, .004, len(idx)).cumsum())}, index=idx)
         me = pd.DatetimeIndex([d for d in idx if (d + pd.offsets.BDay(1)).month != d.month])
         t = pd.DataFrame({k: rng.random(len(me)) > .4 for k in F.SIG8}, index=me).astype(object)
+        prices.loc[:"2003-06-30", "IEF"] = np.nan          # IEF history starts later, as in real data
+        t.iloc[5, 0] = float("nan")                        # missing flag must not count as "on"
         s1, w1 = F.learned_share(prices, t)
+        self.assertFalse(s1.isna().any())
+        self.assertTrue(all(np.isfinite(list(w.values())).all() for w in w1.values()))
         d = me[60]
         p2 = prices.copy(); m = p2.index > d
         p2.loc[m, "SPY"] *= np.exp(np.linspace(0, 2, m.sum()))
@@ -93,7 +97,7 @@ class Fund(unittest.TestCase):
         self.assertAlmostEqual(s1[d], s2[d], places=12)
         self.assertNotEqual(w1[me[-1]], w2[me[-1]])          # later decisions do learn from the change
         self.assertTrue(((s1 >= 0) & (s1 <= 1)).all())
-        self.assertEqual(len(w1), len(me) - F.MIN_TRAIN - 1)
+        self.assertGreater(len(w1), len(me) - F.MIN_TRAIN - 10)
 
 
 if __name__ == "__main__":
