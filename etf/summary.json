@@ -2,11 +2,11 @@
  "schema": "kalman-etf/1",
  "paper_only": true,
  "actual_orders": 0,
- "checked_utc": "2026-12-31T02:17:44Z",
+ "checked_utc": "2026-12-31T10:12:45Z",
  "registered_utc": "2026-12-26T14:50:29Z",
  "started": "2026-12-28",
- "last_session": "2026-12-29",
- "sessions": 2,
+ "last_session": "2026-12-30",
+ "sessions": 3,
  "initial_usd": 10000,
  "reviews": [
   "2027-12-31",
@@ -18,25 +18,25 @@
   {
    "id": "E1-BLEND",
    "name": "ETF 혼합",
-   "value_usd": 9959.92,
-   "return_pct": -0.401,
-   "max_dd_pct": -0.401,
+   "value_usd": 9916.2,
+   "return_pct": -0.838,
+   "max_dd_pct": -0.838,
    "cost_usd": 8.34,
    "weights": {
-    "SPY": 0.3576,
-    "QQQ": 0.0508,
-    "TLT": 0.1422,
-    "IEF": 0.2224,
-    "GLD": 0.0601,
-    "CASH": 0.1668
+    "SPY": 0.356,
+    "QQQ": 0.0506,
+    "TLT": 0.1424,
+    "IEF": 0.2235,
+    "GLD": 0.06,
+    "CASH": 0.1676
    }
   },
   {
    "id": "B-SPY",
    "name": "S&P 500 (SPY)",
-   "value_usd": 9958.76,
-   "return_pct": -0.412,
-   "max_dd_pct": -0.412,
+   "value_usd": 9868.67,
+   "return_pct": -1.313,
+   "max_dd_pct": -1.313,
    "cost_usd": 10.0,
    "weights": {
     "SPY": 1.0,
@@ -50,15 +50,15 @@
   {
    "id": "B-6040",
    "name": "주식 60 / 채권 40",
-   "value_usd": 9962.0,
-   "return_pct": -0.38,
-   "max_dd_pct": -0.38,
+   "value_usd": 9909.27,
+   "return_pct": -0.907,
+   "max_dd_pct": -0.907,
    "cost_usd": 10.0,
    "weights": {
-    "SPY": 0.5998,
+    "SPY": 0.5975,
     "QQQ": 0.0,
     "TLT": 0.0,
-    "IEF": 0.4002,
+    "IEF": 0.4025,
     "GLD": 0.0,
     "CASH": 0.0
    }
@@ -95,6 +95,12 @@
    9959.92,
    9958.76,
    9962.0
+  ],
+  [
+   "2026-12-30",
+   9916.2,
+   9868.67,
+   9909.27
   ]
  ]
 }
