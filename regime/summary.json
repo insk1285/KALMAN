@@ -1,31 +1,31 @@
 {
  "schema": "kalman-regime/1",
  "information_only": true,
- "updated_utc": "2026-12-30T00:14:10Z",
+ "updated_utc": "2026-12-31T00:12:12Z",
  "since": "2026-12-14",
  "today": {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "trend": "DOWN",
-  "btc_close": 64853000.0,
-  "sma200": 95065685.0,
-  "dist_pct": -31.78,
-  "vol20_pct": 54.6,
+  "btc_close": 67248000.0,
+  "sma200": 94914550.0,
+  "dist_pct": -29.15,
+  "vol20_pct": 48.5,
   "rate_dir": 1.0,
   "rate_streak": 2.0,
-  "days_since_first": 104.0,
-  "days_since_last": 20.0,
+  "days_since_first": 105.0,
+  "days_since_last": 21.0,
   "rate_cum": 0.5,
   "holding": 0.0,
   "target_upper": 4.25,
-  "us2y": 4.85,
-  "gap": 0.725,
-  "gap_chg63": -0.21
+  "us2y": 4.83,
+  "gap": 0.705,
+  "gap_chg63": -0.34
  },
- "trend_days": 17,
+ "trend_days": 18,
  "counts": {
   "UP": 0,
   "SIDE": 0,
-  "DOWN": 17
+  "DOWN": 18
  },
  "recent": [
   {
@@ -94,6 +94,10 @@
   },
   {
    "day": "2026-12-30",
+   "trend": "DOWN"
+  },
+  {
+   "day": "2026-12-31",
    "trend": "DOWN"
   }
  ],
