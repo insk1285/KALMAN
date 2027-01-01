@@ -1,31 +1,31 @@
 {
  "schema": "kalman-regime/1",
  "information_only": true,
- "updated_utc": "2026-12-31T00:12:12Z",
+ "updated_utc": "2027-01-01T00:09:07Z",
  "since": "2026-12-14",
  "today": {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "trend": "DOWN",
-  "btc_close": 67248000.0,
-  "sma200": 94914550.0,
-  "dist_pct": -29.15,
-  "vol20_pct": 48.5,
-  "rate_dir": 1.0,
-  "rate_streak": 2.0,
-  "days_since_first": 105.0,
-  "days_since_last": 21.0,
-  "rate_cum": 0.5,
-  "holding": 0.0,
-  "target_upper": 4.25,
-  "us2y": 4.83,
-  "gap": 0.705,
-  "gap_chg63": -0.34
+  "btc_close": 66748000.0,
+  "sma200": 94752340.0,
+  "dist_pct": -29.56,
+  "vol20_pct": 48.7,
+  "rate_dir": null,
+  "rate_streak": null,
+  "days_since_first": null,
+  "days_since_last": null,
+  "rate_cum": null,
+  "holding": null,
+  "target_upper": null,
+  "us2y": null,
+  "gap": null,
+  "gap_chg63": null
  },
- "trend_days": 18,
+ "trend_days": 19,
  "counts": {
   "UP": 0,
   "SIDE": 0,
-  "DOWN": 18
+  "DOWN": 19
  },
  "recent": [
   {
@@ -99,7 +99,11 @@
   {
    "day": "2026-12-31",
    "trend": "DOWN"
+  },
+  {
+   "day": "2027-01-01",
+   "trend": "DOWN"
   }
  ],
- "error": null
+ "error": "rates: HTTPError"
 }
