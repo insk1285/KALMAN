@@ -2,11 +2,11 @@
  "schema": "kalman-etf/1",
  "paper_only": true,
  "actual_orders": 0,
- "checked_utc": "2027-01-01T02:23:43Z",
+ "checked_utc": "2027-01-01T10:14:09Z",
  "registered_utc": "2026-12-26T14:50:29Z",
  "started": "2026-12-28",
- "last_session": "2026-12-30",
- "sessions": 3,
+ "last_session": "2026-12-31",
+ "sessions": 4,
  "initial_usd": 10000,
  "reviews": [
   "2027-12-31",
@@ -18,25 +18,25 @@
   {
    "id": "E1-BLEND",
    "name": "ETF 혼합",
-   "value_usd": 9916.2,
-   "return_pct": -0.838,
-   "max_dd_pct": -0.838,
+   "value_usd": 9842.62,
+   "return_pct": -1.574,
+   "max_dd_pct": -1.574,
    "cost_usd": 8.34,
    "weights": {
-    "SPY": 0.356,
-    "QQQ": 0.0506,
-    "TLT": 0.1424,
-    "IEF": 0.2235,
-    "GLD": 0.06,
-    "CASH": 0.1676
+    "SPY": 0.3556,
+    "QQQ": 0.0505,
+    "TLT": 0.1409,
+    "IEF": 0.2229,
+    "GLD": 0.0613,
+    "CASH": 0.1688
    }
   },
   {
    "id": "B-SPY",
    "name": "S&P 500 (SPY)",
-   "value_usd": 9868.67,
-   "return_pct": -1.313,
-   "max_dd_pct": -1.313,
+   "value_usd": 9784.81,
+   "return_pct": -2.152,
+   "max_dd_pct": -2.152,
    "cost_usd": 10.0,
    "weights": {
     "SPY": 1.0,
@@ -50,15 +50,15 @@
   {
    "id": "B-6040",
    "name": "주식 60 / 채권 40",
-   "value_usd": 9909.27,
-   "return_pct": -0.907,
-   "max_dd_pct": -0.907,
+   "value_usd": 9818.43,
+   "return_pct": -1.816,
+   "max_dd_pct": -1.816,
    "cost_usd": 10.0,
    "weights": {
-    "SPY": 0.5975,
+    "SPY": 0.5979,
     "QQQ": 0.0,
     "TLT": 0.0,
-    "IEF": 0.4025,
+    "IEF": 0.4021,
     "GLD": 0.0,
     "CASH": 0.0
    }
@@ -82,7 +82,22 @@
   "traded": "2026-12-28",
   "turnover": 0.8337557042625708
  },
- "upcoming": null,
+ "upcoming": {
+  "decided": "2026-12-31",
+  "weights": {
+   "SPY": 0.2967,
+   "QQQ": 0.0493,
+   "TLT": 0.146,
+   "IEF": 0.1111,
+   "GLD": 0.0635,
+   "CASH": 0.3333
+  },
+  "signals": {
+   "curve": true,
+   "credit": true,
+   "vix": false
+  }
+ },
  "history": [
   [
    "2026-12-28",
@@ -101,6 +116,12 @@
    9916.2,
    9868.67,
    9909.27
+  ],
+  [
+   "2026-12-31",
+   9842.62,
+   9784.81,
+   9818.43
   ]
  ]
 }
