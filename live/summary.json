@@ -47,8 +47,8 @@
  },
  "rules_digest": "3b94454ac9ce04e14c5d137cdacf0bc786f4f4775b463c35f62fcb0ef12fcdbe",
  "started_utc": "2026-12-14T07:59:52Z",
- "last_run_utc": "2027-01-01T02:09:40Z",
- "runs": 460,
+ "last_run_utc": "2027-01-01T02:55:33Z",
+ "runs": 461,
  "episodes_total": 1,
  "active_episodes": {},
  "accounts": [
@@ -171,7 +171,7 @@
    "coin": "BTC",
    "r24_pct": -2.49,
    "market_median_pct": -2.94,
-   "spread_bp": 1.1,
+   "spread_bp": 2.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -180,7 +180,7 @@
    "coin": "ETH",
    "r24_pct": -2.41,
    "market_median_pct": -2.94,
-   "spread_bp": 4.7,
+   "spread_bp": 4.6,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -225,7 +225,7 @@
    "coin": "AVAX",
    "r24_pct": -4.08,
    "market_median_pct": -2.85,
-   "spread_bp": 13.5,
+   "spread_bp": 6.7,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -234,7 +234,7 @@
    "coin": "LINK",
    "r24_pct": -5.09,
    "market_median_pct": -2.85,
-   "spread_bp": 10.0,
+   "spread_bp": 20.0,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -261,7 +261,7 @@
    "coin": "BCH",
    "r24_pct": -2.99,
    "market_median_pct": -2.85,
-   "spread_bp": 4.0,
+   "spread_bp": 12.1,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -270,7 +270,7 @@
    "coin": "ETC",
    "r24_pct": -3.1,
    "market_median_pct": -2.85,
-   "spread_bp": 8.0,
+   "spread_bp": 15.9,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -288,7 +288,7 @@
    "coin": "SUI",
    "r24_pct": -2.89,
    "market_median_pct": -2.9,
-   "spread_bp": 13.5,
+   "spread_bp": 13.4,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -297,7 +297,7 @@
    "coin": "DOT",
    "r24_pct": -3.56,
    "market_median_pct": -2.85,
-   "spread_bp": 28.4,
+   "spread_bp": 28.2,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
@@ -315,7 +315,7 @@
    "coin": "NEAR",
    "r24_pct": -4.99,
    "market_median_pct": -2.85,
-   "spread_bp": 6.0,
+   "spread_bp": 17.8,
    "flagged": false,
    "status": "quiet",
    "hour_utc": "2027-01-01T01:00:00Z"
