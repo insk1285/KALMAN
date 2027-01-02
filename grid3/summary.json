@@ -32,28 +32,28 @@
  },
  "rules_digest": "cac34baad3f86538048b41f6571532551ea1f0f319afdf0d0bde45d583513739",
  "started_utc": "2026-12-23T05:27:52Z",
- "last_run_utc": "2027-01-02T05:44:53Z",
- "runs": 264,
+ "last_run_utc": "2027-01-02T06:56:07Z",
+ "runs": 265,
  "account": {
   "id": "G3-WIDE",
   "initial_krw": 1200000,
-  "cash_krw": 1064932.32,
-  "positions_krw": 133823.63,
-  "equity_krw": 1198755.95,
-  "return_pct": -0.1037,
-  "realized_krw": 3001.32,
-  "fees_krw": 166.55,
+  "cash_krw": 1071130.05,
+  "positions_krw": 127974.69,
+  "equity_krw": 1199104.74,
+  "return_pct": -0.0746,
+  "realized_krw": 3196.05,
+  "fees_krw": 169.65,
   "buys": 39,
-  "sells": 16,
+  "sells": 17,
   "rejected": 0
  },
  "coins": [
   {
    "coin": "BTC",
    "anchor": 63531500.0,
-   "bid": 63746000.0,
-   "ask": 63757000.0,
-   "from_anchor_pct": 0.34,
+   "bid": 63838000.0,
+   "ask": 63847000.0,
+   "from_anchor_pct": 0.48,
    "held_qty": 0,
    "held_cost_krw": 0,
    "held_value_krw": 0.0,
@@ -387,9 +387,9 @@
   {
    "coin": "SOL",
    "anchor": 78725.0,
-   "bid": 77950.0,
-   "ask": 78000.0,
-   "from_anchor_pct": -0.98,
+   "bid": 78100.0,
+   "ask": 78150.0,
+   "from_anchor_pct": -0.79,
    "held_qty": 0,
    "held_cost_krw": 0,
    "held_value_krw": 0.0,
@@ -723,12 +723,12 @@
   {
    "coin": "AVAX",
    "anchor": 7657.5,
-   "bid": 7220.0,
-   "ask": 7235.0,
-   "from_anchor_pct": -5.71,
+   "bid": 7230.0,
+   "ask": 7240.0,
+   "from_anchor_pct": -5.58,
    "held_qty": 1.6419932472746928,
    "held_cost_krw": 12006.0,
-   "held_value_krw": 11849.26,
+   "held_value_krw": 11865.68,
    "levels": [
     {
      "k": 1,
@@ -835,12 +835,12 @@
   {
    "coin": "LINK",
    "anchor": 10335.0,
-   "bid": 9635.0,
-   "ask": 9640.0,
-   "from_anchor_pct": -6.77,
+   "bid": 9625.0,
+   "ask": 9635.0,
+   "from_anchor_pct": -6.87,
    "held_qty": 1.2167220656524234,
    "held_cost_krw": 12006.0,
-   "held_value_krw": 11717.26,
+   "held_value_krw": 11705.09,
    "levels": [
     {
      "k": 1,
@@ -1171,9 +1171,9 @@
   {
    "coin": "BCH",
    "anchor": 242900.0,
-   "bid": 239400.0,
-   "ask": 239700.0,
-   "from_anchor_pct": -1.44,
+   "bid": 239500.0,
+   "ask": 239900.0,
+   "from_anchor_pct": -1.4,
    "held_qty": 0,
    "held_cost_krw": 0,
    "held_value_krw": 0.0,
@@ -1283,12 +1283,12 @@
   {
    "coin": "ETC",
    "anchor": 6620.0,
-   "bid": 6025.0,
-   "ask": 6030.0,
-   "from_anchor_pct": -8.99,
+   "bid": 6045.0,
+   "ask": 6055.0,
+   "from_anchor_pct": -8.69,
    "held_qty": 2.89588740519651,
    "held_cost_krw": 18009.0,
-   "held_value_krw": 17439.0,
+   "held_value_krw": 17496.89,
    "levels": [
     {
      "k": 1,
@@ -1395,12 +1395,12 @@
   {
    "coin": "HBAR",
    "anchor": 61.05,
-   "bid": 56.1,
-   "ask": 56.2,
-   "from_anchor_pct": -8.11,
+   "bid": 55.9,
+   "ask": 56.0,
+   "from_anchor_pct": -8.44,
    "held_qty": 206.0633932361681,
    "held_cost_krw": 12006.0,
-   "held_value_krw": 11554.38,
+   "held_value_krw": 11513.18,
    "levels": [
     {
      "k": 1,
@@ -1507,12 +1507,12 @@
   {
    "coin": "SUI",
    "anchor": 754.5,
-   "bid": 709.0,
-   "ask": 710.0,
-   "from_anchor_pct": -6.03,
+   "bid": 708.0,
+   "ask": 709.0,
+   "from_anchor_pct": -6.16,
    "held_qty": 16.670557749783416,
    "held_cost_krw": 12006.0,
-   "held_value_krw": 11813.52,
+   "held_value_krw": 11796.85,
    "levels": [
     {
      "k": 1,
@@ -1619,12 +1619,12 @@
   {
    "coin": "DOT",
    "anchor": 729.0,
-   "bid": 672.0,
-   "ask": 673.0,
-   "from_anchor_pct": -7.82,
+   "bid": 675.0,
+   "ask": 676.0,
+   "from_anchor_pct": -7.41,
    "held_qty": 17.24568702959973,
    "held_cost_krw": 12006.0,
-   "held_value_krw": 11583.31,
+   "held_value_krw": 11635.02,
    "levels": [
     {
      "k": 1,
@@ -1731,12 +1731,12 @@
   {
    "coin": "ATOM",
    "anchor": 1313.5,
-   "bid": 1190.0,
-   "ask": 1192.0,
-   "from_anchor_pct": -9.4,
-   "held_qty": 14.592733269088887,
-   "held_cost_krw": 18009.0,
-   "held_value_krw": 17356.67,
+   "bid": 1197.0,
+   "ask": 1199.0,
+   "from_anchor_pct": -8.87,
+   "held_qty": 9.571812766996837,
+   "held_cost_krw": 12006.0,
+   "held_value_krw": 11451.73,
    "levels": [
     {
      "k": 1,
@@ -1762,11 +1762,11 @@
      "k": 3,
      "buy": 1195.0,
      "sell": 1235.0,
-     "state": "sell",
-     "since_utc": "2027-01-02T04:40:00Z",
-     "qty": 5.02092050209205,
-     "cost_krw": 6003.0,
-     "round_trips": 0
+     "state": "buy",
+     "since_utc": "2027-01-02T06:30:00Z",
+     "qty": 0.0,
+     "cost_krw": 0.0,
+     "round_trips": 1
     },
     {
      "k": 4,
@@ -1843,9 +1843,9 @@
   {
    "coin": "NEAR",
    "anchor": 2881.5,
-   "bid": 3381.0,
-   "ask": 3384.0,
-   "from_anchor_pct": 17.33,
+   "bid": 3364.0,
+   "ask": 3366.0,
+   "from_anchor_pct": 16.74,
    "held_qty": 0,
    "held_cost_krw": 0,
    "held_value_krw": 0.0,
@@ -1954,6 +1954,24 @@
   }
  ],
  "orders": [
+  {
+   "order_id": "G3-000056",
+   "account": "G3-WIDE",
+   "time_utc": "2027-01-02T06:30:00Z",
+   "time_kst": "2027-01-02 15:30:00",
+   "coin": "ATOM",
+   "side": "SELL",
+   "type": "LIMIT",
+   "reason": "grid_sell",
+   "level": "3",
+   "price": "1235.0",
+   "qty": "5.02092050209205",
+   "krw": "6200.84",
+   "fee_krw": "3.1",
+   "cash_after": "1071130.05",
+   "pnl_krw": "194.74",
+   "note": "3단 매수분을 위 계단에서 매도, 3단 매수 재등록"
+  },
   {
    "order_id": "G3-000055",
    "account": "G3-WIDE",
