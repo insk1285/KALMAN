@@ -1,15 +1,15 @@
 {
  "schema": "kalman-regime/1",
  "information_only": true,
- "updated_utc": "2027-01-01T23:40:13Z",
+ "updated_utc": "2027-01-02T00:10:31Z",
  "since": "2026-12-14",
  "today": {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "trend": "DOWN",
-  "btc_close": 66748000.0,
-  "sma200": 94752340.0,
-  "dist_pct": -29.56,
-  "vol20_pct": 48.7,
+  "btc_close": 64399000.0,
+  "sma200": 94576395.0,
+  "dist_pct": -31.91,
+  "vol20_pct": 51.2,
   "rate_dir": null,
   "rate_streak": null,
   "days_since_first": null,
@@ -21,11 +21,11 @@
   "gap": null,
   "gap_chg63": null
  },
- "trend_days": 19,
+ "trend_days": 20,
  "counts": {
   "UP": 0,
   "SIDE": 0,
-  "DOWN": 19
+  "DOWN": 20
  },
  "recent": [
   {
@@ -102,6 +102,10 @@
   },
   {
    "day": "2027-01-01",
+   "trend": "DOWN"
+  },
+  {
+   "day": "2027-01-02",
    "trend": "DOWN"
   }
  ],
